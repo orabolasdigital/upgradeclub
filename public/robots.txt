@@ -1,0 +1,71 @@
+# Robots.txt for RG Bar Club (https://rgbarclub.com.br)
+# Otimizado para Motores de Busca (Google, Bing) e Modelos de Inteligência Artificial / LLMs (OpenAI, Anthropic, Perplexity, Google Gemini)
+
+User-agent: *
+Allow: /
+Allow: /sobre
+Allow: /agenda
+Allow: /galeria
+Allow: /guias
+Allow: /regras
+Allow: /cardapio
+Allow: /combos
+Allow: /loja
+Allow: /toys
+Allow: /barbearia
+Allow: /massagem
+Allow: /locacao
+Allow: /voucher
+Allow: /membros
+Allow: /clientes
+Allow: /privacidade
+Allow: /politicas
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+
+# Proteger rotas restritas e painéis internos
+Disallow: /painel
+Disallow: /pdv
+Disallow: /checkout
+Disallow: /api/
+
+# Regras explícitas para rastreadores de Inteligência Artificial e LLMs (AEO / LLMO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Sitemaps e Documentação para IA
+Sitemap: https://rgbarclub.com.br/sitemap.xml
