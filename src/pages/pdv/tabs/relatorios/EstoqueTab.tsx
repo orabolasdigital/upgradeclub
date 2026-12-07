@@ -160,7 +160,7 @@ export function EstoqueTab({ data, onNavigateToBar }: TabProps & { onNavigateToB
   // Exportar posição completa e sazonal em CSV
   const handleExport = () => {
     const mesNome = MESES_NOMES[selectedMes - 1];
-    let csv = `RELATORIO DE ESTOQUE E SAZONALIDADE - RG BAR CLUB\n`;
+    let csv = `RELATORIO DE ESTOQUE E SAZONALIDADE - UPGRADE CLUB\n`;
     csv += `Mes de Referencia: ${mesNome} (Mes ${selectedMes})\n`;
     csv += `Data de Extracao: ${new Date().toLocaleString('pt-BR')}\n\n`;
     csv += `CODIGO;PRODUTO;CATEGORIA;ESTOQUE ATUAL;MIN SEMANAL (${mesNome});MAX MENSAL (${mesNome});STATUS;COBERTURA (SEM);REPOR SEMANA;COMPRAR MES;CUSTO UNIT;VALOR ESTOQUE;HISTORICO 5 ANOS MES\n`;
@@ -514,7 +514,7 @@ export function EstoqueTab({ data, onNavigateToBar }: TabProps & { onNavigateToB
         <div className="flex flex-col gap-4">
           <div className="bg-[#111] p-4 rounded-xl border border-white/10">
             <h3 className="font-oswald text-base text-white uppercase tracking-wider mb-1 flex items-center gap-2">
-              <span>📅</span> Previsão Semanal por Dia de Operação (Regra RG Bar Club)
+              <span>📅</span> Previsão Semanal por Dia de Operação (Regra Upgrade Club)
             </h3>
             <p className="text-xs text-gray-400">
               Distribuição oficial considerando o rateio operacional: 

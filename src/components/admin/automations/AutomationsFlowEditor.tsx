@@ -287,7 +287,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
   const [testingEmail, setTestingEmail] = useState(false);
 
   const handleTestEmail = async () => {
-    const defaultRecipient = isAdministrative ? "rgbarclubleather@gmail.com" : "ocristianogarcia@gmail.com";
+    const defaultRecipient = isAdministrative ? "contato@upgradeclub.com.br" : "ocristianogarcia@gmail.com";
     const target = prompt(`Digite o e-mail para envio de teste do fluxo "${currentFlow?.name || flowName}":`, defaultRecipient);
     if (!target) return;
     
@@ -495,7 +495,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
 
                   {isAdministrative && (
                     <div className="bg-amber-500/10 border border-amber-500/30 p-4 rounded text-xs font-barlow text-amber-200">
-                      ℹ️ <strong>Destinatário Administrativo:</strong> Este e-mail é entregue para o e-mail oficial do clube (<code>rgbarclubleather@gmail.com</code>){flowId === 'pdv_fatura' ? ' com cópia para o Anderson (andergomes.sp@gmail.com)' : ''}.
+                      ℹ️ <strong>Destinatário Administrativo:</strong> Este e-mail é entregue para o e-mail oficial do clube (<code>contato@upgradeclub.com.br</code>){flowId === 'pdv_fatura' ? ' com cópia para o Anderson (andergomes.sp@gmail.com)' : ''}.
                     </div>
                   )}
                </div>
@@ -595,7 +595,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
                             </button>
                           </div>
                           <p className="text-[11px] text-gray-500 font-barlow">
-                            Envia uma prévia real do e-mail com layout escuro, imagem do evento e link oficial do RG Bar Club.
+                            Envia uma prévia real do e-mail com layout escuro, imagem do evento e link oficial do Upgrade Club.
                           </p>
                         </div>
 
@@ -691,7 +691,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
                   <h4 className="font-oswald text-xs uppercase tracking-widest text-gray-400 mb-3 mt-6 pt-4 border-t border-white/10 font-bold">Informações do Clube</h4>
                   <div className="text-[11px] font-barlow text-gray-500 space-y-1">
                      <p>• Logo oficial responsivo</p>
-                     <p>• Endereço Vila Mariana - SP</p>
+                     <p>• Endereço Vila Buarque, SP</p>
                      <p>• Botões oficiais Google Business</p>
                      <p>• Link direto de descadastro</p>
                   </div>
@@ -747,7 +747,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
                       <div className="border-t border-white/10 pt-6 mt-8 text-center text-xs text-gray-500 font-barlow space-y-1.5">
                          <p className="uppercase font-oswald text-gray-400 tracking-widest">Upgrade Club, O Único Foco em Fetiches e Naturismo</p>
                          <p>R. Santa Isabel, 198, Vila Buarque | São Paulo, SP</p>
-                         <p>rgbarclubleather@gmail.com | rgbarclub.com.br</p>
+                         <p>contato@upgradeclub.com.br | upgradeclub.com.br</p>
                       </div>
                    </div>
                 </div>
@@ -784,29 +784,29 @@ function getDefaultSubject(flowId: string, flowName: string): string {
     case 'n_ingresso': return '[ADMIN] NOVO INGRESSO COMPRADO! - {evento}';
     case 'n_agendamento': return '[ADMIN] NOVO AGENDAMENTO! - {servico}';
     case 'n_whatsapp': return '[ADMIN] NOVO WHATSAPP! - {assunto}';
-    case 'ev_interesse': return '[RG] Não perca seu lugar no evento {evento}!';
-    case 'ev_aprovada': return '[RG] INGRESSO COMPRADO | {evento}';
-    case 'ev_abertura': return '[RG] O RG abre em 1 hora! Prepare-se para {evento}';
-    case 'ev_mudanca': return '[RG] AVISO IMPORTANTE: Mudança no evento {evento}';
-    case 'ev_avaliacao': return '[RG] Como foi sua experiência no evento {evento}?';
-    case 'age_solicita': return '[RG] Solicitação de Agendamento Recebida - {servico}';
-    case 'age_confirma': return '[RG] Confirmação de Agendamento - {servico}';
-    case 'age_avaliacao': return '[RG] Como foi seu atendimento de {servico}?';
-    case 'loj_abandono': return '[RG] Não perca seus itens da Loja RG Bar Club!';
-    case 'loj_aprovada': return '[RG] Compra Aprovada na Loja Oficial! Pedido #{codigo}';
-    case 'loj_avaliacao': return '[RG] O que achou da sua compra na Loja RG?';
-    case 'pdv_cadastro': return '[RG] Bem-vindo à Área de Membros do RG Bar Club!';
-    case 'pdv_fechamento': return '[RG] Resumo do seu consumo - {evento}';
-    case 'pdv_fatura': return '[RG] Fechamento de Caixa e Relatório Diário - {data}';
-    case 'pdv_estoque': return '[RG] Fechamento e Conferência de Estoque - {data}';
-    case 'mem_inscricao': return '[RG] Bem-vindo ao Clube! Conheça seus benefícios de Membro';
-    case 'vou_cadastro': return '[RG] Seu Voucher de R$30 está liberado!';
-    case 'vou_vence': return '[RG] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!';
-    case 'mem_bonus': return '[RG] Atualização de Pontos e Fidelidade RG';
-    case 'not_resgate_vip': return '[RG] PARABÉNS! Você conquistou um benefício VIP resgatável!';
-    case 'not_news': return '[RG] PROGRAMAÇÃO DA SEMANA | {data_inicio} a {data_fim}';
-    case 'ev_sabado': return '[RG] {evento_nome} | HOJE NO RG BAR CLUB!';
-    default: return `[RG] ${flowName}`;
+    case 'ev_interesse': return '[Upgrade Club] Não perca seu lugar no evento {evento}!';
+    case 'ev_aprovada': return '[Upgrade Club] INGRESSO COMPRADO | {evento}';
+    case 'ev_abertura': return '[Upgrade Club] O RG abre em 1 hora! Prepare-se para {evento}';
+    case 'ev_mudanca': return '[Upgrade Club] AVISO IMPORTANTE: Mudança no evento {evento}';
+    case 'ev_avaliacao': return '[Upgrade Club] Como foi sua experiência no evento {evento}?';
+    case 'age_solicita': return '[Upgrade Club] Solicitação de Agendamento Recebida - {servico}';
+    case 'age_confirma': return '[Upgrade Club] Confirmação de Agendamento - {servico}';
+    case 'age_avaliacao': return '[Upgrade Club] Como foi seu atendimento de {servico}?';
+    case 'loj_abandono': return '[Upgrade Club] Não perca seus itens da Loja Upgrade Club!';
+    case 'loj_aprovada': return '[Upgrade Club] Compra Aprovada na Loja Oficial! Pedido #{codigo}';
+    case 'loj_avaliacao': return '[Upgrade Club] O que achou da sua compra na Loja Upgrade Club?';
+    case 'pdv_cadastro': return '[Upgrade Club] Bem-vindo à Área de Membros do Upgrade Club!';
+    case 'pdv_fechamento': return '[Upgrade Club] Resumo do seu consumo - {evento}';
+    case 'pdv_fatura': return '[Upgrade Club] Fechamento de Caixa e Relatório Diário - {data}';
+    case 'pdv_estoque': return '[Upgrade Club] Fechamento e Conferência de Estoque - {data}';
+    case 'mem_inscricao': return '[Upgrade Club] Bem-vindo ao Clube! Conheça seus benefícios de Membro';
+    case 'vou_cadastro': return '[Upgrade Club] Seu Voucher de R$30 está liberado!';
+    case 'vou_vence': return '[Upgrade Club] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!';
+    case 'mem_bonus': return '[Upgrade Club] Atualização de Pontos e Fidelidade RG';
+    case 'not_resgate_vip': return '[Upgrade Club] PARABÉNS! Você conquistou um benefício VIP resgatável!';
+    case 'not_news': return '[Upgrade Club] PROGRAMAÇÃO DA SEMANA | {data_inicio} a {data_fim}';
+    case 'ev_sabado': return '[Upgrade Club] {evento_nome} | HOJE NO UPGRADE CLUB!';
+    default: return `[Upgrade Club] ${flowName}`;
   }
 }
 
@@ -821,7 +821,7 @@ function getTemplateContent(flowId: string) {
   switch (flowId) {
     case 'n_ingresso':
       title = 'NOVO INGRESSO COMPRADO!';
-      text1 = 'Notificação administrativa oficial do RG Bar Club.';
+      text1 = 'Notificação administrativa oficial do Upgrade Club.';
       text2 = 'Um novo ingresso antecipado foi comprado e aprovado com sucesso.';
       details = [
         ['Cliente:', '{nome} {sobrenome}'],
@@ -895,11 +895,11 @@ function getTemplateContent(flowId: string) {
 
     case 'ev_abertura':
       title = 'O RG abre em 1 hora!';
-      text2 = 'O RG Bar Club abre suas portas em 1 hora! Já pode ir se preparando para curtir a noite do evento <strong>{evento}</strong>.\n\n{descricao}';
+      text2 = 'O Upgrade Club abre suas portas em 1 hora! Já pode ir se preparando para curtir a noite do evento <strong>{evento}</strong>.\n\n{descricao}';
       details = [
         ['Evento:', '{evento}'],
         ['Horário de Abertura:', '{horario}'],
-        ['Local:', 'Rua Rio Grande, 33 - Vila Mariana | SP']
+        ['Local:', 'Rua Santa Isabel, 200, Vila Buarque | SP']
       ];
       buttonText = 'Ver Informações do Evento';
       break;
@@ -944,7 +944,7 @@ function getTemplateContent(flowId: string) {
       details = [
         ['Serviço:', '{servico}'],
         ['Data e Horário:', '{data} às {horario}'],
-        ['Endereço:', 'Rua Rio Grande, 33 - Vila Mariana | SP'],
+        ['Endereço:', 'Rua Santa Isabel, 200, Vila Buarque | SP'],
         ['Orientações:', '{orientacoes}']
       ];
       buttonText = 'Ver Detalhes';
@@ -962,7 +962,7 @@ function getTemplateContent(flowId: string) {
 
     case 'loj_abandono':
       title = 'Seus produtos continuam no carrinho!';
-      text2 = 'Você iniciou uma compra na Loja Oficial RG Bar Club mas não concluiu o pagamento. Seus itens continuam reservados temporariamente!';
+      text2 = 'Você iniciou uma compra na Loja Oficial Upgrade Club mas não concluiu o pagamento. Seus itens continuam reservados temporariamente!';
       details = [
         ['Produto:', '{produto}'],
         ['Valor:', 'R$ {valor}']
@@ -985,7 +985,7 @@ function getTemplateContent(flowId: string) {
 
     case 'loj_avaliacao':
       title = 'O que achou dos seus produtos?';
-      text2 = 'Sua compra foi entregue/retirada! Conte-nos o que achou da qualidade dos produtos e da experiência na Loja RG.';
+      text2 = 'Sua compra foi entregue/retirada! Conte-nos o que achou da qualidade dos produtos e da experiência na Loja Upgrade Club.';
       details = [
         ['Pedido:', '#{codigo}']
       ];
@@ -993,7 +993,7 @@ function getTemplateContent(flowId: string) {
       break;
 
     case 'pdv_cadastro':
-      title = 'Bem-vindo ao RG Bar Club!';
+      title = 'Bem-vindo ao Upgrade Club!';
       text2 = 'Seu cadastro de membro foi realizado com sucesso em nosso balcão! Você agora pode acessar a área exclusiva de Membros para consultar seus ingressos, vouchers, pontuação e histórico.';
       details = [
         ['Acesso:', 'E-mail + CPF no portal'],
@@ -1003,7 +1003,7 @@ function getTemplateContent(flowId: string) {
       break;
 
     case 'pdv_fechamento':
-      title = 'Resumo da sua noite no RG Bar Club';
+      title = 'Resumo da sua noite no Upgrade Club';
       text2 = 'Agradecemos sua visita! Abaixo está o comprovante detalhado e discreto de encerramento da sua comanda.';
       details = [
         ['Evento:', '{evento}'],
@@ -1048,7 +1048,7 @@ function getTemplateContent(flowId: string) {
       break;
 
     case 'mem_inscricao':
-      title = 'Você agora é Membro do RG Bar Club!';
+      title = 'Você agora é Membro do Upgrade Club!';
       text2 = 'Bem-vindo ao clube! Como membro cadastrado, você tem acesso exclusivo a benefícios reais:\n\n• Acompanhar ingressos e vouchers antecipados\n• Consultar pontuação do programa de fidelidade\n• Premiações e promoções exclusivas\n• Reservas de armários e agendamentos';
       details = [
         ['Acesso:', 'E-mail + CPF ou Google'],
@@ -1071,7 +1071,7 @@ function getTemplateContent(flowId: string) {
 
     case 'vou_vence':
       title = 'Último dia para usar seu Voucher de R$ 30!';
-      text2 = 'Atenção: seu voucher de consumo expira <strong>HOJE</strong>! Não perca a oportunidade de curtir a noite no RG Bar Club com este benefício.';
+      text2 = 'Atenção: seu voucher de consumo expira <strong>HOJE</strong>! Não perca a oportunidade de curtir a noite no Upgrade Club com este benefício.';
       details = [
         ['Código:', '{codigo}'],
         ['Valor:', 'R$ 30,00'],
@@ -1106,12 +1106,12 @@ function getTemplateContent(flowId: string) {
       break;
 
     case 'not_news':
-      title = 'Programação Semanal do RG Bar Club';
+      title = 'Programação Semanal do Upgrade Club';
       text2 = 'Confira os destaques da nossa programação desta semana! Garanta seu ingresso antecipado com desconto e evite filas.';
       details = [
         ['Período:', '{data_inicio} a {data_fim}'],
         ['Destaques:', 'Eventos Fetiche, Naturismo e Cruising'],
-        ['Local:', 'Rua Rio Grande, 33 - Vila Mariana | SP']
+        ['Local:', 'Rua Santa Isabel, 200, Vila Buarque | SP']
       ];
       buttonText = 'Ver Programação Completa';
       break;
@@ -1131,7 +1131,7 @@ function getTemplateContent(flowId: string) {
       break;
 
     default:
-      title = 'Comunicado RG Bar Club';
+      title = 'Comunicado Upgrade Club';
       text2 = 'Mensagem automática do sistema.';
       buttonText = 'Acessar Site';
   }
@@ -1154,7 +1154,7 @@ function generatePreviewHtml(t: ReturnType<typeof getTemplateContent>, flowId: s
     <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
       <div style="max-width: 600px; margin: 0 auto; background-color: #0a0a0a; border: 1px solid #222222; border-radius: 8px; overflow: hidden; color: #ffffff;">
         <div style="background-color: #000000; padding: 25px 20px; text-align: center; border-bottom: 2px solid #d10a0a;">
-          <h2 style="color: #3b4cff; margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">RG BAR CLUB</h2>
+          <h2 style="color: #3b4cff; margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">UPGRADE CLUB</h2>
           <p style="color: #888888; font-size: 11px; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Leather, Rubber, Naturism & Cruising</p>
         </div>
         <div style="padding: 30px 25px;">
@@ -1168,13 +1168,13 @@ function generatePreviewHtml(t: ReturnType<typeof getTemplateContent>, flowId: s
             </table>
           </div>` : ''}
           <div style="text-align: center; margin-top: 30px;">
-            <a href="https://rgbarclub.com.br" style="background-color: #d10a0a; color: #ffffff; padding: 12px 28px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; border-radius: 4px; display: inline-block;">${t.buttonText}</a>
+            <a href="https://upgradeclub.com.br" style="background-color: #d10a0a; color: #ffffff; padding: 12px 28px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; border-radius: 4px; display: inline-block;">${t.buttonText}</a>
           </div>
         </div>
         <div style="background-color: #050505; padding: 20px; text-align: center; border-top: 1px solid #1a1a1a; font-size: 11px; color: #666666; line-height: 1.5;">
-          <p style="margin: 0 0 5px 0; color: #888888; font-weight: bold;">RG BAR CLUB</p>
-          <p style="margin: 0 0 5px 0;">Rua Rio Grande, 33, Vila Mariana | São Paulo, SP</p>
-          <p style="margin: 0;">WhatsApp: (11) 92659-6659 | rgbarclubleather@gmail.com</p>
+          <p style="margin: 0 0 5px 0; color: #888888; font-weight: bold;">UPGRADE CLUB</p>
+          <p style="margin: 0 0 5px 0;">Rua Santa Isabel, 200, Vila Buarque | São Paulo, SP</p>
+          <p style="margin: 0;">WhatsApp: (11) 92659-6659 | contato@upgradeclub.com.br</p>
         </div>
       </div>
     </body>

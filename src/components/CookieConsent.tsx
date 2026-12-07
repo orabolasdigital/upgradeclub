@@ -127,7 +127,7 @@ export function CookieConsent() {
                       Sua Privacidade e Cookies (LGPD)
                     </h4>
                     <p className="text-xs md:text-sm text-gray-300 font-barlow leading-relaxed">
-                      Utilizamos cookies e tecnologias similares para garantir o funcionamento seguro do site, personalizar conteúdos, analisar o tráfego e melhorar a sua experiência no <strong>RG Bar Club</strong>, em total conformidade com a <strong>LGPD (Lei Geral de Proteção de Dados)</strong>.
+                      Utilizamos cookies e tecnologias similares para garantir o funcionamento seguro do site, personalizar conteúdos, analisar o tráfego e melhorar a sua experiência no <strong>Upgrade Club</strong>, em total conformidade com a <strong>LGPD (Lei Geral de Proteção de Dados)</strong>.
                     </p>
                     <div className="flex items-center gap-3 pt-1">
                       <Link 

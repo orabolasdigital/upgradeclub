@@ -32,8 +32,6 @@ const Sobre = React.lazy(() => import('./pages/Sobre').then(m => ({ default: m.S
 const Guias = React.lazy(() => import('./pages/Guias').then(m => ({ default: m.Guias })));
 const GuideDetails = React.lazy(() => import('./pages/GuideDetails').then(m => ({ default: m.GuideDetails })));
 const Loja = React.lazy(() => import('./pages/Loja').then(m => ({ default: m.Loja })));
-const Massagem = React.lazy(() => import('./pages/Massagem'));
-const Barbearia = React.lazy(() => import('./pages/Barbearia'));
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 const ClientDashboard = React.lazy(() => import('./pages/ClientDashboard').then(m => ({ default: m.ClientDashboard })));
 const EventDetails = React.lazy(() => import('./pages/EventDetails').then(m => ({ default: m.EventDetails })));
@@ -97,28 +95,28 @@ function SubdomainHandler() {
 
   useEffect(() => {
     const isPainelSubdomain = typeof window !== 'undefined' && (
-      window.location.hostname === 'painel.rgbarclub.com' || 
+      window.location.hostname === 'painel.upgradeclub.com.br' ||
       window.location.search.includes('subdomain=painel') ||
       (typeof localStorage !== 'undefined' && localStorage.getItem('simulate_subdomain') === 'painel')
     );
 
     const isMainDomain = typeof window !== 'undefined' && (
-      window.location.hostname === 'rgbarclub.com' || 
-      window.location.hostname === 'www.rgbarclub.com'
+      window.location.hostname === 'upgradeclub.com.br' ||
+      window.location.hostname === 'www.upgradeclub.com.br'
     );
 
     if (isMainDomain) {
       if (location.pathname === '/painel') {
-        window.location.href = `https://painel.rgbarclub.com/${location.search}`;
+        window.location.href = `https://painel.upgradeclub.com.br/${location.search}`;
       } else if (location.pathname.startsWith('/pdv')) {
-        window.location.href = `https://painel.rgbarclub.com${location.pathname}${location.search}`;
+        window.location.href = `https://painel.upgradeclub.com.br${location.pathname}${location.search}`;
       }
     }
 
     if (isPainelSubdomain) {
       const allowedPaths = ['/', '/pdv', '/pdv/espelho', '/painel'];
       if (!allowedPaths.includes(location.pathname)) {
-        window.location.href = `https://rgbarclub.com${location.pathname}${location.search}`;
+        window.location.href = `https://upgradeclub.com.br${location.pathname}${location.search}`;
       }
     }
   }, [location]);
@@ -137,7 +135,7 @@ const PageLoadingFallback = () => (
 
 export default function App() {
   const isPainelSubdomain = typeof window !== 'undefined' && (
-    window.location.hostname === 'painel.rgbarclub.com' || 
+    window.location.hostname === 'painel.upgradeclub.com.br' ||
     window.location.search.includes('subdomain=painel') ||
     (typeof localStorage !== 'undefined' && localStorage.getItem('simulate_subdomain') === 'painel')
   );
@@ -250,11 +248,7 @@ export default function App() {
                     <Locacao />
                   </ProtectedRoute>
                 } />
-                <Route path="/massagem" element={
-                  <ProtectedRoute pageKey="Massagem">
-                    <Massagem />
-                  </ProtectedRoute>
-                } />
+                <Route path="/massagem" element={<Navigate to="/" replace />} />
                 <Route path="/barbearia" element={<Navigate to="/" replace />} />
                 <Route path="/reservas" element={<Navigate to="/locacao" replace />} />
                 

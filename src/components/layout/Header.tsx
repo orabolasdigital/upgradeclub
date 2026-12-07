@@ -190,7 +190,7 @@ export function Header() {
   };
 
   const isProductionMainDomain = typeof window !== 'undefined' && (
-    window.location.hostname === 'rgbarclub.com' || window.location.hostname === 'www.rgbarclub.com'
+    window.location.hostname === 'upgradeclub.com.br' || window.location.hostname === 'upgradeclub.com.br'
   );
 
   return (
@@ -207,8 +207,8 @@ export function Header() {
       </svg>
 
       <header className={`rg-header ${isScrolled ? 'scrolled' : ''}`} id="main-header">
-          <Link to="/" className="rg-logo flex items-center shrink-0" aria-label="RG Bar Club Início">
-              <img src={logoUrl} alt="RG Bar Club Logo" className="h-10 md:h-12 w-auto object-contain" decoding="async" fetchPriority="high" />
+          <Link to="/" className="rg-logo flex items-center shrink-0" aria-label="Upgrade Club Início">
+              <img src={logoUrl} alt="Upgrade Club Logo" className="h-10 md:h-12 w-auto object-contain" decoding="async" fetchPriority="high" />
           </Link>
 
           <nav className="rg-nav-desktop">
@@ -268,7 +268,7 @@ export function Header() {
 
                   {isProductionMainDomain ? (
                     <a 
-                      href="https://painel.rgbarclub.com/" 
+                      href="https://painel.upgradeclub.com.br/" 
                       className="nav-item flex items-center justify-center p-2 text-gray-400 hover:text-white transition-colors" 
                       title="Painel de Controle" 
                       aria-label="Painel de Controle"

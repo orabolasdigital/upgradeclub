@@ -733,7 +733,7 @@ export function PDV() {
           body: JSON.stringify({
             relatorio: relatorioObj,
             htmlBody,
-            subject: `[FECHADO PELO SISTEMA - FORA DO PRAZO] [RG BAR CLUB] Relatório de Fechamento de Caixa - ${new Date().toLocaleDateString('pt-BR')} (${relatorioObj.evento})`
+            subject: `[FECHADO PELO SISTEMA - FORA DO PRAZO] [UPGRADE CLUB] Relatório de Fechamento de Caixa - ${new Date().toLocaleDateString('pt-BR')} (${relatorioObj.evento})`
           })
         });
       } catch (errEmail) {

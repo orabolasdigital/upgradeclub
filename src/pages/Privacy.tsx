@@ -54,7 +54,7 @@ export function Privacy() {
     <div className="w-full flex-grow flex flex-col items-center">
       <SEO 
          title={config.seoTitle || "Política de Privacidade"} 
-         description={config.seoDescription || "Termos e políticas de privacidade do RG Bar Club."} 
+         description={config.seoDescription || "Termos e políticas de privacidade do Upgrade Club."} 
          keywords={config.seoKeywords}
          image={config.seoImage}
          ogTitle={config.ogTitle}

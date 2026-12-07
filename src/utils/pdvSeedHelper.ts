@@ -1,7 +1,6 @@
 import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { DEFAULT_MENU_DATA } from '../data/defaultMenu';
-import { DEFAULT_DRINKS_DATA, DEFAULT_COMBOS_DATA } from '../data/defaultCombos';
 import { adminSave } from './adminApi';
 
 export const DEFAULT_ARMARIOS_CONFIG = [
@@ -172,58 +171,6 @@ export function buildConsolidatedBarCatalog(): ConsolidatedBarCatalogItem[] {
         showOnSite: true,
       });
     }
-  }
-
-  for (const drink of DEFAULT_DRINKS_DATA) {
-    const venda = parsePriceValue(drink.preco);
-    items.push({
-      id: `bar_autorais_${slugifyId(drink.id || drink.nome)}`,
-      codigo: String(seq++).padStart(4, '0'),
-      nome: drink.nome,
-      categoria: 'Autorais',
-      grupo: '/combos, PDV',
-      embalagem: 'Copo 280ml',
-      especificacao: 'Copo 280ml',
-      descricao: drink.desc || '',
-      tipo_produto: 'Consumível',
-      custo: Number((venda * 0.35).toFixed(2)),
-      venda,
-      estoqueAtual: 20,
-      estoqueMinimo: 4,
-      estoqueMaximo: 40,
-      tributacao: 'Autorais',
-      ativo: true,
-      status: 'ativo',
-      imagem: drink.img || '',
-      hideFromPDV: false,
-      showOnSite: true,
-    });
-  }
-
-  for (const combo of DEFAULT_COMBOS_DATA) {
-    const venda = parsePriceValue(combo.preco);
-    items.push({
-      id: `bar_combos_${slugifyId(combo.id || combo.nome)}`,
-      codigo: String(seq++).padStart(4, '0'),
-      nome: combo.nome,
-      categoria: 'Combos',
-      grupo: '/combos, PDV',
-      embalagem: 'Combo',
-      especificacao: combo.itens || 'Combo',
-      descricao: combo.desc || '',
-      tipo_produto: 'Consumível',
-      custo: Number((venda * 0.4).toFixed(2)),
-      venda,
-      estoqueAtual: 15,
-      estoqueMinimo: 3,
-      estoqueMaximo: 30,
-      tributacao: 'Combos',
-      ativo: true,
-      status: 'ativo',
-      imagem: combo.img || '',
-      hideFromPDV: false,
-      showOnSite: true,
-    });
   }
 
   for (const toy of TOYS_SEED_ITEMS) {

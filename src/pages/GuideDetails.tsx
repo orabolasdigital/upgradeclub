@@ -627,7 +627,7 @@ export function GuideDetails() {
                    </form>
                </div>
                
-               {/* Coluna Direita: Contatos Oficiais RG Bar Club (sem site e sem horários) */}
+               {/* Coluna Direita: Contatos Oficiais Upgrade Club (sem site e sem horários) */}
                <div className="md:w-5/12 w-full bg-zinc-950/80 border border-white/10 rounded-xl p-5 flex flex-col gap-3 shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                      <span className="font-oswald text-base text-[#d10a0a] uppercase font-bold tracking-wider">UPGRADE CLUB</span>
@@ -643,9 +643,9 @@ export function GuideDetails() {
                         <span className="font-mono text-xs text-zinc-400">Tel:</span>
                         <span className="font-mono text-sm group-hover:underline">(11) 5469-1960</span>
                      </a>
-                     <a href="mailto:rgbarclubleather@gmail.com" className="flex items-center gap-2.5 text-zinc-200 hover:text-[#d10a0a] transition-colors group">
+                     <a href="mailto:contato@upgradeclub.com.br" className="flex items-center gap-2.5 text-zinc-200 hover:text-[#d10a0a] transition-colors group">
                         <EnvelopeSimple size={20} className="text-[#d10a0a] shrink-0" weight="fill" />
-                        <span className="text-xs break-all group-hover:underline">rgbarclubleather@gmail.com</span>
+                        <span className="text-xs break-all group-hover:underline">contato@upgradeclub.com.br</span>
                      </a>
                      <div className="flex items-start gap-2.5 text-zinc-300">
                         <MapPin size={20} className="text-[#d10a0a] shrink-0 mt-0.5" weight="fill" />

@@ -162,7 +162,7 @@ export const BLOCKED_EMAILS = [
   'rgbarclub@gmail.com',
   'rgbarclub33@gmail.com',
   'rgbarclubleathers@gmail.com',
-  'rgbarclubleather@gmail.com',
+  'contato@upgradeclub.com.br',
   // Contatos e e-mails bloqueados para cadastro e acesso:
   'aaa@yahoo.com',
   'adrianinhogurulhos@gmail.com',

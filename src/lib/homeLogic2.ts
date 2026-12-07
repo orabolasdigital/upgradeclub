@@ -5,135 +5,35 @@ export function runHomeLogic() {
   initHomeLogic();
 
   const NOTICIAS_DB = [
-      { 
-          title: "Guia da Primeira Vez", 
-          url: "/guias", 
-          img: "/media/wix_1781725028862_zm73bs.png", 
-          excerpt: "Tudo o que você precisa saber antes de visitar o clube pela primeira vez. Dicas práticas, regras de convivência e como aproveitar ao máximo.",
+      {
+          title: "Primeira vez no Upgrade Club: o que esperar, dress code e dicas",
+          url: "/guias/primeira-vez-no-upgrade-club",
+          img: "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg",
+          excerpt: "Confira como funciona o acesso, vestiário com armários, dress code livre, uso de celular e o clima sem patrulhamento na Vila Buarque.",
           portalLogo: "https://static.wixstatic.com/media/02c8e0_5ae9bb780eba446bb4f91e6dcd1f550b~mv2.png",
-          date: "GUIA OFICIAL",
-          portalName: "RG Bar Club",
+          date: "GUIA DO CLUBE",
+          portalName: "Upgrade Club",
           portalColor: "#3b4cff"
       },
-      { 
-          title: "Código de Conduta e Sigilo", 
-          url: "/guias", 
-          img: "/media/wix_1781725028955_atmrp.png", 
-          excerpt: "O que acontece aqui, fica aqui. Conheça as regras essenciais de respeito, sigilo e consentimento obrigatórios dentro do nosso espaço.",
+      {
+          title: "Upgrade Boys: como funciona o conceito de Boys Interativos do clube",
+          url: "/guias/upgrade-boys-como-funciona-a-experiencia",
+          img: "https://static.wixstatic.com/media/02c8e0_4cf552f4e8f74c7ba14305d9258b8261~mv2.jpg",
+          excerpt: "Entenda o formato inspirado nas festas europeias que apimenta as noites do Upgrade Club com apresentações e interação respeitosa.",
           portalLogo: "https://static.wixstatic.com/media/02c8e0_5ae9bb780eba446bb4f91e6dcd1f550b~mv2.png",
-          date: "LEITURA OBRIGATÓRIA",
-          portalName: "RG Bar Club",
+          date: "INTERATIVOS",
+          portalName: "Upgrade Club",
           portalColor: "#d10a0a"
       },
-      { 
-          title: "Dicionário de Fetiches", 
-          url: "/guias", 
-          img: "/media/wix_1781725029001_oc3drq.png", 
-          excerpt: "Leather, Gear, Scat, Piss, Pig e muito mais. Entenda os termos, códigos e dinâmicas das nossas noites temáticas para escolher a sua.",
+      {
+          title: "Por dentro dos 400m²: bar, lounge, labirinto cruising, 4 slings e BDSM",
+          url: "/guias/estrutura-400m2-cruising-slings-bar-bdsm",
+          img: "https://static.wixstatic.com/media/02c8e0_b492c3b4949345cc86a7195f6092d712~mv2.jpg",
+          excerpt: "Conheça cada ambiente climatizado do Upgrade Club em São Paulo, eleito o melhor sex club no Guia Gay São Paulo.",
           portalLogo: "https://static.wixstatic.com/media/02c8e0_5ae9bb780eba446bb4f91e6dcd1f550b~mv2.png",
-          date: "GUIA TEMÁTICO",
-          portalName: "RG Bar Club",
+          date: "ESTRUTURA",
+          portalName: "Upgrade Club",
           portalColor: "#3b4cff"
-      },
-      { 
-          title: "RG Bar Club Quinta", 
-          url: "https://www.guiagaysaopaulo.com.br/agenda/hot/rg-bar-club-quinta", 
-          img: "/media/wix_1781725029058_4mtyg.png", 
-          excerpt: "Confira a programação imperdível das quintas-feiras no RG Bar Club. Uma noite pensada para quem busca conexões reais e muita intensidade.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "12 MAR 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Fist Club", 
-          url: "https://www.guiagaysaopaulo.com.br/agenda/hot/fist-club", 
-          img: "/media/wix_1781725029146_kxdzl.png", 
-          excerpt: "A noite exclusiva para os amantes e curiosos da prática. Saiba tudo sobre o encontro oficial da comunidade fisting no RG Bar.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "05 MAR 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Petplay", 
-          url: "https://www.guiagaysaopaulo.com.br/agenda/hot/petplay", 
-          img: "/media/wix_1781725029202_l15vhc.png", 
-          excerpt: "Liberdade e instinto: conheça a festa dedicada ao universo petplay que está a agitar a cena underground paulistana.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "28 FEV 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Encontro BZR Pig Fetish", 
-          url: "https://www.guiagaysaopaulo.com.br/agenda/hot/encontro-bzr-pig-fetish", 
-          img: "/media/wix_1781725029297_v1dnzc.png", 
-          excerpt: "O lema é prazer sem discriminação. Explore o fetiche pig no ambiente mais seguro e preparado de São Paulo.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "15 FEV 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Clube de sexo de São Paulo aluga consolos", 
-          url: "https://www.guiagaysaopaulo.com.br/noticias/acontece/clube-de-sexo-de-sao-paulo-aluga-consolos.-tem-ate-de-40-cm", 
-          img: "/media/wix_1781725029353_qluh2q.png", 
-          excerpt: "Inovação no prazer: o clube inova ao oferecer um acervo impressionante para os frequentadores mais exigentes.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "02 FEV 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Prazer pig: clube de sexo tem festa de scat", 
-          url: "https://www.guiagaysaopaulo.com.br/noticias/acontece/prazer-pig-clube-de-sexo-de-sao-paulo-tem-festa-de-scat", 
-          img: "/media/wix_1781725029434_edgsd.png", 
-          excerpt: "Atendendo a pedidos, o clube oficializa a sua noite dedicada a práticas extremas, garantindo infraestrutura e sigilo total.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "20 JAN 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Cena Leather de São Paulo é avaliada como positiva", 
-          url: "https://www.guiagaysaopaulo.com.br/noticias//mesmo-restrita-cena-leather-de-sao-paulo-e-avaliada-como-positiva", 
-          img: "/media/wix_1781725028862_zm73bs.png", 
-          excerpt: "Uma análise aprofundada sobre a força e resistência da cultura do couro na noite e nos clubes fetichistas da capital.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "10 JAN 2026",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Leitores escolhem os melhores de 2014", 
-          url: "https://www.guiagaysaopaulo.com.br/noticias//leitores-do-guia-gay-sao-paulo-escolhem-os-melhores-de-2014", 
-          img: "/media/wix_1781725029498_v36mhb.png", 
-          excerpt: "Relembre os destaques e os nomes que marcaram época na cena arco-íris, segundo a votação exclusiva do público.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "DEZ 2014",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Veja os melhores locais e eventos de 2015", 
-          url: "https://www.guiagaysaopaulo.com.br/noticias//veja-os-melhores-locais-eventos-e-obras-lgbt-de-sao-paulo-em-2015", 
-          img: "/media/wix_1781725028955_atmrp.png", 
-          excerpt: "O roteiro definitivo com os clubes, bares e eventos que dominaram a cena paulistana num ano inesquecível.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "DEZ 2015",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
-      },
-      { 
-          title: "Vote no prêmio Melhores do Guia Gay", 
-          url: "https://www.guiagaysaopaulo.com.br/noticias/acontece/vote-no-premio-melhores-2025-do-guia-gay-sao-paulo", 
-          img: "/media/wix_1781725029001_oc3drq.png", 
-          excerpt: "Participe e decida que nomes fizeram por merecer estar no topo de um dos maiores roteiros arco-íris do mundo.",
-          portalLogo: "https://ui-avatars.com/api/?name=Guia+Gay&background=e81e85&color=fff&bold=true",
-          date: "NOV 2025",
-          portalName: "Guia Gay São Paulo",
-          portalColor: "#e81e85"
       }
   ];
 
@@ -141,7 +41,7 @@ export function runHomeLogic() {
       const container = document.getElementById('noticiasScroll');
       if(!container) return;
 
-      const defaultImg = "/media/wix_1781725028692_2z4obl.jpg";
+      const defaultImg = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
 
       container.innerHTML = NOTICIAS_DB.map(noticia => {
           const img = noticia.img || defaultImg;

@@ -45,7 +45,7 @@ export function ClubGalleryCarousel() {
               .filter((i: any) => i.image && !i.link)
               .map((i: any) => ({
                 image: i.image,
-                title: i.label || i.title || cat.title || 'Estrutura RG Bar Club',
+                title: i.label || i.title || cat.title || 'Estrutura Upgrade Club',
                 category: cat.title || 'Espaço'
               }))
           );

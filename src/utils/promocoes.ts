@@ -277,7 +277,7 @@ export function upsertNonCumulativeReplayVoucher(existingVouchers: any[], newRep
 }
 
 /**
- * As 7 promoções oficiais vigentes do RG Bar Club na ordem exata de exibição:
+ * As 7 promoções oficiais vigentes do Upgrade Club na ordem exata de exibição:
  * Destaque topo:
  *   1. Replay (EM EVIDÊNCIA / DESTAQUE)
  * Linha 1 (ao lado):
@@ -399,7 +399,7 @@ export function getOfficialPromotions(wppNum: string = '5511963517102'): Officia
       nomePDV: 'UPGRADE BOY',
       tag: '👑 INTERATIVO COM CACHÊ',
       descricao:
-        'Quer ser o interativo da noite no RG Bar Club e ainda ganhar cachê? A seleção é divulgada em todas as nossas redes sociais e o cadastro deve ser feito diretamente pelo nosso WhatsApp oficial.',
+        'Quer ser o interativo da noite no Upgrade Club e ainda ganhar cachê? A seleção é divulgada em todas as nossas redes sociais e o cadastro deve ser feito diretamente pelo nosso WhatsApp oficial.',
       descricaoPDV:
         'Interativo da noite selecionado via cadastro no WhatsApp com direito a entrada liberada e cachê combinado.',
       icon: 'crown',

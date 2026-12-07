@@ -279,7 +279,7 @@ export function PDVEspelhamento({ activeComandaId, caixaAberto, checkoutState, e
         <div className={`flex w-full h-full items-center justify-center rounded-xl border ${!isEspelho && isLight ? "bg-white border-2 border-[#d10a0a]/40 shadow-sm" : "bg-black border-white/10"}`}>
            <img
              src={!isEspelho && isLight ? BRAND_LOGOS.horizontalDark : BRAND_LOGOS.squareWhite}
-             alt="RG Bar Club"
+             alt="Upgrade Club"
              className={`w-[300px] object-contain ${!isEspelho && isLight ? "opacity-25" : "opacity-20"}`}
            />
         </div>

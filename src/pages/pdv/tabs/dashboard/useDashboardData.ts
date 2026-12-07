@@ -1004,7 +1004,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
           tema: d.tema
         };
       });
-      // Gráfico de Horários (Clientes) - Conforme regras operacionais do RG Bar Club:
+      // Gráfico de Horários (Clientes) - Conforme regras operacionais do Upgrade Club:
       // - Abre das 18h às 23h (domingo a sexta) e aos sábados até as 02h.
       // - Considerar horário sempre a partir das 16h; final 24h (00h) e aos sábados as 04h.
       // - 04h às 10h: juntar tudo e dividir entre as 02h e 04h (horas 2 e 3).

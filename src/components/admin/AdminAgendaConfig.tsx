@@ -160,7 +160,7 @@ export function AdminAgendaConfig({ onBack }: { onBack: () => void }) {
       // Auto-preenchimento obrigatório e inteligente de redes sociais / thumbnail
       if (!payload.socialShareTitle && payload.title) {
         const emojiStr = payload.emoji ? `${payload.emoji} ` : '';
-        payload.socialShareTitle = `${emojiStr}${payload.title} | RG Bar Club`;
+        payload.socialShareTitle = `${emojiStr}${payload.title} | Upgrade Club`;
       }
       if (!payload.socialShareDesc) {
         const parts: string[] = [];
@@ -175,7 +175,7 @@ export function AdminAgendaConfig({ onBack }: { onBack: () => void }) {
           const tagsStr = rawTags.replace(/,/g, ' ').split(' ').filter(Boolean).map((t: string) => t.startsWith('#') ? t : `#${t}`).join(' ');
           if (tagsStr) parts.push(tagsStr);
         }
-        payload.socialShareDesc = parts.join('\n\n') || payload.description || `Confira ${payload.title} no RG Bar Club.`;
+        payload.socialShareDesc = parts.join('\n\n') || payload.description || `Confira ${payload.title} no Upgrade Club.`;
       }
       if (payload.dateImages && typeof payload.dateImages === 'object') {
         const cleanedDateImages: Record<string, string> = {};
@@ -245,7 +245,7 @@ export function AdminAgendaConfig({ onBack }: { onBack: () => void }) {
     
     // Only set fallback if imageUrl is completely empty
     if (!updatedEv.imageUrl && (titleLower.includes('truck') || titleLower.includes('turkey') || titleLower.includes('bear'))) {
-      updatedEv.imageUrl = '/images/@rgbarclub-agenda-truckbeer.webp';
+      updatedEv.imageUrl = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
     }
 
     // Automatically set socialShareImage if empty

@@ -13,7 +13,7 @@ export function AgeGate() {
 
   const isAdminOrPDV = (() => {
     const isPainelSubdomain = typeof window !== 'undefined' && (
-      window.location.hostname === 'painel.rgbarclub.com' || 
+      window.location.hostname === 'painel.upgradeclub.com.br' || 
       window.location.search.includes('subdomain=painel') ||
       (typeof localStorage !== 'undefined' && localStorage.getItem('simulate_subdomain') === 'painel')
     );

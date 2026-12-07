@@ -116,7 +116,7 @@ export function ClientDashboard() {
   }, [user, profileData.firstName, profileData.lastName, location.pathname, navigate]);
 
   useEffect(() => {
-    document.title = "Painel de Membros | RG Bar Club";
+    document.title = "Painel de Membros | Upgrade Club";
   }, []);
 
   const fetchUserHistory = async (emailStr: string, userCpf?: string, userPhone?: string) => {
@@ -419,7 +419,7 @@ export function ClientDashboard() {
                id: 'promo_junte_ganhe',
                nome: 'Junte e Ganhe',
                tipo: 'Pontos',
-               descricao: 'Acumule pontos em suas compras no RG Bar Club. Ao atingir 100 pontos você recebe automaticamente um voucher para utilizar em qualquer evento de sábado.',
+               descricao: 'Acumule pontos em suas compras no Upgrade Club. Ao atingir 100 pontos você recebe automaticamente um voucher para utilizar em qualquer evento de sábado.',
                regras: { pontosResgate: 100 },
                beneficio: { tipo: 'Ingresso VIP', diasValidos: ['Sábados'] }
             },
@@ -1734,7 +1734,7 @@ Por favor, confirmem meu voucher para o evento! Obrigado!`;
 
   return (
     <>
-      <SEO title="Painel de Membros | RG Bar Club" description="Painel de membros exclusivo do RG Bar Club com ingressos, vouchers, compras e benefícios." noindex />
+      <SEO title="Painel de Membros | Upgrade Club" description="Painel de membros exclusivo do Upgrade Club com ingressos, vouchers, compras e benefícios." noindex />
     <div className="min-h-screen bg-black text-white pt-24 pb-20 font-barlow">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         
@@ -2812,7 +2812,7 @@ Por favor, confirmem meu voucher para o evento! Obrigado!`;
                   const promoJG = promocoes.find((p: any) => p.tipo === 'Pontos') || {
                     id: 'promo_junte_ganhe',
                     nome: 'Junte e Ganhe',
-                    descricao: 'Acumule pontos em suas compras no RG Bar Club (20 pts antecipado / 10 pts balcão). Ao atingir 100 pontos você ganha 1 ingresso VIP para utilizar em qualquer sábado.',
+                    descricao: 'Acumule pontos em suas compras no Upgrade Club (20 pts antecipado / 10 pts balcão). Ao atingir 100 pontos você ganha 1 ingresso VIP para utilizar em qualquer sábado.',
                     regras: { pontosResgate: 100 },
                     beneficio: { tipo: 'Ingresso VIP (Qualquer Sábado)', diasValidos: ['Sábados'] }
                   };

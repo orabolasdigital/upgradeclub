@@ -133,8 +133,8 @@ export function AdminLocationConfig({ onBack }: { onBack: () => void }) {
   const [busca, setBusca] = useState('');
   
   const [formData, setFormData] = useState<any>({
-    seoTitle: 'Locações e Quartos | RG Bar Club',
-    seoDescription: 'Alugue quartos e espaços privados no RG Bar Club para conteúdos ou encontros.',
+    seoTitle: 'Locações e Quartos | Upgrade Club',
+    seoDescription: 'Alugue quartos e espaços privados no Upgrade Club para conteúdos ou encontros.',
     seoKeywords: 'locação, quartos, privê',
     seoImage: '',
     ogTitle: '',
@@ -375,7 +375,7 @@ export function AdminLocationConfig({ onBack }: { onBack: () => void }) {
             <div className="space-y-4">
                <div>
                   <label className="block font-oswald text-gray-400 uppercase tracking-widest text-sm mb-2">Título da Página (SEO)</label>
-                  <input type="text" value={formData.seoTitle || ''} onChange={e => setFormData({...formData, seoTitle: e.target.value})} className="w-full bg-black border border-white/20 p-4 text-white focus:border-[#d10a0a] outline-none" placeholder="Locações e Quartos | RG Bar Club" />
+                  <input type="text" value={formData.seoTitle || ''} onChange={e => setFormData({...formData, seoTitle: e.target.value})} className="w-full bg-black border border-white/20 p-4 text-white focus:border-[#d10a0a] outline-none" placeholder="Locações e Quartos | Upgrade Club" />
                </div>
                <div>
                   <label className="block font-oswald text-gray-400 uppercase tracking-widest text-sm mb-2">Descrição da Página (SEO)</label>

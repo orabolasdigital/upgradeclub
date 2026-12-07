@@ -1,6 +1,6 @@
 // =========================================================================
 // HISTÓRICO MULTIANUAL CONSOLIDADO DE PRODUTOS DE BAR & CONSUMAÇÃO (2022-2026)
-// Fonte: Fechamentos de Caixa Oficiais RG Bar Club (125 Produtos Catalogados)
+// Fonte: Fechamentos de Caixa Oficiais Upgrade Club (125 Produtos Catalogados)
 // =========================================================================
 
 export interface HistoricoProdutoAnual {
@@ -4789,7 +4789,7 @@ export function getTodosMesesEstoque(
   return result;
 }
 
-// Demanda estimada por dia da semana aplicando regras operacionais do RG Bar Club:
+// Demanda estimada por dia da semana aplicando regras operacionais do Upgrade Club:
 // 1) Segunda (100%) -> Domingo
 // 2) Terça (50% / 50%) -> Quarta e Quinta
 export function getDemandaPorDiaSemana(nomeProduto: string): {

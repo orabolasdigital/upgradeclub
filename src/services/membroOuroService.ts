@@ -1,5 +1,5 @@
 /**
- * Regra Mensal "Membro Ouro" - RG Bar Club
+ * Regra Mensal "Membro Ouro" - Upgrade Club
  * 
  * Regra de Negócio:
  * - Analisa os últimos 90 dias de fechamentos (comandas pagas + compras online).
@@ -70,7 +70,7 @@ export function isBlacklistedOrStaff(contact: { nome?: string; email?: string; w
     'rgbarclub@gmail.com',
     'rgbarclub33@gmail.com',
     'rgbarclubleathers@gmail.com',
-    'vip@rgbarclub.com.br',
+    'vip@upgradeclub.com.br',
     'victorlamotta@hotmail.com',
     'simplyeidi@yahoo.com',
     'simplyeidi@gmail.com',
@@ -286,7 +286,7 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Você é Membro Ouro RG Bar Club!</title>
+  <title>Você é Membro Ouro Upgrade Club!</title>
   <style>
     body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #0b0b0f; color: #ffffff; margin: 0; padding: 20px; }
     .container { max-width: 600px; margin: 0 auto; background: linear-gradient(180deg, #181524 0%, #0d0c14 100%); border: 1px solid #d4af37; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
@@ -304,14 +304,14 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
 <body>
   <div class="container">
     <div class="header">
-      <h1>★ RG BAR CLUB • MEMBRO OURO ★</h1>
+      <h1>★ UPGRADE CLUB • MEMBRO OURO ★</h1>
     </div>
     <div class="content">
       <div style="text-align: center;">
         <span class="gold-badge">Top 10 Melhores Clientes • Últimos 90 Dias</span>
       </div>
       <h2 style="color: #f6e27a; margin-top: 0;">Parabéns, ${primeiroNome}!</h2>
-      <p>Graças à sua presença constante e destaque como um dos nossos clientes mais valiosos nos últimos 90 dias, você conquistou oficialmente o título de <strong>MEMBRO OURO</strong> do RG Bar Club este mês!</p>
+      <p>Graças à sua presença constante e destaque como um dos nossos clientes mais valiosos nos últimos 90 dias, você conquistou oficialmente o título de <strong>MEMBRO OURO</strong> do Upgrade Club este mês!</p>
       
       <p>Como reconhecimento pela sua fidelidade, você ganhou um <strong>Ingresso VIP Cortesia</strong> exclusivo com reserva garantida:</p>
 
@@ -335,11 +335,11 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
       </p>
 
       <div style="text-align: center; margin-top: 30px;">
-        <a href="https://rgbarclub.com.br" class="btn">Acessar Clube & Ver Programação</a>
+        <a href="https://upgradeclub.com.br" class="btn">Acessar Clube & Ver Programação</a>
       </div>
     </div>
     <div class="footer">
-      RG Bar Club • São Paulo, SP<br>
+      Upgrade Club • São Paulo, SP<br>
       Este é um convite VIP pessoal e intransferível.
     </div>
   </div>
@@ -483,7 +483,7 @@ export async function executeMembroOuroMonthlyRule(
     let emailStatus = 'no_email';
     if (cliente.email && cliente.email.includes('@')) {
       try {
-        const subject = `⭐ Parabéns! Você é Membro Ouro RG Bar Club • Seu VIP do último sábado está garantido!`;
+        const subject = `⭐ Parabéns! Você é Membro Ouro Upgrade Club • Seu VIP do último sábado está garantido!`;
         const html = generateVipHtmlEmail(cliente, eventDateBR, eventoNome, voucherCode);
         const qId = await queueEmailFn(db, cliente.email, subject, html, {
           flowId: 'membro_ouro_mensal',

@@ -279,7 +279,7 @@ export function isLegacyRgClippingList(items: any[]): boolean {
       url.includes("rg-bar-club") ||
       url.includes("rgbarclub") ||
       title.includes("stank room") ||
-      title.includes("rg bar club") ||
+      title.includes("upgrade club") ||
       desc.includes("rg bar")
     );
   });

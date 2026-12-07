@@ -1,6 +1,6 @@
 /**
  * HISTÓRICO CONSOLIDADO DE FATURAMENTO (2022 - 2026)
- * Base de dados com o histórico de 5 anos de faturamento do RG Bar Club.
+ * Base de dados com o histórico de 5 anos de faturamento do Upgrade Club.
  * 
  * Regra aplicada em 2026:
  * - Base principal: DataCaixa / PDFs
@@ -478,7 +478,7 @@ export function getChartDataMesAMesEntradasBar(ano: '2022' | '2023' | '2024' | '
 
 // ==========================================
 // FATURAMENTO E PÚBLICO POR DIA DA SEMANA (5 DIAS OFICIAIS)
-// Regra Operacional RG Bar Club:
+// Regra Operacional Upgrade Club:
 // 1) Segunda-feira (100%) -> Transferida para DOMINGO (fechamento de caixa estendido de domingo).
 // 2) Terça-feira (50% / 50%) -> Rateada igualmente entre QUARTA e QUINTA (temáticas Hot Men e Stank Gear).
 // Total dos 5 dias consolidados = 100% da receita e público anual.
@@ -1271,7 +1271,7 @@ export const DIAS_SEMANA_FATURAMENTO_GRAFICO = [
 ];
 
 // ==========================================
-// TOP 5 EVENTOS OFICIAIS DO RG BAR CLUB
+// TOP 5 EVENTOS OFICIAIS DO UPGRADE CLUB
 // Dados apurados cruzando relatórios históricos e compras do site
 // ==========================================
 

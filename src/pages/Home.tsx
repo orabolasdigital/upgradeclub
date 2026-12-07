@@ -264,27 +264,27 @@ export function Home() {
                        if (tag) {
                            const tagLower = tag.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                            if (tagLower.includes('malhado') || tagLower.includes('hardplay') || tagLower.includes('musculo') || tagLower.includes('fit')) {
-                               return '/images/@rgbarclub-agenda-hardplay.webp';
+                               return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                            if (tagLower.includes('executivo') || tagLower.includes('hunter')) {
-                               return '/images/@rgbarclub-agenda-thehunters.webp';
+                               return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                            if (tagLower.includes('gang')) {
-                               return '/images/@rgbarclub-agenda-gangbang.webp';
+                               return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                            if (tagLower.includes('blind')) {
-                               return '/images/@rgbarclub-agenda-blindcontrol.webp';
+                               return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                            if (tagLower.includes('feet') || tagLower.includes('pes') || tagLower.includes('foot') || tagLower.includes('piss')) {
                                if ((selected.title || '').toLowerCase().includes('piss')) {
-                                   return '/images/@rgbarclub-agenda-pissparty.webp';
+                                   return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                                }
                            }
                            if (tagLower.includes('leather')) {
-                               return '/images/@rgbarclub-agenda-allleather.webp';
+                               return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                            if (tagLower.includes('urso') || tagLower.includes('bear') || tagLower.includes('truck')) {
-                               return '/images/@rgbarclub-agenda-truckbeer.webp';
+                               return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                        }
 

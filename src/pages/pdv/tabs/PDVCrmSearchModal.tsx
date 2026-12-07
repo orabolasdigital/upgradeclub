@@ -1980,7 +1980,7 @@ export function PDVCrmSearchModal({ armario, onClose, onSuccess, eventoCaixa }: 
             recipient: String(emailToUse).toLowerCase(),
             data: {
               nome: clienteNome,
-              evento: eventoCaixa?.title || 'RG Bar Club',
+              evento: eventoCaixa?.title || 'Upgrade Club',
               comandaId: comandaRef.id
             },
             idempotencyKey: `pdv_cadastro_${comandaRef.id}`

@@ -735,7 +735,7 @@ export function HankyCodeTable() {
         await navigator.share({
           title: `Código Hanky: ${item.sigla} (${item.traducao})`,
           text: text,
-          url: 'https://rgbarclub.com/guias/codigohankylinguagemsecreta'
+          url: 'https://upgradeclub.com.br/guias/codigohankylinguagemsecreta'
         });
         return;
       } catch (_) {

@@ -3,225 +3,195 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  <!-- PÁGINAS PRINCIPAIS -->
+  <!-- PÁGINAS PRINCIPAIS UPGRADE CLUB -->
   <url>
-    <loc>https://rgbarclub.com.br/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/voucher</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/interativos</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/sobre</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/promocoes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://upgradeclub.com.br/voucher</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://upgradeclub.com.br/sobre</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/galeria</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/galeria</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/guias</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/guias</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/cardapio</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/cardapio</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/combos</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/loja</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/loja</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/toys</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/barbearia</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/massagem</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/locacao</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/locacao</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/regras</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/regras</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/clientes</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/membros</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/membros</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/privacidade</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/privacidade</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/politicas</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/politicas</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
 
-  <!-- EVENTOS E FESTAS TEMÁTICAS OFICIAIS -->
+  <!-- PROGRAMAÇÃO OFICIAL UPGRADE CLUB (13 FESTAS) -->
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/hot-men</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/replay</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/stank-gear</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/mano-black</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/full-fisters</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/deposito</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/blind-control</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/guloso</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/all-leather</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/no-sigilo</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/truck-beer</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/macholoko</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/the-hunters</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/mega-milk</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/piss-party</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/testosterona</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/fisting-night</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/a-meia-luz</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/pig-rush</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/xxl</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/scat-raw</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/exagero</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/hard-play</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/elite-boys</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/gang-bang</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/red-night</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://rgbarclub.com.br/agenda/evento/novatos</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/agenda/evento/dot-adoes</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- GUIAS EDUCATIVOS E FETICHISTAS (INBOUND SEO) -->
+  <!-- GUIAS OFICIAIS UPGRADE CLUB -->
   <url>
-    <loc>https://rgbarclub.com.br/guias/codigo-das-cuecas-rg-bar-club-fetiche-stank-room</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/guias/primeira-vez-no-upgrade-club</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/guias/codigo-hanky-linguagem-secreta-rgbarclub-fetiche-cruising</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://upgradeclub.com.br/guias/upgrade-boys-como-funciona-a-experiencia</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rgbarclub.com.br/guias/grupos-whatsapp-fetiches-rg-bar-club-sp</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <loc>https://upgradeclub.com.br/guias/estrutura-400m2-cruising-slings-bar-bdsm</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

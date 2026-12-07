@@ -24,42 +24,42 @@ export type FlowItem = {
 
 export const FLOWS_MOCK: Record<string, FlowItem[]> = {
   'Notificações': [
-    { id: 'n_ingresso', name: '[RG] NOVO INGRESSO COMPRADO!', trigger: 'Pagamento de ingresso antecipado confirmado/aprovado', time: 'Imediato', recipient: 'Clube Oficial', icon: 'ticket', active: true },
-    { id: 'n_agendamento', name: '[RG] NOVO AGENDAMENTO!', trigger: 'Formulário enviado (Locação, Massagem, Barbearia)', time: 'Imediato', recipient: 'Clube Oficial', icon: 'calendar-plus', active: true },
-    { id: 'n_whatsapp', name: '[RG] NOVO WHATSAPP!', trigger: 'Formulário do pop-up de WhatsApp preenchido', time: 'Imediato', recipient: 'Clube Oficial', icon: 'whatsapp-logo', active: true },
+    { id: 'n_ingresso', name: '[Upgrade Club] NOVO INGRESSO COMPRADO!', trigger: 'Pagamento de ingresso antecipado confirmado/aprovado', time: 'Imediato', recipient: 'Clube Oficial', icon: 'ticket', active: true },
+    { id: 'n_agendamento', name: '[Upgrade Club] NOVO AGENDAMENTO!', trigger: 'Formulário enviado (Locação, Massagem, Barbearia)', time: 'Imediato', recipient: 'Clube Oficial', icon: 'calendar-plus', active: true },
+    { id: 'n_whatsapp', name: '[Upgrade Club] NOVO WHATSAPP!', trigger: 'Formulário do pop-up de WhatsApp preenchido', time: 'Imediato', recipient: 'Clube Oficial', icon: 'whatsapp-logo', active: true },
   ],
   'Eventos': [
-    { id: 'ev_interesse', name: '[RG] INTERESSE EVENTO', trigger: 'Iniciou processo de compra com e-mail, sem aprovação', time: '1 hora', recipient: 'E-mail do Cliente', icon: 'cursor-click', active: true },
-    { id: 'ev_aprovada', name: '[RG] INGRESSO COMPRADO', trigger: 'Pagamento aprovado', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'check-circle', active: true },
-    { id: 'ev_abertura', name: '[RG] ABERTURA EVENTO', trigger: 'Possui ingresso/cadastro relacionado ao evento', time: '1 hora antes', recipient: 'E-mail do Cliente', icon: 'door-open', active: true },
-    { id: 'ev_mudanca', name: '[RG] MUDANÇA EVENTO', trigger: 'Alteração relevante (data, horário, local, cancelamento)', time: 'Imediato', recipient: 'Pessoas impactadas', icon: 'warning', active: true },
-    { id: 'ev_avaliacao', name: '[RG] AVALIAÇÃO EVENTO', trigger: 'Cliente relacionado ao evento ocorrido', time: '10 horas após o fim', recipient: 'E-mail do Cliente', icon: 'star', active: true },
-    { id: 'ev_sabado', name: '[RG] DIVULGAÇÃO EVENTO DE SÁBADO', trigger: 'Todo sábado às 17:00 (America/Sao_Paulo)', time: 'Sábado 17:00', recipient: 'Lote Rotativo de 400 Contatos (Sem repetição)', icon: 'calendar-star', active: true },
+    { id: 'ev_interesse', name: '[Upgrade Club] INTERESSE EVENTO', trigger: 'Iniciou processo de compra com e-mail, sem aprovação', time: '1 hora', recipient: 'E-mail do Cliente', icon: 'cursor-click', active: true },
+    { id: 'ev_aprovada', name: '[Upgrade Club] INGRESSO COMPRADO', trigger: 'Pagamento aprovado', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'check-circle', active: true },
+    { id: 'ev_abertura', name: '[Upgrade Club] ABERTURA EVENTO', trigger: 'Possui ingresso/cadastro relacionado ao evento', time: '1 hora antes', recipient: 'E-mail do Cliente', icon: 'door-open', active: true },
+    { id: 'ev_mudanca', name: '[Upgrade Club] MUDANÇA EVENTO', trigger: 'Alteração relevante (data, horário, local, cancelamento)', time: 'Imediato', recipient: 'Pessoas impactadas', icon: 'warning', active: true },
+    { id: 'ev_avaliacao', name: '[Upgrade Club] AVALIAÇÃO EVENTO', trigger: 'Cliente relacionado ao evento ocorrido', time: '10 horas após o fim', recipient: 'E-mail do Cliente', icon: 'star', active: true },
+    { id: 'ev_sabado', name: '[Upgrade Club] DIVULGAÇÃO EVENTO DE SÁBADO', trigger: 'Todo sábado às 17:00 (America/Sao_Paulo)', time: 'Sábado 17:00', recipient: 'Lote Rotativo de 400 Contatos (Sem repetição)', icon: 'calendar-star', active: true },
   ],
   'Agendamentos': [
-    { id: 'age_solicita', name: '[RG] SOLICITAÇÃO AGENDAMENTO', trigger: 'Envio do formulário (Locação, Massagem, Barbearia)', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'envelope', active: true },
-    { id: 'age_confirma', name: '[RG] CONFIRMAÇÃO AGENDAMENTO', trigger: 'Agendamento confirmado / Lembrete', time: 'Imediato + 1h antes', recipient: 'E-mail do Cliente', icon: 'calendar-check', active: true },
-    { id: 'age_avaliacao', name: '[RG] AVALIAÇÃO AGENDAMENTO', trigger: 'Atendimento realizado', time: '10 horas após o fim', recipient: 'E-mail do Cliente', icon: 'star', active: true },
+    { id: 'age_solicita', name: '[Upgrade Club] SOLICITAÇÃO AGENDAMENTO', trigger: 'Envio do formulário (Locação, Massagem, Barbearia)', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'envelope', active: true },
+    { id: 'age_confirma', name: '[Upgrade Club] CONFIRMAÇÃO AGENDAMENTO', trigger: 'Agendamento confirmado / Lembrete', time: 'Imediato + 1h antes', recipient: 'E-mail do Cliente', icon: 'calendar-check', active: true },
+    { id: 'age_avaliacao', name: '[Upgrade Club] AVALIAÇÃO AGENDAMENTO', trigger: 'Atendimento realizado', time: '10 horas após o fim', recipient: 'E-mail do Cliente', icon: 'star', active: true },
   ],
   'Loja': [
-    { id: 'loj_abandono', name: '[RG] INTERESSE PRODUTO', trigger: 'Iniciou compra com e-mail, sem aprovação', time: '1 hora', recipient: 'E-mail do Cliente', icon: 'shopping-cart', active: true },
-    { id: 'loj_aprovada', name: '[RG] PRODUTO COMPRADO', trigger: 'Pagamento confirmado', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'shopping-bag', active: true },
-    { id: 'loj_avaliacao', name: '[RG] AVALIAÇÃO PRODUTO', trigger: 'Compra concluída (após entrega/retirada)', time: '10 horas após entrega', recipient: 'E-mail do Cliente', icon: 'star', active: true },
+    { id: 'loj_abandono', name: '[Upgrade Club] INTERESSE PRODUTO', trigger: 'Iniciou compra com e-mail, sem aprovação', time: '1 hora', recipient: 'E-mail do Cliente', icon: 'shopping-cart', active: true },
+    { id: 'loj_aprovada', name: '[Upgrade Club] PRODUTO COMPRADO', trigger: 'Pagamento confirmado', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'shopping-bag', active: true },
+    { id: 'loj_avaliacao', name: '[Upgrade Club] AVALIAÇÃO PRODUTO', trigger: 'Compra concluída (após entrega/retirada)', time: '10 horas após entrega', recipient: 'E-mail do Cliente', icon: 'star', active: true },
   ],
   'Balcão': [
-    { id: 'pdv_cadastro', name: '[RG] CADASTRO NOVO', trigger: 'Primeiro cadastro real pelo PDV', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'user-plus', active: true },
-    { id: 'pdv_fechamento', name: '[RG] FECHAMENTO CLIENTE', trigger: 'Comanda finalizada e paga', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'receipt', active: true },
-    { id: 'pdv_fatura', name: '[RG] FECHAMENTO EVENTO', trigger: 'Fechamento oficial do caixa/evento', time: 'Imediato', recipient: 'Clube Oficial + CC: Anderson', icon: 'chart-bar', active: true },
-    { id: 'pdv_estoque', name: '[RG] FECHAMENTO ESTOQUE', trigger: 'Fechamento/conferência de estoque', time: 'Imediato', recipient: 'Clube Oficial', icon: 'warning-octagon', active: true },
+    { id: 'pdv_cadastro', name: '[Upgrade Club] CADASTRO NOVO', trigger: 'Primeiro cadastro real pelo PDV', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'user-plus', active: true },
+    { id: 'pdv_fechamento', name: '[Upgrade Club] FECHAMENTO CLIENTE', trigger: 'Comanda finalizada e paga', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'receipt', active: true },
+    { id: 'pdv_fatura', name: '[Upgrade Club] FECHAMENTO EVENTO', trigger: 'Fechamento oficial do caixa/evento', time: 'Imediato', recipient: 'Clube Oficial + CC: Anderson', icon: 'chart-bar', active: true },
+    { id: 'pdv_estoque', name: '[Upgrade Club] FECHAMENTO ESTOQUE', trigger: 'Fechamento/conferência de estoque', time: 'Imediato', recipient: 'Clube Oficial', icon: 'warning-octagon', active: true },
   ],
   'Membros': [
-    { id: 'promo_replay', name: '[RG] PROMOÇÃO REPLAY (VIP SEGUNDA)', trigger: 'Compra de ingresso (site ou balcão) para Sexta, Sábado ou Domingo', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'arrows-clockwise', active: true },
-    { id: 'mem_inscricao', name: '[RG] INSCRIÇÃO', trigger: 'Primeiro cadastro em qualquer formulário ou PDV', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'users', active: true },
-    { id: 'vou_cadastro', name: '[RG] VOUCHER CADASTRADO', trigger: 'Voucher 1ª vez / R$30 criado com sucesso', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'ticket', active: true },
-    { id: 'vou_vence', name: '[RG] VOUCHER VENCIMENTO', trigger: 'Voucher ativo no último dia de validade', time: 'No último dia', recipient: 'E-mail do Cliente', icon: 'clock', active: true },
-    { id: 'mem_bonus', name: '[RG] PONTUAÇÃO STATUS', trigger: 'Atualização relevante de pontuação / fidelidade', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'medal', active: true },
-    { id: 'not_resgate_vip', name: '[RG] PONTUAÇÃO RESGATE', trigger: 'Conquista de benefício/VIP resgatável', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'star', active: true },
-    { id: 'not_news', name: '[RG] PROGRAMAÇÃO SEMANAL', trigger: 'Toda terça-feira às 09:00 (America/Sao_Paulo)', time: 'Terça 09:00', recipient: 'Top 300 Membros Ativos', icon: 'newspaper', active: true },
+    { id: 'promo_replay', name: '[Upgrade Club] PROMOÇÃO REPLAY (VIP SEGUNDA)', trigger: 'Compra de ingresso (site ou balcão) para Sexta, Sábado ou Domingo', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'arrows-clockwise', active: true },
+    { id: 'mem_inscricao', name: '[Upgrade Club] INSCRIÇÃO', trigger: 'Primeiro cadastro em qualquer formulário ou PDV', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'users', active: true },
+    { id: 'vou_cadastro', name: '[Upgrade Club] VOUCHER CADASTRADO', trigger: 'Voucher 1ª vez / R$30 criado com sucesso', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'ticket', active: true },
+    { id: 'vou_vence', name: '[Upgrade Club] VOUCHER VENCIMENTO', trigger: 'Voucher ativo no último dia de validade', time: 'No último dia', recipient: 'E-mail do Cliente', icon: 'clock', active: true },
+    { id: 'mem_bonus', name: '[Upgrade Club] PONTUAÇÃO STATUS', trigger: 'Atualização relevante de pontuação / fidelidade', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'medal', active: true },
+    { id: 'not_resgate_vip', name: '[Upgrade Club] PONTUAÇÃO RESGATE', trigger: 'Conquista de benefício/VIP resgatável', time: 'Imediato', recipient: 'E-mail do Membro', icon: 'star', active: true },
+    { id: 'not_news', name: '[Upgrade Club] PROGRAMAÇÃO SEMANAL', trigger: 'Toda terça-feira às 09:00 (America/Sao_Paulo)', time: 'Terça 09:00', recipient: 'Top 300 Membros Ativos', icon: 'newspaper', active: true },
   ]
 };
 
@@ -99,7 +99,7 @@ export function AdminEmailFlowsConfig({ onBack }: { onBack: () => void }) {
                <div className="bg-[#0A0A0A] border border-white/10 p-6 flex items-center justify-between">
                   <div>
                     <h3 className="font-oswald uppercase text-white tracking-widest text-xl mb-1">Biblioteca de Modelos Oficiais</h3>
-                    <p className="text-gray-400 font-barlow text-sm">Estrutura visual dos 24 fluxos oficiais do RG Bar Club. Edite o visual e conteúdo de cada template.</p>
+                    <p className="text-gray-400 font-barlow text-sm">Estrutura visual dos 24 fluxos oficiais do Upgrade Club. Edite o visual e conteúdo de cada template.</p>
                   </div>
                   <div className="w-12 h-12 rounded bg-white/5 flex items-center justify-center text-[#d10a0a]">
                      <i className="ph ph-paint-brush-broad text-2xl"></i>

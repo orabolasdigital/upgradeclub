@@ -12,7 +12,7 @@ export interface RadarBarItem {
 
 // Configuração padrão de horário de funcionamento por dia da semana
 // 0=Domingo, 1=Segunda, 2=Terça, 3=Quarta, 4=Quinta, 5=Sexta, 6=Sábado
-// Regra RG Bar Club:
+// Regra Upgrade Club:
 // - Abre das 18h às 22h (quarta, quinta, sexta e domingo), e aos sábados das 18h às 01h.
 // - Gráfico interativo começa às 17h (aquecimento) e termina às 23h nos dias comuns e aos sábados às 02h (slot 26 = 02:00).
 export const DOW_HORARIOS_PADRAO: Record<number, { start: number; end: number; aberturaOficial: number; encerramentoOficial: number }> = {

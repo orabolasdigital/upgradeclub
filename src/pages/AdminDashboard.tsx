@@ -18,7 +18,6 @@ import { AdminGalleryConfig } from "../components/admin/AdminGalleryConfig";
 import { AdminAgendaConfig } from "../components/admin/AdminAgendaConfig";
 import { AdminEmailFlowsConfig } from "../components/admin/AdminEmailFlowsConfig";
 import { AdminLocationConfig } from "../components/admin/AdminLocationConfig";
-import { AdminMassageConfig } from "../components/admin/AdminMassageConfig";
 import { AdminInterativosConfig } from "../components/admin/AdminInterativosConfig";
 import { AdminEventDetailsConfig } from "../components/admin/AdminEventDetailsConfig";
 import { AdminDocumentConfig } from "../components/admin/AdminDocumentConfig";
@@ -113,8 +112,6 @@ const SCHEMAS: Record<string, CrudSchema> = {
         options: [
           { value: "drink", label: "Bebida" },
           { value: "food", label: "Comida" },
-          { value: "combo", label: "Combos" },
-          { value: "autoral", label: "Autorais" },
         ],
         required: true,
       },
@@ -659,8 +656,6 @@ export function AdminDashboard() {
           <AdminGalleryConfig onBack={() => setActiveTab(null)} />
         ) : activeTab === "locationConfig" ? (
           <AdminLocationConfig onBack={() => setActiveTab(null)} />
-        ) : activeTab === "massageConfig" ? (
-          <AdminMassageConfig onBack={() => setActiveTab(null)} />
         ) : activeTab === "interativosConfig" ? (
           <AdminInterativosConfig onBack={() => setActiveTab(null)} />
         ) : activeTab === "membersConfig" ? (
@@ -844,14 +839,6 @@ export function AdminDashboard() {
                   icon="package"
                   color="#3b4cff"
                   description="Gerencie opções da Loja Oficial."
-                  inactive={!modules?.expansao}
-                />
-                <AdminCard
-                  onClick={handleCardClick("massageConfig")}
-                  title="MASSAGEM"
-                  icon="hand-palm"
-                  color="#3b4cff"
-                  description="Configuração de reservas de massagem e relaxamento."
                   inactive={!modules?.expansao}
                 />
               </div>

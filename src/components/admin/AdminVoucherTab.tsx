@@ -14,9 +14,9 @@ export function AdminVoucherTab() {
     valueText: 'R$ 30 DE CONSUMAÇÃO',
     discountValue: 30,
     discountType: 'bar',
-    seoTitle: 'Voucher | RG Bar Club',
-    seoDescription: 'Garanta seu voucher especial no RG Bar Club.',
-    seoKeywords: 'voucher, desconto, rg bar club',
+    seoTitle: 'Voucher | Upgrade Club',
+    seoDescription: 'Garanta seu voucher especial no Upgrade Club.',
+    seoKeywords: 'voucher, desconto, upgrade club',
     seoImage: '',
     ogTitle: '',
     ogDescription: ''
@@ -77,7 +77,7 @@ export function AdminVoucherTab() {
          <div className="space-y-4">
             <div>
                <label className="block font-oswald text-gray-400 uppercase tracking-widest text-sm mb-2">Título da Página (SEO)</label>
-               <input type="text" value={voucherConfig.seoTitle || ''} onChange={e => setVoucherConfig({...voucherConfig, seoTitle: e.target.value})} className="w-full bg-black border border-white/20 p-4 text-white focus:border-[#d10a0a] outline-none" placeholder="Voucher | RG Bar Club" />
+               <input type="text" value={voucherConfig.seoTitle || ''} onChange={e => setVoucherConfig({...voucherConfig, seoTitle: e.target.value})} className="w-full bg-black border border-white/20 p-4 text-white focus:border-[#d10a0a] outline-none" placeholder="Voucher | Upgrade Club" />
             </div>
             <div>
                <label className="block font-oswald text-gray-400 uppercase tracking-widest text-sm mb-2">Descrição da Página (SEO)</label>

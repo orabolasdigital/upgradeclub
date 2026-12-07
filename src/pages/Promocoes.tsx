@@ -110,17 +110,17 @@ export function Promocoes() {
   return (
     <div className="w-full flex-grow flex flex-col items-center">
       <SEO
-        title={seoConfig?.seoTitle || 'Promoções Vigentes e Vantagens para Membros | RG Bar Club'}
+        title={seoConfig?.seoTitle || 'Promoções Vigentes e Vantagens para Membros | Upgrade Club'}
         description={
           seoConfig?.seoDescription ||
-          'Conheça as 7 promoções vigentes do RG Bar Club: Replay (VIP na Segunda), Novatos (R$ 45), First Time (R$ 35), Upgrade Boy, VIP Niver, Junte e Ganhe e Top Membro.'
+          'Conheça as 7 promoções vigentes do Upgrade Club: Replay (VIP na Segunda), Novatos (R$ 45), First Time (R$ 35), Upgrade Boy, VIP Niver, Junte e Ganhe e Top Membro.'
         }
         keywords={
           seoConfig?.seoKeywords ||
-          'promoções rg bar club, replay vip segunda, novatos, first time, upgrade boy, vip niver, junte e ganhe, top membro'
+          'promoções upgrade club, replay vip segunda, novatos, first time, upgrade boy, vip niver, junte e ganhe, top membro'
         }
         image={seoConfig?.seoImage}
-        ogTitle={seoConfig?.ogTitle || 'Promoções Vigentes | RG Bar Club'}
+        ogTitle={seoConfig?.ogTitle || 'Promoções Vigentes | Upgrade Club'}
         ogDescription={seoConfig?.ogDescription}
       />
 

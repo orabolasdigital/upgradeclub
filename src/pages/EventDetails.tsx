@@ -116,7 +116,7 @@ export function EventDetails() {
   const [hasStarted, setHasStarted] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
 
-  const shareUrl = typeof window !== 'undefined' ? window.location.href.split('#')[0] : `https://rgbarclub.com.br/agenda/evento/${slug || id}`;
+  const shareUrl = typeof window !== 'undefined' ? window.location.href.split('#')[0] : `https://upgradeclub.com.br/agenda/evento/${slug || id}`;
 
   const handleCopyLink = async () => {
     try {
@@ -134,8 +134,8 @@ export function EventDetails() {
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: event?.title || 'RG Bar Club',
-          text: `🔥 Confira ${event?.title} no RG Bar Club!`,
+          title: event?.title || 'Upgrade Club',
+          text: `🔥 Confira ${event?.title} no Upgrade Club!`,
           url: shareUrl
         });
       } catch (err) {}
@@ -319,19 +319,19 @@ export function EventDetails() {
               if (tag) {
                 const tagLower = tag.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 if (tagLower.includes('malhado') || tagLower.includes('hardplay') || tagLower.includes('musculo') || tagLower.includes('fit')) {
-                  tagImg = '/images/@rgbarclub-agenda-hardplay.webp';
+                  tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('executivo') || tagLower.includes('hunter')) {
-                  tagImg = '/images/@rgbarclub-agenda-thehunters.webp';
+                  tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('gang')) {
-                  tagImg = '/images/@rgbarclub-agenda-gangbang.webp';
+                  tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('blind')) {
-                  tagImg = '/images/@rgbarclub-agenda-blindcontrol.webp';
+                  tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('feet') || tagLower.includes('pes') || tagLower.includes('foot') || tagLower.includes('piss')) {
                   if ((ev.title || '').toLowerCase().includes('piss')) {
-                    tagImg = '/images/@rgbarclub-agenda-pissparty.webp';
+                    tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                   }
                 } else if (tagLower.includes('leather')) {
-                  tagImg = '/media/wix_1781725028457_0pxwef.jpeg';
+                  tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 }
               }
 
@@ -592,7 +592,7 @@ export function EventDetails() {
     "eventStatus": "https://schema.org/EventScheduled",
     "location": {
       "@type": "Place",
-      "name": "RG Bar Club",
+      "name": "Upgrade Club",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "R. Santa Isabel, 198, Vila Buarque",
@@ -605,7 +605,7 @@ export function EventDetails() {
     "image": [
       event.imageUrl || BRAND_LOGOS.squareColor
     ],
-    "description": event.description || `Evento ${event.title} no RG Bar Club`,
+    "description": event.description || `Evento ${event.title} no Upgrade Club`,
     "offers": {
       "@type": "Offer",
       "url": window.location.href,
@@ -616,8 +616,8 @@ export function EventDetails() {
     },
     "organizer": {
       "@type": "Organization",
-      "name": "RG Bar Club",
-      "url": "https://www.rgbarclub.com"
+      "name": "Upgrade Club",
+      "url": "https://upgradeclub.com.br"
     }
   };
 
@@ -653,7 +653,7 @@ export function EventDetails() {
 
   const rawEventImg = sanitizeImageUrl((passedDate && (event as any).dateImages?.[passedDate]) || (event as any).socialShareImage || event.imageUrl);
   const resolvedEventImage = rawEventImg 
-    ? (rawEventImg.startsWith('http') ? rawEventImg : (typeof window !== 'undefined' ? `${window.location.origin}${rawEventImg.startsWith('/') ? '' : '/'}${rawEventImg}` : `https://rgbarclub.com.br${rawEventImg.startsWith('/') ? '' : '/'}${rawEventImg}`))
+    ? (rawEventImg.startsWith('http') ? rawEventImg : (typeof window !== 'undefined' ? `${window.location.origin}${rawEventImg.startsWith('/') ? '' : '/'}${rawEventImg}` : `https://upgradeclub.com.br${rawEventImg.startsWith('/') ? '' : '/'}${rawEventImg}`))
     : BRAND_LOGOS.squareColor;
 
   const resolvedEventColor = getOfficialEventColor(
@@ -666,7 +666,7 @@ export function EventDetails() {
     <div className="min-h-screen w-full bg-[#030303] text-white overflow-x-hidden -mt-20 md:mt-0 pt-0 md:pt-0">
       <SEO 
          title={(event as any).socialShareTitle || event.title} 
-         description={(event as any).socialShareDesc || event.description || `Confira o evento ${event.title} no RG Bar Club. ${frequencyText}`}
+         description={(event as any).socialShareDesc || event.description || `Confira o evento ${event.title} no Upgrade Club. ${frequencyText}`}
          image={resolvedEventImage}
          jsonLd={eventJsonLd}
          noindex={(event as any).seoNoindex || false}
@@ -1068,7 +1068,7 @@ export function EventDetails() {
                 <ShareNetwork size={28} weight="bold" className="text-[#d10a0a]" />
                 <div>
                    <h3 className="font-alfa text-xl md:text-2xl text-white uppercase tracking-wider">Compartilhar Evento</h3>
-                   <p className="font-barlow text-gray-400 text-sm">Convide seus amigos e parceiros para curtir este evento no RG Bar Club.</p>
+                   <p className="font-barlow text-gray-400 text-sm">Convide seus amigos e parceiros para curtir este evento no Upgrade Club.</p>
                 </div>
              </div>
              {copied && (
@@ -1081,7 +1081,7 @@ export function EventDetails() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
              {/* WhatsApp */}
              <a
-               href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`🔥 Confira ${event.title} no RG Bar Club!\n${shareUrl}`)}`}
+               href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`🔥 Confira ${event.title} no Upgrade Club!\n${shareUrl}`)}`}
                target="_blank"
                rel="noopener noreferrer"
                className="flex items-center justify-center gap-2.5 bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-black border border-[#25D366]/30 hover:border-[#25D366] p-3.5 rounded-sm font-oswald uppercase tracking-wider text-sm transition-all duration-300 font-semibold shadow-md"
@@ -1103,7 +1103,7 @@ export function EventDetails() {
 
              {/* Twitter / X */}
              <a
-               href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(`🔥 ${event.title} no RG Bar Club`)}`}
+               href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(`🔥 ${event.title} no Upgrade Club`)}`}
                target="_blank"
                rel="noopener noreferrer"
                className="flex items-center justify-center gap-2.5 bg-white/5 hover:bg-white text-white hover:text-black border border-white/20 hover:border-white p-3.5 rounded-sm font-oswald uppercase tracking-wider text-sm transition-all duration-300 font-semibold shadow-md"

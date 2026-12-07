@@ -361,7 +361,7 @@ export function AutomationsSettings() {
                 value={formData.emailSenderName}
                 onChange={e => setFormData(prev => ({ ...prev, emailSenderName: e.target.value }))}
                 className="w-full bg-black border border-white/20 p-3 text-white focus:border-[#d10a0a] outline-none font-barlow" 
-                placeholder="RG Bar Club" 
+                placeholder="Upgrade Club" 
               />
             </div>
             <div>
@@ -371,7 +371,7 @@ export function AutomationsSettings() {
                 value={formData.emailSenderAddress}
                 onChange={e => setFormData(prev => ({ ...prev, emailSenderAddress: e.target.value }))}
                 className="w-full bg-black border border-white/20 p-3 text-white focus:border-[#d10a0a] outline-none font-barlow" 
-                placeholder="rgbarclubleather@gmail.com" 
+                placeholder="contato@upgradeclub.com.br" 
               />
             </div>
           </div>
@@ -447,7 +447,7 @@ export function AutomationsSettings() {
                 <li>Acesse sua Conta do Google e vá em <strong>Segurança</strong>.</li>
                 <li>Certifique-se de que a <strong>Verificação em duas etapas</strong> esteja <strong>Ativada</strong>.</li>
                 <li>Na barra de pesquisa no topo das configurações da Conta do Google, pesquise por <strong>Senhas de app</strong> (ou "App passwords").</li>
-                <li>Crie uma nova senha com o nome "Sistema RG Bar Club". O Google gerará uma senha de 16 letras.</li>
+                <li>Crie uma nova senha com o nome "Sistema Upgrade Club". O Google gerará uma senha de 16 letras.</li>
                 <li>Copie e cole essa senha no campo acima (sem espaços).</li>
               </ol>
             </div>
@@ -487,7 +487,7 @@ export function AutomationsSettings() {
                 value={formData.emailCopyTo}
                 onChange={e => setFormData(prev => ({ ...prev, emailCopyTo: e.target.value }))}
                 className="w-full bg-black border border-white/20 p-3 text-white focus:border-[#d10a0a] outline-none font-barlow" 
-                placeholder="admin@rgbarclub.com" 
+                placeholder="admin@upgradeclub.com.br" 
               />
             </div>
           </div>

@@ -114,7 +114,7 @@ export function Cardapio() {
     <div className="w-full flex-grow flex flex-col items-center">
       <SEO 
          title="Cardápio Oficial" 
-         description="Conheça nosso cardápio completo de drinks, porções e bebidas do RG Bar Club." 
+         description="Conheça nosso cardápio completo de drinks, porções e bebidas do Upgrade Club." 
       />
 
       <header className="mb-6 md:mb-10 mt-16 md:mt-20 flex flex-col items-center text-center px-4 w-full pt-6">

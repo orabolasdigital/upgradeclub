@@ -399,7 +399,7 @@ export function AdminVoucherConfig({ onBack }: { onBack: () => void }) {
                  <div className="space-y-4">
                     <div>
                        <label className="block font-oswald text-gray-400 uppercase tracking-widest text-sm mb-2">Título da Página (SEO)</label>
-                       <input type="text" value={voucherConfig.seoTitle || ''} onChange={e => setVoucherConfig({...voucherConfig, seoTitle: e.target.value})} className="w-full bg-black border border-white/20 p-4 text-white focus:border-[#d10a0a] outline-none" placeholder="Voucher | RG Bar Club" />
+                       <input type="text" value={voucherConfig.seoTitle || ''} onChange={e => setVoucherConfig({...voucherConfig, seoTitle: e.target.value})} className="w-full bg-black border border-white/20 p-4 text-white focus:border-[#d10a0a] outline-none" placeholder="Voucher | Upgrade Club" />
                     </div>
                     <div>
                        <label className="block font-oswald text-gray-400 uppercase tracking-widest text-sm mb-2">Descrição da Página (SEO)</label>

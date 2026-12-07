@@ -336,7 +336,7 @@ export function Locacao() {
            headers: { 'Content-Type': 'application/json' },
            body: JSON.stringify({
              flowId: 'n_agendamento',
-             recipient: 'rgbarclubleather@gmail.com',
+             recipient: 'contato@upgradeclub.com.br',
              data: {
                nome: `${formData.nome} ${formData.sobrenome}`,
                telefone: formData.whatsapp,
@@ -379,7 +379,7 @@ export function Locacao() {
     <div className="w-full flex-grow flex flex-col items-center">
       <SEO 
          title={config.seoTitle || "Locação & Eventos Privados"} 
-         description={config.seoDescription || "Reserve o RG Bar Club para locações privadas, gravação de conteúdo e eventos fechados."} 
+         description={config.seoDescription || "Reserve o Upgrade Club para locações privadas, gravação de conteúdo e eventos fechados."} 
          keywords={config.seoKeywords}
          image={config.seoImage}
          ogTitle={config.ogTitle}

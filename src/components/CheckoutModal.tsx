@@ -137,9 +137,9 @@ export const CheckoutModal = React.memo(function CheckoutModal({ isOpen, onClose
   const initialization = React.useMemo(() => ({
     amount: safeAmount,
     payer: {
-      email: (email || 'cliente@rgbarclub.com.br').trim().toLowerCase(),
+      email: (email || 'cliente@upgradeclub.com.br').trim().toLowerCase(),
       firstName: (firstName || 'Cliente').trim(),
-      lastName: (lastName || 'RG Bar Club').trim(),
+      lastName: (lastName || 'Upgrade Club').trim(),
       identification: {
         type: docType === 'Passaporte' ? 'Passaporte' : 'CPF',
         number: docType === 'CPF' ? document.replace(/\D/g, '') : document.trim()
@@ -687,7 +687,7 @@ export const CheckoutModal = React.memo(function CheckoutModal({ isOpen, onClose
                     VOCÊ GANHOU UM VOUCHER DE <span className="text-[#39b54a]">R$ 30,00</span>!
                   </h3>
                   <p className="font-barlow text-xs sm:text-sm text-gray-300 max-w-md mx-auto mt-2 leading-relaxed">
-                    Identificamos que este é o seu <strong>primeiro cadastro no RG Bar Club</strong>. Como presente de boas-vindas, liberamos um crédito exclusivo de <strong>R$ 30,00 de consumação</strong> no bar para você aproveitar durante o evento!
+                    Identificamos que este é o seu <strong>primeiro cadastro no Upgrade Club</strong>. Como presente de boas-vindas, liberamos um crédito exclusivo de <strong>R$ 30,00 de consumação</strong> no bar para você aproveitar durante o evento!
                   </p>
                 </div>
 

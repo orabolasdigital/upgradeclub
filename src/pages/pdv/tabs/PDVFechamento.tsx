@@ -759,7 +759,7 @@ export function PDVFechamento({
           body: JSON.stringify({
             relatorio: relatorioObj,
             htmlBody,
-            subject: `[RG] Relatório de Fechamento de Caixa - ${new Date().toLocaleDateString('pt-BR')} - ${relatorioObj.evento}`
+            subject: `[Upgrade Club] Relatório de Fechamento de Caixa - ${new Date().toLocaleDateString('pt-BR')} - ${relatorioObj.evento}`
           })
         });
         console.log("[FECHAMENTO] E-mail com relatório HTML completo de fechamento enviado com sucesso para o clube.");
@@ -773,7 +773,7 @@ export function PDVFechamento({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           flowId: 'pdv_fatura',
-          recipient: 'rgbarclubleather@gmail.com',
+          recipient: 'contato@upgradeclub.com.br',
           data: {
             data: new Date().toLocaleDateString('pt-BR'),
             total: totaisCaixa.totDinheiro + totaisCaixa.totMaquininha
@@ -787,7 +787,7 @@ export function PDVFechamento({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           flowId: 'pdv_estoque',
-          recipient: 'rgbarclubleather@gmail.com',
+          recipient: 'contato@upgradeclub.com.br',
           data: {
             data: new Date().toLocaleDateString('pt-BR')
           },
@@ -1415,7 +1415,7 @@ export function PDVFechamento({
             recipient: comanda.clienteEmail.toLowerCase(),
             data: {
               nome: comanda.clienteNome || 'Cliente',
-              evento: comanda.ingresso?.eventoNome || 'RG Bar Club',
+              evento: comanda.ingresso?.eventoNome || 'Upgrade Club',
               data: new Date().toLocaleDateString('pt-BR'),
               entrada: comanda.horaEntrada ? new Date(comanda.horaEntrada).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '',
               saida: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),

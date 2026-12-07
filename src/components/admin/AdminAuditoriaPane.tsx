@@ -753,7 +753,7 @@ export function AdminAuditoriaPane({ contacts, refreshContacts }: AdminAuditoria
       {step < 3 && (
         <div className="space-y-6">
           <p className="font-barlow text-gray-400 text-sm max-w-3xl">
-            Bem vindo ao módulo de importação e higienização. Envie simultaneamente as 5 bases de exportação para que o sistema realize o cruzamento semântico, mescle os dados duplicados sem perda de histórico e prepare o banco consolidado do RG Bar Club.
+            Bem vindo ao módulo de importação e higienização. Envie simultaneamente as 5 bases de exportação para que o sistema realize o cruzamento semântico, mescle os dados duplicados sem perda de histórico e prepare o banco consolidado do Upgrade Club.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-4">

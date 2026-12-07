@@ -51,7 +51,7 @@ export function Footer() {
   const razaoSocial = config?.razaoSocial || UPGRADE_CLUB_COMPANY_INFO.razaoSocial;
 
   const address = "R. Santa Isabel, 198, Vila Buarque, São Paulo, SP, 01221-010";
-  const email = config?.footerEmail || "rgbarclubleather@gmail.com";
+  const email = config?.footerEmail || "contato@upgradeclub.com.br";
   const phoneLandlineFormatted = "(11) 5469-1960";
   const whatsappFormatted = "(11) 96351-7102";
   const googleReviewUrl = "https://www.google.com/search?q=upgrade+club&rlz=1C1ONGR_enBR1143BR1143&oq=upgrade+club&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7MhUIARAuGEMYrwEYxwEYgAQYigUYjgUyBwgCEAAYgAQyDAgDEAAYFBiHAhiABDIHCAQQABiABDIGCAUQRRg8MgYIBhBFGDwyBggHEEUYPNIBCDI4NTZqMGo3qAIIsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce591b68ff1461:0x4e0472854980fed2,3,,,,";
@@ -118,10 +118,10 @@ export function Footer() {
           {/* ================= MÓDULO 1: MARCA, DESCRIÇÃO, CNPJ E PRIVACIDADE (COL 1-4) ================= */}
           <div className="lg:col-span-4 flex flex-col justify-between h-full">
             <div className="space-y-4">
-              <Link to="/" aria-label="Página Inicial RG Bar Club" className="inline-block">
+              <Link to="/" aria-label="Página Inicial Upgrade Club" className="inline-block">
                 <img 
                   src={logoUrl} 
-                  alt="RG Bar Club Logo" 
+                  alt="Upgrade Club Logo" 
                   className="h-12 md:h-14 object-contain" 
                   loading="lazy" 
                   decoding="async" 

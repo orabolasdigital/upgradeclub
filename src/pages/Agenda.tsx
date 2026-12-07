@@ -173,19 +173,19 @@ export function Agenda() {
             if (editionTag) {
                 const tagLower = editionTag.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 if (tagLower.includes('malhado') || tagLower.includes('hardplay') || tagLower.includes('musculo') || tagLower.includes('fit')) {
-                    tagImg = '/images/@rgbarclub-agenda-hardplay.webp';
+                    tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('executivo') || tagLower.includes('hunter')) {
-                    tagImg = '/images/@rgbarclub-agenda-thehunters.webp';
+                    tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('gang')) {
-                    tagImg = '/images/@rgbarclub-agenda-gangbang.webp';
+                    tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('blind')) {
-                    tagImg = '/images/@rgbarclub-agenda-blindcontrol.webp';
+                    tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('feet') || tagLower.includes('pes') || tagLower.includes('foot') || tagLower.includes('piss')) {
                     if ((enriched.title || '').toLowerCase().includes('piss')) {
-                        tagImg = '/images/@rgbarclub-agenda-pissparty.webp';
+                        tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                     }
                 } else if (tagLower.includes('leather')) {
-                    tagImg = '/media/wix_1781725028457_0pxwef.jpeg';
+                    tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 }
             }
 
@@ -544,7 +544,7 @@ export function Agenda() {
     <div className="w-full flex-grow flex flex-col items-center">
       <SEO 
          title={config.seoTitle || "Agenda"} 
-         description={config.seoDescription || "Confira a agenda completa de eventos e festas do RG Bar Club."}
+         description={config.seoDescription || "Confira a agenda completa de eventos e festas do Upgrade Club."}
          keywords={config.seoKeywords}
          image={config.seoImage}
          ogTitle={config.ogTitle}

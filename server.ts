@@ -1,6 +1,6 @@
 // --- INLINED MEMBRO OURO SERVICE ---
 /**
- * Regra Mensal "Membro Ouro" - RG Bar Club
+ * Regra Mensal "Membro Ouro" - Upgrade Club
  * 
  * Regra de Negócio:
  * - Analisa os últimos 90 dias de fechamentos (comandas pagas + compras online).
@@ -69,7 +69,7 @@ export function isBlacklistedOrStaff(contact: { nome?: string; email?: string; w
     'rgbarclub@gmail.com',
     'rgbarclub33@gmail.com',
     'rgbarclubleathers@gmail.com',
-    'vip@rgbarclub.com.br',
+    'vip@upgradeclub.com.br',
     'victorlamotta@hotmail.com',
     'simplyeidi@yahoo.com',
     'simplyeidi@gmail.com',
@@ -281,7 +281,7 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Você é Membro Ouro RG Bar Club!</title>
+  <title>Você é Membro Ouro Upgrade Club!</title>
   <style>
     body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #0b0b0f; color: #ffffff; margin: 0; padding: 20px; }
     .container { max-width: 600px; margin: 0 auto; background: linear-gradient(180deg, #181524 0%, #0d0c14 100%); border: 1px solid #d4af37; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
@@ -299,14 +299,14 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
 <body>
   <div class="container">
     <div class="header">
-      <h1>★ RG BAR CLUB • MEMBRO OURO ★</h1>
+      <h1>★ UPGRADE CLUB • MEMBRO OURO ★</h1>
     </div>
     <div class="content">
       <div style="text-align: center;">
         <span class="gold-badge">Top 10 Melhores Clientes • Últimos 90 Dias</span>
       </div>
       <h2 style="color: #f6e27a; margin-top: 0;">Parabéns, ${primeiroNome}!</h2>
-      <p>Graças à sua presença constante e destaque como um dos nossos clientes mais valiosos nos últimos 90 dias, você conquistou oficialmente o título de <strong>MEMBRO OURO</strong> do RG Bar Club este mês!</p>
+      <p>Graças à sua presença constante e destaque como um dos nossos clientes mais valiosos nos últimos 90 dias, você conquistou oficialmente o título de <strong>MEMBRO OURO</strong> do Upgrade Club este mês!</p>
       
       <p>Como reconhecimento pela sua fidelidade, você ganhou um <strong>Ingresso VIP Cortesia</strong> exclusivo com reserva garantida:</p>
 
@@ -330,11 +330,11 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
       </p>
 
       <div style="text-align: center; margin-top: 30px;">
-        <a href="https://rgbarclub.com.br" class="btn">Acessar Clube & Ver Programação</a>
+        <a href="https://upgradeclub.com.br" class="btn">Acessar Clube & Ver Programação</a>
       </div>
     </div>
     <div class="footer">
-      RG Bar Club • São Paulo, SP<br>
+      Upgrade Club • São Paulo, SP<br>
       Este é um convite VIP pessoal e intransferível.
     </div>
   </div>
@@ -478,7 +478,7 @@ export async function executeMembroOuroMonthlyRule(
     let emailStatus = 'no_email';
     if (cliente.email && cliente.email.includes('@')) {
       try {
-        const subject = `⭐ Parabéns! Você é Membro Ouro RG Bar Club • Seu VIP do último sábado está garantido!`;
+        const subject = `⭐ Parabéns! Você é Membro Ouro Upgrade Club • Seu VIP do último sábado está garantido!`;
         const html = generateVipHtmlEmail(cliente, eventDateBR, eventoNome, voucherCode);
         const qId = await queueEmailFn(db, cliente.email, subject, html, {
           flowId: 'membro_ouro_mensal',
@@ -865,11 +865,11 @@ app.get("/api/fix-config", async (req, res) => {
       const updates: any = {};
 
       if (!sobreData.historyImage || sobreData.historyImage.includes('wixstatic.com') || sobreData.historyImage.includes('unsplash.com')) {
-        updates.historyImage = '/images/@rgbarclub-sobre-fachada.webp';
+        updates.historyImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
         needsUpdate = true;
       }
       if (!sobreData.discreteImage || sobreData.discreteImage.includes('wixstatic.com') || !sobreData.discreteImage.startsWith('/images/')) {
-        updates.discreteImage = '/images/@rgbarclub-sobre-entrada.webp';
+        updates.discreteImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
         needsUpdate = true;
       }
 
@@ -878,10 +878,10 @@ app.get("/api/fix-config", async (req, res) => {
         const newSpaces = sobreData.spaces.map((space: any) => {
           let updatedImage = space.image;
           if (!space.image || space.image.includes('wixstatic.com')) {
-            if (space.name.includes('BAR')) updatedImage = '/images/@rgbarclub-sobre-barsocial.webp';
-            else if (space.name.includes('LOUNGE')) updatedImage = '/images/@rgbarclub-sobre-loungeprive.webp';
-            else if (space.name.includes('SLING')) updatedImage = '/images/@rgbarclub-sobre-arenasling.webp';
-            else if (space.name.includes('HARD')) updatedImage = '/images/@rgbarclub-sobre-arenahard.webp';
+            if (space.name.includes('BAR')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
+            else if (space.name.includes('LOUNGE')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
+            else if (space.name.includes('SLING')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
+            else if (space.name.includes('HARD')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
           }
           return { ...space, image: updatedImage };
         });
@@ -896,9 +896,9 @@ app.get("/api/fix-config", async (req, res) => {
         const newTeam = sobreData.team.map((member: any) => {
           let updatedImage = member.image;
           if (!member.image || member.image.includes('wixstatic.com')) {
-            if (member.name.includes('ANDER')) updatedImage = '/images/@rgbarclub-sobre-anderson.webp';
-            else if (member.name.includes('MARCELO') || member.name.includes('DOGÃO')) updatedImage = '/images/@rgbarclub-sobre-marcelo.webp';
-            else if (member.name.includes('RICK')) updatedImage = '/images/@rgbarclub-sobre-rick.webp';
+            if (member.name.includes('ANDER')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
+            else if (member.name.includes('MARCELO') || member.name.includes('DOGÃO')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
+            else if (member.name.includes('RICK')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
           }
           return { ...member, image: updatedImage };
         });
@@ -3883,19 +3883,19 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
     const admin = await getFirebaseAdmin();
     const db = await getFirestoreDB(admin);
 
-    // Mapeamento oficial dos 24 fluxos de e-mail do RG Bar Club
+    // Mapeamento oficial dos 24 fluxos de e-mail do Upgrade Club
     const defaultFlowTemplates: Record<string, { subject: string; body: (d: any) => string }> = {
       // 1. Notificações Administrativas (Clube + CC Anderson)
       n_ingresso: {
         subject: "[ADMIN] NOVO INGRESSO COMPRADO! - {evento}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">NOVO INGRESSO COMPRADO!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">NOVO INGRESSO COMPRADO!</h3>
           <p>Um novo ingresso antecipado foi comprado e aprovado com sucesso.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
             <li><strong>Cliente:</strong> ${d.nome || ''} ${d.sobrenome || ''}</li>
             <li><strong>E-mail:</strong> ${d.email || ''}</li>
             <li><strong>WhatsApp:</strong> ${d.whatsapp || d.telefone || ''}</li>
-            <li><strong>Código do Ingresso:</strong> <span style="color:#ff4d00;font-family:monospace;">${d.codigo || d.codigoIngresso || ''}</span></li>
+            <li><strong>Código do Ingresso:</strong> <span style="color:#d10a0a;font-family:monospace;">${d.codigo || d.codigoIngresso || ''}</span></li>
             <li><strong>Evento:</strong> ${d.evento || d.eventoNome || ''}</li>
             <li><strong>Data do Evento:</strong> ${d.data || ''}</li>
             <li><strong>Valor:</strong> R$ ${(Number(d.valor || d.totalAmount || 0)).toFixed(2).replace('.', ',')}</li>
@@ -3907,7 +3907,7 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
       n_agendamento: {
         subject: "[ADMIN] NOVO AGENDAMENTO! - {servico}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">NOVO AGENDAMENTO RECEBIDO!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">NOVO AGENDAMENTO RECEBIDO!</h3>
           <p>Uma nova solicitação de agendamento foi enviada pelo site.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
             <li><strong>Solicitante:</strong> ${d.nome || ''} ${d.sobrenome || ''}</li>
@@ -3924,7 +3924,7 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
       n_whatsapp: {
         subject: "[ADMIN] NOVO WHATSAPP! - {assunto}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">NOVO FORMULÁRIO DE WHATSAPP!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">NOVO FORMULÁRIO DE WHATSAPP!</h3>
           <p>O pop-up de WhatsApp foi preenchido por um visitante do site.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
             <li><strong>Nome:</strong> ${d.nome || ''}</li>
@@ -3940,27 +3940,27 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
 
       // 2. Aba Eventos
       ev_interesse: {
-        subject: "[RG] Não perca seu lugar no evento {evento}!",
+        subject: "[Upgrade Club] Não perca seu lugar no evento {evento}!",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Interesse no Evento: ${d.evento || ''}</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Interesse no Evento: ${d.evento || ''}</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
-          <p>Notamos que você iniciou o processo de compra para o evento <strong>${d.evento || ''}</strong> no RG Bar Club.</p>
+          <p>Notamos que você iniciou o processo de compra para o evento <strong>${d.evento || ''}</strong> no Upgrade Club.</p>
           <p>Esse evento está despertando grande interesse e os ingressos antecipados oferecem desconto especial e entrada facilitada!</p>
           ${d.descricao ? `<p style="font-style:italic;color:#aaa;">"${d.descricao}"</p>` : ''}
           <p>Data: <strong>${d.data || ''}</strong> às <strong>${d.horario || '22:00'}</strong></p>
           <p style="margin-top:25px;text-align:center;">
-            <a href="${d.link || 'https://rgbarclub.com.br/agenda'}" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Garantir Ingresso Antecipado</a>
+            <a href="${d.link || 'https://upgradeclub.com.br/agenda'}" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Garantir Ingresso Antecipado</a>
           </p>
         `
       },
       ev_aprovada: {
-        subject: "[RG] INGRESSO COMPRADO | {evento}",
+        subject: "[Upgrade Club] INGRESSO COMPRADO | {evento}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Seu Ingresso foi Confirmado!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Seu Ingresso foi Confirmado!</h3>
           <p>Olá <strong>${d.nome || ''} ${d.sobrenome || ''}</strong>,</p>
           <p>Seu pagamento para o evento <strong>${d.evento || ''}</strong> foi confirmado com sucesso!</p>
-          <div style="background:#111;border-left:4px solid #ff4d00;padding:15px;margin:20px 0;border-radius:0 6px 6px 0;">
-            <p style="margin:0 0 8px 0;"><strong>Código do Ingresso/Voucher:</strong> <span style="font-family:monospace;color:#ff4d00;font-weight:bold;font-size:16px;">${d.codigo || d.codigoIngresso || ''}</span></p>
+          <div style="background:#111;border-left:4px solid #d10a0a;padding:15px;margin:20px 0;border-radius:0 6px 6px 0;">
+            <p style="margin:0 0 8px 0;"><strong>Código do Ingresso/Voucher:</strong> <span style="font-family:monospace;color:#d10a0a;font-weight:bold;font-size:16px;">${d.codigo || d.codigoIngresso || ''}</span></p>
             <p style="margin:0 0 8px 0;"><strong>Evento:</strong> ${d.evento || ''}</p>
             <p style="margin:0 0 8px 0;"><strong>Data e Horário:</strong> ${d.data || ''} às ${d.horario || '22:00'}</p>
             <p style="margin:0;"><strong>Valor Pago:</strong> R$ ${(Number(d.valor || d.totalAmount || 0)).toFixed(2).replace('.', ',')}</p>
@@ -3976,20 +3976,20 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       ev_abertura: {
-        subject: "[RG] O RG abre em 1 hora! Prepare-se para {evento}",
+        subject: "[Upgrade Club] O RG abre em 1 hora! Prepare-se para {evento}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">O RG abre em 1 hora. Já pode ir se preparando...</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">O RG abre em 1 hora. Já pode ir se preparando...</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
           <p>Falta apenas 1 hora para a abertura das portas para o evento <strong>${d.evento || ''}</strong>!</p>
           ${d.descricao ? `<p style="color:#aaa;background:#111;padding:12px;border-radius:4px;">${d.descricao}</p>` : ''}
-          <p>Endereço: <strong>Rua Rio Grande, 33 - Vila Mariana | SP</strong> (próximo ao Metrô Ana Rosa).</p>
+          <p>Endereço: <strong>Rua Santa Isabel, 200, Vila Buarque | SP</strong> (próximo ao Metrô República e Santa Cecília).</p>
           <p>Temos armários individuais e chapelaria à disposição para seu conforto.</p>
         `
       },
       ev_mudanca: {
-        subject: "[RG] AVISO IMPORTANTE: Mudança no evento {evento}",
+        subject: "[Upgrade Club] AVISO IMPORTANTE: Mudança no evento {evento}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Atualização Relevante no Evento</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Atualização Relevante no Evento</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
           <p>Informamos uma alteração operacional importante sobre o evento <strong>${d.evento || ''}</strong>:</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
@@ -3997,27 +3997,27 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <p style="color:#22c55e;margin:0 0 8px 0;"><strong>Nova Informação:</strong> ${d.info_nova || d.data || ''}</p>
             <p style="margin:0;"><strong>Data / Horário Atualizado:</strong> ${d.data || ''} às ${d.horario || ''}</p>
           </div>
-          <p>Acesse o link atualizado: <a href="${d.link || 'https://rgbarclub.com.br/agenda'}" style="color:#ff4d00;">Ver Evento no Site</a></p>
+          <p>Acesse o link atualizado: <a href="${d.link || 'https://upgradeclub.com.br/agenda'}" style="color:#d10a0a;">Ver Evento no Site</a></p>
         `
       },
       ev_avaliacao: {
-        subject: "[RG] Como foi sua experiência no evento {evento}?",
+        subject: "[Upgrade Club] Como foi sua experiência no evento {evento}?",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Obrigado pela sua presença!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Obrigado pela sua presença!</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
-          <p>Foi um prazer receber você no evento <strong>${d.evento || 'RG Bar Club'}</strong>!</p>
+          <p>Foi um prazer receber você no evento <strong>${d.evento || 'Upgrade Club'}</strong>!</p>
           <p>Sua opinião é fundamental para aprimorarmos continuamente nossa infraestrutura, atendimento e eventos.</p>
           <p style="text-align:center;margin:25px 0;">
-            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Avaliar no Google Meu Negócio</a>
+            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Avaliar no Google Meu Negócio</a>
           </p>
         `
       },
 
       // 3. Aba Agendamentos
       age_solicita: {
-        subject: "[RG] Solicitação de Agendamento Recebida - {servico}",
+        subject: "[Upgrade Club] Solicitação de Agendamento Recebida - {servico}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Solicitação de Agendamento Recebida</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Solicitação de Agendamento Recebida</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Recebemos sua solicitação para o serviço <strong>${d.servico || d.tipo || 'Agendamento'}</strong>.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
@@ -4031,54 +4031,54 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       age_confirma: {
-        subject: "[RG] Confirmação de Agendamento - {servico}",
+        subject: "[Upgrade Club] Confirmação de Agendamento - {servico}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Seu Agendamento está Confirmado!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Seu Agendamento está Confirmado!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Confirmamos seu agendamento de <strong>${d.servico || d.tipo || ''}</strong> no RG Bar Club.</p>
-          <div style="background:#111;border-left:4px solid #ff4d00;padding:15px;margin:15px 0;">
+          <p>Confirmamos seu agendamento de <strong>${d.servico || d.tipo || ''}</strong> no Upgrade Club.</p>
+          <div style="background:#111;border-left:4px solid #d10a0a;padding:15px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Serviço:</strong> ${d.servico || d.tipo || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Data:</strong> ${d.data || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Horário:</strong> ${d.horario || d.hora || ''}</p>
-            <p style="margin:0;"><strong>Endereço:</strong> Rua Rio Grande, 33 - Vila Mariana, São Paulo - SP</p>
+            <p style="margin:0;"><strong>Endereço:</strong> Rua Santa Isabel, 200, Vila Buarque, São Paulo - SP</p>
           </div>
           ${d.orientacoes ? `<p style="color:#ccc;font-size:13px;"><strong>Orientações:</strong> ${d.orientacoes}</p>` : ''}
         `
       },
       age_avaliacao: {
-        subject: "[RG] Como foi seu atendimento de {servico}?",
+        subject: "[Upgrade Club] Como foi seu atendimento de {servico}?",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Agradecemos sua visita!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Agradecemos sua visita!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Esperamos que sua experiência com <strong>${d.servico || d.tipo || 'nosso serviço'}</strong> tenha sido impecável.</p>
           <p>Avalie nosso atendimento no Google para ajudar a comunidade:</p>
           <p style="text-align:center;margin:20px 0;">
-            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Atendimento no Google</a>
+            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Atendimento no Google</a>
           </p>
         `
       },
 
       // 4. Aba Loja
       loj_abandono: {
-        subject: "[RG] Não perca seus itens da Loja RG Bar Club!",
+        subject: "[Upgrade Club] Não perca seus itens da Loja Upgrade Club!",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Seu carrinho te espera!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Seu carrinho te espera!</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
-          <p>Você iniciou a compra de <strong>${d.produto || 'produtos oficiais'}</strong> na Loja RG Bar Club.</p>
+          <p>Você iniciou a compra de <strong>${d.produto || 'produtos oficiais'}</strong> na Loja Upgrade Club.</p>
           <p>Nossas peças e acessórios são exclusivos e com estoque limitado. Conclua seu pedido para garantir os itens!</p>
           <p style="text-align:center;margin:25px 0;">
-            <a href="${d.link || 'https://rgbarclub.com.br/loja'}" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Retornar à Compra</a>
+            <a href="${d.link || 'https://upgradeclub.com.br/loja'}" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Retornar à Compra</a>
           </p>
         `
       },
       loj_aprovada: {
-        subject: "[RG] Compra Aprovada na Loja Oficial! Pedido #{codigo}",
+        subject: "[Upgrade Club] Compra Aprovada na Loja Oficial! Pedido #{codigo}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Pagamento Confirmado na Loja RG!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Pagamento Confirmado na Loja Upgrade Club!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Sua compra na Loja Oficial RG Bar Club foi aprovada com sucesso.</p>
+          <p>Sua compra na Loja Oficial Upgrade Club foi aprovada com sucesso.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
-            <p style="margin:0 0 6px 0;"><strong>Código do Pedido:</strong> <span style="color:#ff4d00;font-family:monospace;">#${d.codigo || d.orderId || ''}</span></p>
+            <p style="margin:0 0 6px 0;"><strong>Código do Pedido:</strong> <span style="color:#d10a0a;font-family:monospace;">#${d.codigo || d.orderId || ''}</span></p>
             <p style="margin:0 0 6px 0;"><strong>Itens:</strong> ${d.itens || d.produto || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Total:</strong> R$ ${(Number(d.total || d.valor || 0)).toFixed(2).replace('.', ',')}</p>
             <p style="margin:0 0 6px 0;"><strong>Forma de Pagamento:</strong> ${d.forma_pagamento || 'Mercado Pago'}</p>
@@ -4087,22 +4087,22 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       loj_avaliacao: {
-        subject: "[RG] O que achou da sua compra na Loja RG?",
+        subject: "[Upgrade Club] O que achou da sua compra na Loja Upgrade Club?",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Sua compra foi entregue/retirada!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Sua compra foi entregue/retirada!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Conte-nos o que achou da qualidade dos produtos e da sua experiência de compra no RG Bar Club.</p>
+          <p>Conte-nos o que achou da qualidade dos produtos e da sua experiência de compra no Upgrade Club.</p>
           <p style="text-align:center;margin:20px 0;">
-            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Produtos</a>
+            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Produtos</a>
           </p>
         `
       },
 
       // 5. Aba Balcão (PDV)
       pdv_cadastro: {
-        subject: "[RG] Bem-vindo à Área de Membros do RG Bar Club!",
+        subject: "[Upgrade Club] Bem-vindo à Área de Membros do Upgrade Club!",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Bem-vindo ao RG Bar Club!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Bem-vindo ao Upgrade Club!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Seu cadastro foi realizado com sucesso em nosso balcão. Agora você é oficialmente um <strong>Membro RG</strong>!</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
@@ -4116,14 +4116,14 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
           </div>
           <p>Acesse o portal usando seu e-mail e CPF cadastrados.</p>
           <p style="text-align:center;margin:25px 0;">
-            <a href="https://rgbarclub.com.br/membros" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Área de Membros</a>
+            <a href="https://upgradeclub.com.br/membros" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Área de Membros</a>
           </p>
         `
       },
       pdv_fechamento: {
-        subject: "[RG] Resumo do seu consumo - {evento}",
+        subject: "[Upgrade Club] Resumo do seu consumo - {evento}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Resumo da sua noite no RG Bar Club</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Resumo da sua noite no Upgrade Club</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Agradecemos sua visita! Abaixo segue o demonstrativo informativo da sua comanda referente ao evento <strong>${d.evento || ''}</strong>.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
@@ -4131,15 +4131,15 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <p style="margin:0 0 6px 0;"><strong>Entrada / Saída:</strong> ${d.entrada || ''} às ${d.saida || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Consumo:</strong> ${d.itens || ''}</p>
             ${d.desconto ? `<p style="margin:0 0 6px 0;color:#22c55e;"><strong>Descontos/Vouchers:</strong> R$ ${(Number(d.desconto)).toFixed(2).replace('.', ',')}</p>` : ''}
-            <p style="margin:0 0 6px 0;"><strong>Total Final:</strong> <span style="color:#ff4d00;font-weight:bold;">R$ ${(Number(d.total || d.valorTotal || 0)).toFixed(2).replace('.', ',')}</span></p>
+            <p style="margin:0 0 6px 0;"><strong>Total Final:</strong> <span style="color:#d10a0a;font-weight:bold;">R$ ${(Number(d.total || d.valorTotal || 0)).toFixed(2).replace('.', ',')}</span></p>
             <p style="margin:0;"><strong>Forma(s) de Pagamento:</strong> ${d.forma_pagamento || ''}</p>
           </div>
         `
       },
       pdv_fatura: {
-        subject: "[RG] Fechamento de Caixa e Relatório Diário - {data}",
+        subject: "[Upgrade Club] Fechamento de Caixa e Relatório Diário - {data}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Relatório Oficial de Fechamento de Caixa</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Relatório Oficial de Fechamento de Caixa</h3>
           <p>Relatório administrativo gerado automaticamente no encerramento do turno.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Evento:</strong> ${d.evento || 'N/A'}</p>
@@ -4154,9 +4154,9 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       pdv_estoque: {
-        subject: "[RG] Fechamento e Conferência de Estoque - {data}",
+        subject: "[Upgrade Club] Fechamento e Conferência de Estoque - {data}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Relatório de Conferência de Estoque</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Relatório de Conferência de Estoque</h3>
           <p>Relatório administrativo periódico de movimentação de produtos.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Data:</strong> ${d.data || new Date().toLocaleDateString('pt-BR')}</p>
@@ -4173,9 +4173,9 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
 
       // 6. Aba Membros
       mem_inscricao: {
-        subject: "[RG] Bem-vindo ao Clube! Conheça seus benefícios de Membro",
+        subject: "[Upgrade Club] Bem-vindo ao Clube! Conheça seus benefícios de Membro",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Você agora faz parte da comunidade RG Bar Club!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Você agora faz parte da comunidade Upgrade Club!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Seu cadastro de membro foi ativado com sucesso. Você tem acesso a:</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
@@ -4185,47 +4185,47 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <li>🔐 <strong>Área de Membros:</strong> Acesso rápido via E-mail + CPF</li>
           </ul>
           <p style="text-align:center;margin:25px 0;">
-            <a href="https://rgbarclub.com.br/membros" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Portal de Membros</a>
+            <a href="https://upgradeclub.com.br/membros" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Portal de Membros</a>
           </p>
         `
       },
       vou_cadastro: {
-        subject: "[RG] Seu Voucher de R$30 está liberado!",
+        subject: "[Upgrade Club] Seu Voucher de R$30 está liberado!",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Seu Voucher de R$ 30,00 foi Gerado!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Seu Voucher de R$ 30,00 foi Gerado!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Seu voucher de primeira visita foi emitido com sucesso! Apresente o código abaixo na entrada/caixa do clube.</p>
-          <div style="background:#111;border:1px solid #ff4d00;padding:20px;text-align:center;border-radius:8px;margin:20px 0;">
+          <div style="background:#111;border:1px solid #d10a0a;padding:20px;text-align:center;border-radius:8px;margin:20px 0;">
             <p style="margin:0 0 5px 0;font-size:12px;color:#aaa;text-transform:uppercase;">Código do seu Voucher</p>
-            <p style="margin:0;font-family:monospace;font-size:24px;color:#ff4d00;font-weight:bold;letter-spacing:2px;">${d.codigo || d.voucherCode || ''}</p>
+            <p style="margin:0;font-family:monospace;font-size:24px;color:#d10a0a;font-weight:bold;letter-spacing:2px;">${d.codigo || d.voucherCode || ''}</p>
             <p style="margin:10px 0 0 0;color:#22c55e;font-size:15px;font-weight:bold;">Crédito de R$ 30,00</p>
             <p style="margin:5px 0 0 0;color:#888;font-size:12px;">Válido até: <strong>${d.validade || '7 dias'}</strong></p>
           </div>
-          <p style="color:#ff4d00;font-weight:bold;text-align:center;">Você tem 7 dias para usar seu voucher no clube.</p>
+          <p style="color:#d10a0a;font-weight:bold;text-align:center;">Você tem 7 dias para usar seu voucher no clube.</p>
         `
       },
       vou_vence: {
-        subject: "[RG] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!",
+        subject: "[Upgrade Club] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Última oportunidade de usar seu Voucher!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Última oportunidade de usar seu Voucher!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Atenção: seu voucher de primeira visita no valor de <strong>R$ 30,00</strong> expira <strong>HOJE às 23:59</strong>!</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;text-align:center;">
-            <p style="margin:0 0 5px 0;font-family:monospace;font-size:20px;color:#ff4d00;font-weight:bold;">${d.codigo || ''}</p>
+            <p style="margin:0 0 5px 0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${d.codigo || ''}</p>
             <p style="margin:0;color:#fff;">Crédito: R$ 30,00 para consumo no clube</p>
           </div>
-          <p>Não perca o benefício! Esperamos você hoje no RG Bar Club.</p>
+          <p>Não perca o benefício! Esperamos você hoje no Upgrade Club.</p>
         `
       },
       mem_bonus: {
-        subject: "[RG] Atualização de Pontos e Fidelidade RG",
+        subject: "[Upgrade Club] Atualização de Pontos e Fidelidade RG",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Você acumulou novos pontos!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Você acumulou novos pontos!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Sua pontuação no programa de fidelidade do RG Bar Club foi atualizada:</p>
+          <p>Sua pontuação no programa de fidelidade do Upgrade Club foi atualizada:</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Promoção Ativa:</strong> ${d.promocao || 'Fidelidade RG'}</p>
-            <p style="margin:0 0 6px 0;"><strong>Pontos Atuais:</strong> <span style="color:#ff4d00;font-weight:bold;">${d.pontos || 0} pts</span></p>
+            <p style="margin:0 0 6px 0;"><strong>Pontos Atuais:</strong> <span style="color:#d10a0a;font-weight:bold;">${d.pontos || 0} pts</span></p>
             <p style="margin:0 0 6px 0;"><strong>Meta Necessária:</strong> ${d.meta || 0} pts</p>
             <p style="margin:0 0 6px 0;"><strong>Falta para o Benefício:</strong> ${d.restante || 0} pts</p>
             <p style="margin:0;"><strong>Prêmio ao Atingir:</strong> ${d.beneficio || 'Entrada VIP'}</p>
@@ -4233,59 +4233,59 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       not_resgate_vip: {
-        subject: "[RG] PARABÉNS! Você conquistou um benefício VIP resgatável!",
+        subject: "[Upgrade Club] PARABÉNS! Você conquistou um benefício VIP resgatável!",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Benefício VIP Conquistado!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Benefício VIP Conquistado!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Parabéns! Sua pontuação atingiu a meta do programa de fidelidade.</p>
           <div style="background:#111;border:1px solid #22c55e;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
             <p style="margin:0 0 5px 0;color:#22c55e;font-weight:bold;text-transform:uppercase;">${d.promocao || 'VIP RG'}</p>
             <h2 style="margin:0 0 10px 0;color:#fff;">${d.beneficio || 'Entrada VIP Gratuita'}</h2>
-            <p style="margin:0;font-family:monospace;font-size:20px;color:#ff4d00;font-weight:bold;">${d.codigo || 'VIP-' + Date.now()}</p>
+            <p style="margin:0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${d.codigo || 'VIP-' + Date.now()}</p>
             <p style="margin:10px 0 0 0;color:#888;font-size:12px;">Válido até: <strong>${d.validade || '30 dias'}</strong></p>
           </div>
           <p style="text-align:center;">Apresente este código na portaria para usufruir do seu VIP.</p>
         `
       },
       promo_replay: {
-        subject: "[RG] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido",
+        subject: "[Upgrade Club] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
           <p>Olá <strong>${d.nome || 'Membro'}</strong>,</p>
-          <p>Por ter garantido seu ingresso de fim de semana (${d.evento || 'Sexta, Sábado ou Domingo'}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no RG Bar Club!</p>
-          <div style="background:#111;border:2px solid #ff4d00;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
-            <p style="margin:0 0 6px 0;color:#ff4d00;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
+          <p>Por ter garantido seu ingresso de fim de semana (${d.evento || 'Sexta, Sábado ou Domingo'}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no Upgrade Club!</p>
+          <div style="background:#111;border:2px solid #d10a0a;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
+            <p style="margin:0 0 6px 0;color:#d10a0a;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
             <h2 style="margin:0 0 10px 0;color:#ffffff;font-size:22px;">1 ENTRADA VIP NA SEGUNDA-FEIRA</h2>
-            <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#ff4d00;font-weight:bold;">${d.codigo || ''}</p>
+            <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${d.codigo || ''}</p>
             <p style="margin:0;color:#cccccc;font-size:13px;">Válido exclusivamente em: <strong style="color:#ffffff;">Segunda-feira, ${d.data_segunda || ''}</strong></p>
           </div>
           <p style="font-size:13px;color:#cccccc;"><strong>Como usar:</strong> Não precisa resgatar nada! Ao chegar na segunda-feira, basta informar seus dados no balcão — seu VIP Replay já aparecerá ativo automaticamente no seu cadastro.</p>
           <p style="font-size:12px;color:#888888;"><em>Importante: Benefício pessoal e não cumulativo. Compras de sexta, sábado e domingo da mesma semana garantem 1 VIP válido exclusivamente para a próxima segunda-feira. Após essa data, o benefício expira automaticamente.</em></p>
           <p style="text-align:center;margin-top:24px;">
-            <a href="https://rgbarclub.com.br/clientes" style="background:#ff4d00;color:#000000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
+            <a href="https://upgradeclub.com.br/clientes" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
           </p>
         `
       },
       not_news: {
-        subject: "[RG] PROGRAMAÇÃO DA SEMANA | {data_inicio} a {data_fim}",
+        subject: "[Upgrade Club] PROGRAMAÇÃO DA SEMANA | {data_inicio} a {data_fim}",
         body: (d) => `
-          <h3 style="color:#ff4d00;margin-top:0;">Programação da Semana no RG Bar Club</h3>
+          <h3 style="color:#d10a0a;margin-top:0;">Programação da Semana no Upgrade Club</h3>
           <p>Olá <strong>${d.nome || 'Membro'}</strong>,</p>
           <p>Confira os destaques dos nossos eventos para esta semana (${d.data_inicio || ''} a ${d.data_fim || ''}):</p>
           <div style="margin:20px 0;">
             ${d.eventosHtml || '<p style="color:#aaa;">Consulte nossa agenda completa no site!</p>'}
           </div>
           <p style="text-align:center;margin-top:25px;">
-            <a href="https://rgbarclub.com.br/agenda" style="background:#ff4d00;color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Ver Agenda & Ingressos</a>
+            <a href="https://upgradeclub.com.br/agenda" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Ver Agenda & Ingressos</a>
           </p>
         `
       },
       ev_sabado: {
-        subject: "[RG] {evento_nome} | HOJE NO RG BAR CLUB!",
+        subject: "[Upgrade Club] {evento_nome} | HOJE NO UPGRADE CLUB!",
         body: (d: any) => `
-          <h3 style="color:${d.evento_cor || '#ff4d00'};margin-top:0;">${d.evento_nome || 'Evento de Sábado'}</h3>
+          <h3 style="color:${d.evento_cor || '#d10a0a'};margin-top:0;">${d.evento_nome || 'Evento de Sábado'}</h3>
           <p>Olá <strong>${d.nome || 'Membro'}</strong>,</p>
-          <p>${d.evento_descricao || 'Hoje é dia de evento especial no RG Bar Club!'}</p>
+          <p>${d.evento_descricao || 'Hoje é dia de evento especial no Upgrade Club!'}</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Horário:</strong> ${d.evento_horario || '18h às 02h'}</p>
             <p style="margin:0 0 6px 0;"><strong>Ingressos:</strong> ${d.evento_ingresso || 'R$ 60 antecipado | R$ 70 balcão'}</p>
@@ -4294,15 +4294,15 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <p style="margin:0;"><strong>Público:</strong> ${d.evento_publico || 'Comunidade e admiradores'}</p>
           </div>
           <p style="text-align:center;margin-top:25px;">
-            <a href="https://rgbarclub.com.br/agenda" style="background:${d.evento_cor || '#ff4d00'};color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Comprar Ingresso Antecipado</a>
+            <a href="https://upgradeclub.com.br/agenda" style="background:${d.evento_cor || '#d10a0a'};color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Comprar Ingresso Antecipado</a>
           </p>
         `
       }
     };
 
     const template = defaultFlowTemplates[flowId] || {
-      subject: `[RG] Notificação - ${flowId}`,
-      body: (d: any) => `<p>Olá ${d?.nome || 'Cliente'}, você recebeu uma atualização do RG Bar Club.</p>`
+      subject: `[Upgrade Club] Notificação - ${flowId}`,
+      body: (d: any) => `<p>Olá ${d?.nome || 'Cliente'}, você recebeu uma atualização do Upgrade Club.</p>`
     };
 
     let rawSubject = template.subject;
@@ -4336,17 +4336,17 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
       <head><meta charset="utf-8"/></head>
       <body style="background-color: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 25px; margin: 0;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #0a0a0a; border: 1px solid #222222; border-radius: 8px; overflow: hidden;">
-          <div style="background-color: #000000; padding: 20px; text-align: center; border-bottom: 2px solid #ff4d00;">
-            <h2 style="color: #ff4d00; margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 2px;">RG BAR CLUB</h2>
+          <div style="background-color: #000000; padding: 20px; text-align: center; border-bottom: 2px solid #d10a0a;">
+            <h2 style="color: #d10a0a; margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 2px;">UPGRADE CLUB</h2>
             <p style="color: #888888; font-size: 11px; margin: 4px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Leather, Rubber, Naturism & Cruising</p>
           </div>
           <div style="padding: 25px; font-size: 14px; line-height: 1.6; color: #cccccc;">
             ${innerContent}
           </div>
           <div style="background-color: #050505; border-top: 1px solid #1a1a1a; padding: 15px 20px; text-align: center; font-size: 11px; color: #666666;">
-            <p style="margin: 0 0 4px 0; color: #888888; font-weight: bold;">RG BAR CLUB</p>
-            <p style="margin: 0 0 4px 0;">Rua Rio Grande, 33 - Vila Mariana | São Paulo - SP</p>
-            <p style="margin: 0;">WhatsApp: (11) 92659-6659 | rgbarclubleather@gmail.com</p>
+            <p style="margin: 0 0 4px 0; color: #888888; font-weight: bold;">UPGRADE CLUB</p>
+            <p style="margin: 0 0 4px 0;">Rua Santa Isabel, 200, Vila Buarque | São Paulo - SP</p>
+            <p style="margin: 0;">WhatsApp: (11) 92659-6659 | contato@upgradeclub.com.br</p>
           </div>
         </div>
       </body>
@@ -4354,7 +4354,7 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
     `;
 
     const isAdministrativeFlow = flowId.startsWith('n_') || flowId === 'pdv_fatura' || flowId === 'pdv_estoque';
-    const targetRecipient = isAdministrativeFlow ? "rgbarclubleather@gmail.com" : recipient;
+    const targetRecipient = isAdministrativeFlow ? "contato@upgradeclub.com.br" : recipient;
     // O único e-mail em cópia para o Anderson é o relatório de fechamento de caixa (pdv_fatura)
     const targetCc = flowId === 'pdv_fatura' ? "andergomes.sp@gmail.com" : (payload.cc || null);
 
@@ -4400,7 +4400,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
     const db = await getFirestoreDB(admin);
     const smtpConfig = await getSmtpConfig(db);
 
-    const destinatario = smtpConfig.user || "rgbarclubleather@gmail.com";
+    const destinatario = smtpConfig.user || "contato@upgradeclub.com.br";
     const dataFechamento = relatorio.dataFechamento ? new Date(relatorio.dataFechamento) : new Date();
     const dataAbertura = relatorio.dataAbertura ? new Date(relatorio.dataAbertura) : null;
 
@@ -4435,8 +4435,8 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
     );
 
     const defaultSubject = isAutoFechado
-      ? `[FECHADO PELO SISTEMA - FORA DO PRAZO] [RG BAR CLUB] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`
-      : `[RG BAR CLUB] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`;
+      ? `[FECHADO PELO SISTEMA - FORA DO PRAZO] [UPGRADE CLUB] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`
+      : `[UPGRADE CLUB] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`;
 
     let subject = req.body.subject || defaultSubject;
     if (isAutoFechado && !subject.includes("FECHADO PELO SISTEMA") && !subject.includes("FORA DO PRAZO")) {
@@ -4447,7 +4447,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
     if (Array.isArray(comandas) && comandas.length > 0) {
       comandasRowsHtml = comandas.map((c: any) => `
         <tr style="border-bottom: 1px solid #222222;">
-          <td style="padding: 8px; font-weight: bold; color: #ff4d00; text-align: center;">${c.armarioNumero || '-'}</td>
+          <td style="padding: 8px; font-weight: bold; color: #d10a0a; text-align: center;">${c.armarioNumero || '-'}</td>
           <td style="padding: 8px; color: #ffffff;">${c.clienteNome || 'Cliente'}</td>
           <td style="padding: 8px; color: #aaaaaa;">${c.formaPagamento || 'N/A'}</td>
           <td style="padding: 8px; color: #22c55e; font-weight: bold; text-align: right;">R$ ${Number(c.totalPago || 0).toFixed(2).replace('.', ',')}</td>
@@ -4466,8 +4466,8 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
         <div style="max-width: 650px; margin: 0 auto; background-color: #121212; border: 1px solid #282828; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.8);">
           
           <!-- Header -->
-          <div style="background-color: #000000; border-bottom: 3px solid ${isAutoFechado ? '#ef4444' : '#ff4d00'}; padding: 25px 30px; text-align: center;">
-            <h1 style="margin: 0; color: ${isAutoFechado ? '#ef4444' : '#ff4d00'}; font-size: 24px; letter-spacing: 2px; text-transform: uppercase;">RG BAR CLUB</h1>
+          <div style="background-color: #000000; border-bottom: 3px solid ${isAutoFechado ? '#ef4444' : '#d10a0a'}; padding: 25px 30px; text-align: center;">
+            <h1 style="margin: 0; color: ${isAutoFechado ? '#ef4444' : '#d10a0a'}; font-size: 24px; letter-spacing: 2px; text-transform: uppercase;">UPGRADE CLUB</h1>
             <p style="margin: 5px 0 0 0; color: #888888; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;">Relatório Oficial de Fechamento de Caixa</p>
             ${isAutoFechado ? `
             <div style="margin-top: 12px;">
@@ -4504,7 +4504,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
 
             <!-- Dados Operacionais -->
             <div style="background-color: #181818; border: 1px solid #2a2a2a; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-              <h3 style="margin-top: 0; margin-bottom: 12px; color: #ff4d00; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">📋 Informações do Turno</h3>
+              <h3 style="margin-top: 0; margin-bottom: 12px; color: #d10a0a; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">📋 Informações do Turno</h3>
               <table style="width: 100%; font-size: 13px; line-height: 1.8;">
                 <tr>
                   <td style="color: #888888; width: 40%;">Evento:</td>
@@ -4539,9 +4539,9 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
 
             <!-- Resumo Financeiro -->
             <div style="background-color: #181818; border: 1px solid #2a2a2a; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-              <h3 style="margin-top: 0; margin-bottom: 12px; color: #ff4d00; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">💰 Resumo Financeiro</h3>
+              <h3 style="margin-top: 0; margin-bottom: 12px; color: #d10a0a; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">💰 Resumo Financeiro</h3>
               
-              <div style="background-color: #0a0a0a; border: 1px solid #ff4d00; border-radius: 6px; padding: 15px; text-align: center; margin-bottom: 15px;">
+              <div style="background-color: #0a0a0a; border: 1px solid #d10a0a; border-radius: 6px; padding: 15px; text-align: center; margin-bottom: 15px;">
                 <span style="font-size: 11px; text-transform: uppercase; color: #aaaaaa; letter-spacing: 1px; display: block;">Faturamento Total do Turno</span>
                 <span style="font-size: 28px; font-weight: bold; color: #22c55e;">R$ ${faturamentoTotal.toFixed(2).replace('.', ',')}</span>
                 ${totalAntecipado > 0 ? `
@@ -4586,7 +4586,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; color: #888888;">Ingressos Antecipados (Site):</td>
-                  <td style="padding: 6px 0; color: #ff4d00; text-align: right; font-weight: bold;">
+                  <td style="padding: 6px 0; color: #d10a0a; text-align: right; font-weight: bold;">
                     R$ ${totalAntecipado.toFixed(2).replace('.', ',')} ${qtdIngressosAntecipados > 0 ? `(${qtdIngressosAntecipados} ingressos)` : ''}
                   </td>
                 </tr>
@@ -4604,7 +4604,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
             <!-- Tabela de Comandas -->
             ${comandasRowsHtml ? `
             <div style="background-color: #181818; border: 1px solid #2a2a2a; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-              <h3 style="margin-top: 0; margin-bottom: 12px; color: #ff4d00; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">🎟️ Detalhamento das Comandas do Turno</h3>
+              <h3 style="margin-top: 0; margin-bottom: 12px; color: #d10a0a; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">🎟️ Detalhamento das Comandas do Turno</h3>
               <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
                 <thead>
                   <tr style="border-bottom: 2px solid #333333; color: #888888; text-transform: uppercase; font-size: 11px;">
@@ -4622,8 +4622,8 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
             ` : ''}
 
             <p style="font-size: 12px; color: #777777; text-align: center; margin-top: 30px; border-top: 1px solid #222222; padding-top: 15px;">
-              Este e-mail foi gerado automaticamente pelo Sistema PDV do RG Bar Club.<br/>
-              Rua Rio Grande, 33, Vila Mariana, São Paulo - SP
+              Este e-mail foi gerado automaticamente pelo Sistema PDV do Upgrade Club.<br/>
+              Rua Santa Isabel, 200, Vila Buarque, São Paulo - SP
             </p>
           </div>
         </div>
@@ -4774,19 +4774,19 @@ app.post("/api/resend-ticket-email", async (req, res) => {
       return res.status(400).json({ error: "E-mail do cliente não informado ou não encontrado." });
     }
 
-    const itemTitle = orderData?.items?.title || orderData?.ingresso?.eventoNome || "Ingresso Antecipado RG Bar Club";
+    const itemTitle = orderData?.items?.title || orderData?.ingresso?.eventoNome || "Ingresso Antecipado Upgrade Club";
     const totalAmount = Number(orderData?.totalAmount || orderData?.total || orderData?.price || 0);
     const code = orderData?.voucherCode || voucherCode || foundId || "RG-VOUCHER";
 
-    const subject = `[RG] Seu Ingresso / Voucher - ${itemTitle}`;
+    const subject = `[Upgrade Club] Seu Ingresso / Voucher - ${itemTitle}`;
     const emailBody = `
-      <div style="font-family: sans-serif; color: #ffffff; background-color: #050505; padding: 25px; border-radius: 8px; border: 1px solid #ff4d00;">
-        <h2 style="color: #ff4d00; text-transform: uppercase; margin-top: 0;">Seu Ingresso / Voucher — RG Bar Club</h2>
+      <div style="font-family: sans-serif; color: #ffffff; background-color: #050505; padding: 25px; border-radius: 8px; border: 1px solid #d10a0a;">
+        <h2 style="color: #d10a0a; text-transform: uppercase; margin-top: 0;">Seu Ingresso / Voucher — Upgrade Club</h2>
         <p>Olá ${orderData?.customerDetails?.firstName || 'Cliente'},</p>
         <p>Aqui está a confirmação do seu ingresso antecipado:</p>
-        <div style="background-color: #111111; padding: 20px; border-left: 4px solid #ff4d00; margin: 20px 0; border-radius: 4px;">
+        <div style="background-color: #111111; padding: 20px; border-left: 4px solid #d10a0a; margin: 20px 0; border-radius: 4px;">
            <p style="margin: 0 0 10px 0;"><strong>Evento / Item:</strong> ${itemTitle}</p>
-           <p style="margin: 0 0 10px 0;"><strong>Código do Voucher:</strong> <span style="font-size: 18px; color: #ff4d00; font-weight: bold; font-family: monospace;">${code}</span></p>
+           <p style="margin: 0 0 10px 0;"><strong>Código do Voucher:</strong> <span style="font-size: 18px; color: #d10a0a; font-weight: bold; font-family: monospace;">${code}</span></p>
            <p style="margin: 0 0 10px 0;"><strong>Valor Pago:</strong> R$ ${totalAmount.toFixed(2).replace('.', ',')}</p>
            <p style="margin: 0;"><strong>Data:</strong> ${orderData?.eventDate || 'Consulte a programação no site'}</p>
         </div>
@@ -4814,7 +4814,7 @@ app.post("/api/resend-ticket-email", async (req, res) => {
           <li>O ingresso é pessoal, intransferível e possui validade de 7 dias a partir da data do evento.</li>
         </ul>
         <br/>
-        <p style="font-size: 12px; color: #888888;">RG Bar Club — <a href="https://www.rgbarclub.com" style="color: #ff4d00;">www.rgbarclub.com</a></p>
+        <p style="font-size: 12px; color: #888888;">Upgrade Club — <a href="https://upgradeclub.com.br" style="color: #d10a0a;">upgradeclub.com.br</a></p>
       </div>
     `;
 
@@ -4953,7 +4953,7 @@ app.get("/api/cron/reminders", async (req, res) => {
         const uniqueKey = `${compra.id || compra.codigoIngresso || compra.email}_ev_abertura`;
         const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
         if (!logSnap.exists) {
-          await queueEmail(db, compra.email.toLowerCase(), `[RG] O RG abre em 1 hora! Prepare-se para ${matchedEvent.title}`, "", {
+          await queueEmail(db, compra.email.toLowerCase(), `[Upgrade Club] O RG abre em 1 hora! Prepare-se para ${matchedEvent.title}`, "", {
             flowId: "ev_abertura",
             idempotencyKey: uniqueKey,
             data: {
@@ -4975,7 +4975,7 @@ app.get("/api/cron/reminders", async (req, res) => {
         const uniqueKey = `${compra.id || compra.codigoIngresso || compra.email}_ev_avaliacao`;
         const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
         if (!logSnap.exists) {
-          await queueEmail(db, compra.email.toLowerCase(), `[RG] Como foi sua experiência no evento ${matchedEvent.title}?`, "", {
+          await queueEmail(db, compra.email.toLowerCase(), `[Upgrade Club] Como foi sua experiência no evento ${matchedEvent.title}?`, "", {
             flowId: "ev_avaliacao",
             idempotencyKey: uniqueKey,
             data: {
@@ -5009,7 +5009,7 @@ app.get("/api/cron/reminders", async (req, res) => {
           const uniqueKey = `${aDoc.id}_age_confirma`;
           const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
           if (!logSnap.exists) {
-            await queueEmail(db, ag.email.toLowerCase(), `[RG] Lembrete: Seu agendamento de ${ag.servico || 'Serviço'} é em 1 hora!`, "", {
+            await queueEmail(db, ag.email.toLowerCase(), `[Upgrade Club] Lembrete: Seu agendamento de ${ag.servico || 'Serviço'} é em 1 hora!`, "", {
               flowId: "age_confirma",
               idempotencyKey: uniqueKey,
               data: {
@@ -5030,7 +5030,7 @@ app.get("/api/cron/reminders", async (req, res) => {
           const uniqueKey = `${aDoc.id}_age_avaliacao`;
           const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
           if (!logSnap.exists) {
-            await queueEmail(db, ag.email.toLowerCase(), `[RG] Como foi seu atendimento de ${ag.servico || 'Serviço'}?`, "", {
+            await queueEmail(db, ag.email.toLowerCase(), `[Upgrade Club] Como foi seu atendimento de ${ag.servico || 'Serviço'}?`, "", {
               flowId: "age_avaliacao",
               idempotencyKey: uniqueKey,
               data: {
@@ -5069,7 +5069,7 @@ app.get("/api/cron/reminders", async (req, res) => {
             const uniqueKey = `${d.id}_vou_vence_${todayIsoDate}`;
             const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
             if (!logSnap.exists) {
-              await queueEmail(db, cData.email.toLowerCase(), `[RG] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!`, "", {
+              await queueEmail(db, cData.email.toLowerCase(), `[Upgrade Club] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!`, "", {
                 flowId: "vou_vence",
                 idempotencyKey: uniqueKey,
                 data: {
@@ -5105,7 +5105,7 @@ app.get("/api/cron/reminders", async (req, res) => {
           // Buscar eventos da semana
           const upcomingEvents = eventsList.slice(0, 5);
           const eventosHtml = upcomingEvents.map(e => `
-            <div style="background:#111;padding:12px 16px;border-radius:6px;margin-bottom:10px;border-left:3px solid #ff4d00;">
+            <div style="background:#111;padding:12px 16px;border-radius:6px;margin-bottom:10px;border-left:3px solid #d10a0a;">
               <h4 style="margin:0 0 4px 0;color:#fff;font-size:15px;">${e.title || 'Evento'}</h4>
               <p style="margin:0;color:#aaa;font-size:12px;">📅 ${e.date || 'Esta semana'} | ⏰ ${e.time || '22:00'}</p>
             </div>
@@ -5129,7 +5129,7 @@ app.get("/api/cron/reminders", async (req, res) => {
             }
 
             const uniqueKey = `${cDoc.id}_${weekKey}`;
-            await queueEmail(db, email, `[RG] PROGRAMAÇÃO DA SEMANA | RG Bar Club`, "", {
+            await queueEmail(db, email, `[Upgrade Club] PROGRAMAÇÃO DA SEMANA | Upgrade Club`, "", {
               flowId: "not_news",
               idempotencyKey: uniqueKey,
               data: {
@@ -5379,7 +5379,7 @@ function getSaturdayEvent(eventsList: any[], referenceDate = new Date()) {
   return { event: fallbackSat, saturdayDate: targetSaturday, isoDate: targetIsoDate, weekNumber };
 }
 
-// Gera o template HTML de alta fidelidade visual com o logo oficial do RG Bar Club e dados do evento
+// Gera o template HTML de alta fidelidade visual com o logo oficial do Upgrade Club e dados do evento
 function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDate: Date, weekNumber: number): string {
   const saudacaoNome = recipientName && recipientName.trim() && recipientName.trim().toLowerCase() !== "cliente" ? recipientName.trim() : "Membro";
   const corEvento = event.color || "#ddbe17";
@@ -5392,7 +5392,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
   
   let imageUrl = event.imageUrl || "";
   if (imageUrl.startsWith("/")) {
-    imageUrl = `https://rgbarclub.com.br${imageUrl}`;
+    imageUrl = `https://upgradeclub.com.br${imageUrl}`;
   }
   if (!imageUrl || imageUrl.includes("@rgbarclub-agenda-pissparty.webp")) {
     imageUrl = "https://static.wixstatic.com/media/02c8e0_7d8df224e8ab4d4a896ca6b81b9b6a23~mv2.jpeg";
@@ -5407,7 +5407,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${event.title || 'Evento de Sábado'} | RG Bar Club</title>
+  <title>${event.title || 'Evento de Sábado'} | Upgrade Club</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0b0c10; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #f3f4f6; -webkit-font-smoothing: antialiased;">
   <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #0b0c10; padding: 25px 10px;">
@@ -5427,7 +5427,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
                 </tr>
                 <tr>
                   <td align="center">
-                    <span style="font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #ffffff; text-transform: uppercase;">RG BAR CLUB</span>
+                    <span style="font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #ffffff; text-transform: uppercase;">UPGRADE CLUB</span>
                     <div style="font-size: 11px; color: ${corEvento}; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-top: 4px;">Leather • Fetish • Freedom • São Paulo</div>
                   </td>
                 </tr>
@@ -5438,8 +5438,8 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
           <!-- Banner / Imagem de Destaque do Evento -->
           <tr>
             <td align="center" style="background-color: #000000; line-height: 0;">
-              <a href="https://rgbarclub.com.br/agenda" target="_blank" style="text-decoration: none; display: block;">
-                <img src="${imageUrl}" alt="${event.title || 'Evento'} - RG BAR CLUB" style="width: 100%; max-width: 600px; height: auto; display: block; border: 0;" />
+              <a href="https://upgradeclub.com.br/agenda" target="_blank" style="text-decoration: none; display: block;">
+                <img src="${imageUrl}" alt="${event.title || 'Evento'} - UPGRADE CLUB" style="width: 100%; max-width: 600px; height: auto; display: block; border: 0;" />
               </a>
             </td>
           </tr>
@@ -5501,7 +5501,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
               <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 28px;">
                 <tr>
                   <td align="center">
-                    <a href="https://rgbarclub.com.br/agenda" target="_blank" style="display: block; background: linear-gradient(135deg, ${corEvento} 0%, #b45309 100%); color: #000000; text-decoration: none; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center;">
+                    <a href="https://upgradeclub.com.br/agenda" target="_blank" style="display: block; background: linear-gradient(135deg, ${corEvento} 0%, #b45309 100%); color: #000000; text-decoration: none; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center;">
                       🎟️ COMPRAR INGRESSO ANTECIPADO (${precoAntecipado})
                     </a>
                   </td>
@@ -5546,15 +5546,15 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
           <tr>
             <td style="background-color: #0d0e12; padding: 25px 20px; text-align: center; border-top: 1px solid #1f2430;">
               <p style="color: #ffffff; font-size: 13px; font-weight: 700; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 1px;">
-                RG BAR CLUB
+                UPGRADE CLUB
               </p>
               <p style="color: #6b7280; font-size: 12px; margin: 0 0 14px 0; line-height: 1.5;">
                 Rua Rio Grande, 33 • Vila Mariana • São Paulo - SP<br/>
                 Próximo às estações Ana Rosa e Vila Mariana do Metrô
               </p>
               <p style="color: #4b5563; font-size: 11px; margin: 0; line-height: 1.4;">
-                Você está recebendo este convite exclusivo porque faz parte da base de membros do RG Bar Club.<br/>
-                Para gerenciar suas preferências ou cancelar o recebimento, <a href="https://rgbarclub.com.br" style="color: #6b7280; text-decoration: underline;">clique aqui</a>.
+                Você está recebendo este convite exclusivo porque faz parte da base de membros do Upgrade Club.<br/>
+                Para gerenciar suas preferências ou cancelar o recebimento, <a href="https://upgradeclub.com.br" style="color: #6b7280; text-decoration: underline;">clique aqui</a>.
               </p>
             </td>
           </tr>
@@ -5590,7 +5590,7 @@ async function dispatchSabadoCampaign(db: any, manualTrigger = false, testEmail?
     // Disparo de teste individual
     if (testEmail) {
       const emailHtml = generateSaturdayEventHtml(event, "Teste", saturdayDate, weekNumber);
-      const subject = `[RG] ${event.title.toUpperCase()} | HOJE NO RG BAR CLUB!`;
+      const subject = `[Upgrade Club] ${event.title.toUpperCase()} | HOJE NO UPGRADE CLUB!`;
       await queueEmail(db, testEmail, subject, emailHtml, {
         flowId: "ev_sabado",
         data: {
@@ -5681,7 +5681,7 @@ async function dispatchSabadoCampaign(db: any, manualTrigger = false, testEmail?
 
     console.log(`[SABADO CAMPAIGN] Disparando lote de ${batchSlice.length} e-mails (Offset: ${currentOffset} a ${currentOffset + batchSlice.length} de ${totalContacts} contatos, Ciclo: ${currentCycle})...`);
 
-    const subject = `[RG] ${event.title.toUpperCase()} | HOJE NO RG BAR CLUB!`;
+    const subject = `[Upgrade Club] ${event.title.toUpperCase()} | HOJE NO UPGRADE CLUB!`;
     let queuedCount = 0;
 
     for (const c of batchSlice) {
@@ -5842,7 +5842,7 @@ async function loadBlockedInvalidEmails(db: any) {
 async function scanInboxForBounces(db: any): Promise<{ success: boolean; scannedCount: number; purgedEmails: string[]; message: string }> {
   try {
     const smtpConfig = await getSmtpConfig(db);
-    const user = smtpConfig.user || "rgbarclubleather@gmail.com";
+    const user = smtpConfig.user || "contato@upgradeclub.com.br";
     const pass = smtpConfig.pass;
     if (!pass) {
       return { success: false, scannedCount: 0, purgedEmails: [], message: "Credenciais de e-mail ausentes para conexão IMAP." };
@@ -5971,7 +5971,7 @@ app.get("/api/admin/automations/sabado-campaign-status", async (req, res) => {
       },
       resolvedEvent: {
         title: event?.title || "Evento não configurado",
-        color: event?.color || "#ff4d00",
+        color: event?.color || "#d10a0a",
         imageUrl: event?.imageUrl || "",
         saturdayDate: saturdayDate.toLocaleDateString("pt-BR"),
         isoDate,
@@ -6537,15 +6537,15 @@ app.post("/api/vouchers/send-email", async (req, res) => {
     let htmlContent = "";
 
     if (type === 'success') {
-      subject = "[RG] Voucher - Primeira Vez";
+      subject = "[Upgrade Club] Voucher - Primeira Vez";
       htmlContent = `
         <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-          <h1 style="color: #ff4d00; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">RG Bar Club</h1>
+          <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Upgrade Club</h1>
           <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nome || "Cliente"}</strong>,</p>
-          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao RG Bar Club!</p>
-          <div style="background-color: #1a1a1a; border: 1px solid #ff4d00; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
+          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao Upgrade Club!</p>
+          <div style="background-color: #1a1a1a; border: 1px solid #d10a0a; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
             <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Voucher de Consumação</p>
-            <p style="font-size: 32px; font-weight: bold; color: #ff4d00; margin: 0 0 10px 0;">R$ 30,00</p>
+            <p style="font-size: 32px; font-weight: bold; color: #d10a0a; margin: 0 0 10px 0;">R$ 30,00</p>
             <p style="font-size: 18px; font-family: monospace; font-weight: bold; color: #ffffff; background-color: #000000; padding: 8px 15px; border-radius: 4px; display: inline-block; margin: 0;">${codigo}</p>
           </div>
           <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Validade de utilização: <strong>${validade}</strong></p>
@@ -6554,15 +6554,15 @@ app.post("/api/vouchers/send-email", async (req, res) => {
         </div>
       `;
     } else if (type === 'safadinho') {
-      subject = "[RG] Voucher - Safadinho!";
+      subject = "[Upgrade Club] Voucher - Safadinho!";
       htmlContent = `
         <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-          <h1 style="color: #ff4d00; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">RG Bar Club</h1>
+          <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Upgrade Club</h1>
           <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nome || "Cliente"}</strong>,</p>
           <p style="font-size: 16px; color: #cccccc; line-height: 1.6;">Identificamos que você já possui um cadastro recente em nosso banco de dados. Para garantir o uso justo do nosso benefício de boas-vindas, limitamos a emissão de novos vouchers a um período de carência de <strong>90 dias</strong>.</p>
           <div style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
             <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Carência Restante</p>
-            <p style="font-size: 28px; font-weight: bold; color: #ff4d00; margin: 0;">${diasRestantes} dias</p>
+            <p style="font-size: 28px; font-weight: bold; color: #d10a0a; margin: 0;">${diasRestantes} dias</p>
           </div>
           <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Após este período, você poderá solicitar um novo voucher promocional.</p>
           <hr style="border: 0; border-top: 1px solid #222222; margin: 30px 0;" />
@@ -6981,15 +6981,15 @@ app.post("/api/vouchers/verify-and-issue", async (req, res) => {
 
         // Disparar e-mail Safadinho
         try {
-          const subject = "[RG] Voucher - Safadinho!";
+          const subject = "[Upgrade Club] Voucher - Safadinho!";
           const htmlContent = `
             <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-              <h1 style="color: #ff4d00; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">RG Bar Club</h1>
+              <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Upgrade Club</h1>
               <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nome || "Cliente"}</strong>,</p>
               <p style="font-size: 16px; color: #cccccc; line-height: 1.6;">Identificamos que você já possui um cadastro recente com voucher emitido em nosso banco de dados. Para garantir o uso justo do nosso benefício de boas-vindas, limitamos a emissão de novos vouchers a um período de carência de <strong>90 dias</strong>.</p>
               <div style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
                 <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Carência Restante</p>
-                <p style="font-size: 28px; font-weight: bold; color: #ff4d00; margin: 0;">${daysRemaining} dias</p>
+                <p style="font-size: 28px; font-weight: bold; color: #d10a0a; margin: 0;">${daysRemaining} dias</p>
               </div>
               <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Após este período, você poderá solicitar um novo voucher promocional.</p>
               <hr style="border: 0; border-top: 1px solid #222222; margin: 30px 0;" />
@@ -7139,15 +7139,15 @@ app.post("/api/vouchers/verify-and-issue", async (req, res) => {
 
     // 3. Enviar e-mail de voucher de boas-vindas
     try {
-      const subject = "[RG] Voucher - Primeira Vez";
+      const subject = "[Upgrade Club] Voucher - Primeira Vez";
       const htmlContent = `
         <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-          <h1 style="color: #ff4d00; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">RG Bar Club</h1>
+          <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Upgrade Club</h1>
           <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nomeCompleto}</strong>,</p>
-          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao RG Bar Club!</p>
-          <div style="background-color: #1a1a1a; border: 1px solid #ff4d00; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
+          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao Upgrade Club!</p>
+          <div style="background-color: #1a1a1a; border: 1px solid #d10a0a; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
             <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Voucher de Consumação</p>
-            <p style="font-size: 32px; font-weight: bold; color: #ff4d00; margin: 0 0 10px 0;">R$ 30,00</p>
+            <p style="font-size: 32px; font-weight: bold; color: #d10a0a; margin: 0 0 10px 0;">R$ 30,00</p>
             <p style="font-size: 18px; font-family: monospace; font-weight: bold; color: #ffffff; background-color: #000000; padding: 8px 15px; border-radius: 4px; display: inline-block; margin: 0;">${codigoVoucher}</p>
           </div>
           <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Validade de utilização: <strong>${validadeStr}</strong></p>
@@ -7784,7 +7784,7 @@ app.post("/api/mercadopago/create-preference", async (req, res) => {
     if (type === "evento") {
       const singleItem = Array.isArray(items) ? items[0] : items;
       mpItems.push({
-        title: singleItem?.title || "Ingresso RG Bar Club",
+        title: singleItem?.title || "Ingresso Upgrade Club",
         quantity: Number(singleItem?.quantity) || 1,
         unit_price: Number(singleItem?.price),
         currency_id: "BRL",
@@ -8212,7 +8212,7 @@ async function getSmtpConfig(db: any) {
           user: data.user,
           pass: data.pass,
           from: data.from || data.user,
-          fromName: data.fromName || "RG Bar Club"
+          fromName: data.fromName || "Upgrade Club"
         };
       }
     }
@@ -8225,10 +8225,10 @@ async function getSmtpConfig(db: any) {
           host: data.smtp_host || "smtp.gmail.com",
           port: data.smtp_port || 587,
           secure: data.smtp_secure === true,
-          user: data.emailSenderAddress || "rgbarclubleather@gmail.com",
+          user: data.emailSenderAddress || "contato@upgradeclub.com.br",
           pass: data.smtp_password,
-          from: data.emailSenderAddress || "rgbarclubleather@gmail.com",
-          fromName: data.emailSenderName || "RG Bar Club"
+          from: data.emailSenderAddress || "contato@upgradeclub.com.br",
+          fromName: data.emailSenderName || "Upgrade Club"
         };
       }
     }
@@ -8253,7 +8253,7 @@ function replaceTemplateVariables(template: string, data: Record<string, any> = 
 
   const mapping: Record<string, string> = {
     assunto: data.assunto || data.subject || data.motivo || data.origem || "Contato",
-    evento: data.evento || data.eventTitle || data.eventoNome || data.itemTitle || data.title || "RG Bar Club",
+    evento: data.evento || data.eventTitle || data.eventoNome || data.itemTitle || data.title || "Upgrade Club",
     produto: data.produto || data.itemTitle || data.title || "Produto",
     tipo: data.tipo || data.serviceType || data.modalidade || "Agendamento",
     nome: data.nome || data.name || data.clienteNome || (data.firstName ? `${data.firstName} ${data.lastName || ''}`.trim() : "") || "Cliente",
@@ -8271,7 +8271,7 @@ function replaceTemplateVariables(template: string, data: Record<string, any> = 
     voucher: data.voucher || data.codigoVoucher || data.codigoIngresso || data.voucherCode || data.codigo || "",
     pontos: data.pontos !== undefined ? String(data.pontos) : "",
     periodo: data.periodo || new Date().toLocaleDateString("pt-BR"),
-    titulo: data.titulo || data.title || "RG Bar Club"
+    titulo: data.titulo || data.title || "Upgrade Club"
   };
 
   for (const [key, val] of Object.entries(mapping)) {
@@ -8381,7 +8381,7 @@ async function queueEmail(
     ));
 
     if (isNotifyFlow) {
-      finalToEmail = settings.emailSenderAddress || "rgbarclubleather@gmail.com";
+      finalToEmail = settings.emailSenderAddress || "contato@upgradeclub.com.br";
       // O ÚNICO e-mail que vai em cópia para o Anderson é o relatório de fechamento de caixa
       if (isFechamentoCaixa) {
         ccEmail = "andergomes.sp@gmail.com";
@@ -8824,24 +8824,24 @@ async function processEmailAutomations(
     if (type === "evento") {
       if (status === "approved") {
         flowId = "ev_aprovada";
-        subjectTemplate = "[RG] Ingresso Comprado! - {evento}";
+        subjectTemplate = "[Upgrade Club] Ingresso Comprado! - {evento}";
       } else if (status === "pending") {
         flowId = "ev_interesse"; // mapping pending pix here
-        subjectTemplate = "[RG] Pagamento Pendente - {evento}";
+        subjectTemplate = "[Upgrade Club] Pagamento Pendente - {evento}";
       } else if (status === "rejected" || status === "cancelled") {
         flowId = "ev_recusada";
-        subjectTemplate = "[RG] Pagamento Recusado - {evento}";
+        subjectTemplate = "[Upgrade Club] Pagamento Recusado - {evento}";
       }
     } else if (type === "produto") {
       if (status === "approved") {
         flowId = "loj_aprovada";
-        subjectTemplate = "[RG] Compra Aprovada - {produto}";
+        subjectTemplate = "[Upgrade Club] Compra Aprovada - {produto}";
       } else if (status === "pending") {
         flowId = "loj_abandono";
-        subjectTemplate = "[RG] Pagamento Pendente - {produto}";
+        subjectTemplate = "[Upgrade Club] Pagamento Pendente - {produto}";
       } else if (status === "rejected" || status === "cancelled") {
         flowId = "loj_recusada";
-        subjectTemplate = "[RG] Pagamento Recusado - {produto}";
+        subjectTemplate = "[Upgrade Club] Pagamento Recusado - {produto}";
       }
     }
 
@@ -8903,10 +8903,10 @@ async function processEmailAutomations(
 
     const defaultEmailBody = `
       <div style="font-family: sans-serif; color: #fff; background-color: #000; padding: 20px;">
-        <h2 style="color: #ff4d00;">${finalSubject}</h2>
+        <h2 style="color: #d10a0a;">${finalSubject}</h2>
         <p>Olá ${payer.firstName},</p>
         <p>O status do seu pedido é: <strong style="text-transform: uppercase;">${status}</strong>.</p>
-        <div style="background-color: #111; padding: 15px; border-left: 4px solid #ff4d00; margin: 15px 0;">
+        <div style="background-color: #111; padding: 15px; border-left: 4px solid #d10a0a; margin: 15px 0;">
            <p style="margin: 0 0 10px 0;"><strong>Item:</strong> ${itemTitle}</p>
            <p style="margin: 0 0 10px 0;"><strong>Valor Total:</strong> R$ ${totalAmount.toFixed(2).replace('.', ',')}</p>
            ${codigoVoucher ? `<p style="margin: 0;"><strong>Referência/Voucher:</strong> ${codigoVoucher}</p>` : ''}
@@ -8917,7 +8917,7 @@ async function processEmailAutomations(
              🎉 PARABÉNS! VOCÊ GANHOU R$ 30,00 DE CONSUMAÇÃO!
            </h3>
            <p style="margin: 0 0 10px 0; font-size: 13px; color: #e5e5e5;">
-             Por ser o seu 1º cadastro no RG Bar Club, você ganhou um voucher exclusivo de <strong>R$ 30,00 de consumação</strong> no bar durante o evento!
+             Por ser o seu 1º cadastro no Upgrade Club, você ganhou um voucher exclusivo de <strong>R$ 30,00 de consumação</strong> no bar durante o evento!
            </p>
            <p style="margin: 0 0 6px 0; font-size: 14px;">
              <strong>Código do seu Voucher de Consumo:</strong> 
@@ -8933,7 +8933,7 @@ async function processEmailAutomations(
         ${status === 'approved' ? `<p>Sua compra foi aprovada! O comprovante ou voucher está garantido. Em breve entraremos em contato com mais detalhes ou basta apresentar a referência na portaria.</p>` : ''}
         ${status === 'rejected' || status === 'cancelled' ? `<p>Infelizmente não foi possível concluir sua compra. Por favor, tente novamente utilizando outra forma de pagamento.</p>` : ''}
         <br/><br/>
-        <p>Obrigado,<br/>RG Bar Club</p>
+        <p>Obrigado,<br/>Upgrade Club</p>
       </div>
     `;
 
@@ -8963,8 +8963,8 @@ async function processEmailAutomations(
        const internalSubject = type === "evento" ? `NOVO Ingresso Comprado - ${itemTitle}` : `NOVO Compra Feita - ${itemTitle}`;
        const internalBody = `
           <div style="font-family: sans-serif; color: #fff; background-color: #000; padding: 20px;">
-            <h2 style="color: #ff4d00;">Notificação Interna: Compra Aprovada</h2>
-            <div style="background-color: #111; padding: 15px; border-left: 4px solid #ff4d00;">
+            <h2 style="color: #d10a0a;">Notificação Interna: Compra Aprovada</h2>
+            <div style="background-color: #111; padding: 15px; border-left: 4px solid #d10a0a;">
                <p><strong>Cliente:</strong> ${payer.firstName} ${payer.lastName}</p>
                <p><strong>Email:</strong> ${payer.email}</p>
                <p><strong>Telefone:</strong> ${payer.phone}</p>
@@ -8977,7 +8977,7 @@ async function processEmailAutomations(
           </div>
        `;
        const internalFlowId = type === "evento" ? "n_ingresso" : "n_loja";
-       await queueEmail(db, "rgbarclubleather@gmail.com", internalSubject, internalBody, {
+       await queueEmail(db, "contato@upgradeclub.com.br", internalSubject, internalBody, {
          flowId: internalFlowId,
          idempotencyKey: `internal_${logId}`,
          data: emailDataPayload
@@ -9038,7 +9038,7 @@ async function syncContactToGoogleContacts(
     }
 
     const tagsStr = (contactData.tags || []).join(", ");
-    const biographyText = `RG Bar Club - Cliente sincronizado automaticamente.\nTags: ${tagsStr}\nWhatsApp: ${phone}`;
+    const biographyText = `Upgrade Club - Cliente sincronizado automaticamente.\nTags: ${tagsStr}\nWhatsApp: ${phone}`;
 
     const contactPayload: any = {
       names: [
@@ -9134,17 +9134,17 @@ function setupCaixasFechadosRealtimeSync(db: any) {
         
         const emailBody = `
           <div style="font-family: sans-serif; color: #fff; background-color: #000; padding: 20px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
-            <h2 style="color: #ff4d00; text-align: center; border-bottom: 2px solid #ff4d00; padding-bottom: 10px; margin-bottom: 20px;">
+            <h2 style="color: #d10a0a; text-align: center; border-bottom: 2px solid #d10a0a; padding-bottom: 10px; margin-bottom: 20px;">
               RELATÓRIO DE FECHAMENTO DE CAIXA
             </h2>
-            <div style="background-color: #111; padding: 15px; border-left: 4px solid #ff4d00; margin-bottom: 20px;">
+            <div style="background-color: #111; padding: 15px; border-left: 4px solid #d10a0a; margin-bottom: 20px;">
               <p style="margin: 5px 0;"><strong>Evento:</strong> ${reportData.evento || "Sem Evento"}</p>
               <p style="margin: 5px 0;"><strong>Abertura:</strong> ${reportData.dataAbertura ? new Date(reportData.dataAbertura).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "N/A"}</p>
               <p style="margin: 5px 0;"><strong>Fechamento:</strong> ${reportData.dataFechamento ? new Date(reportData.dataFechamento).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "N/A"}</p>
               <p style="margin: 5px 0;"><strong>Operador:</strong> ${reportData.funcionarioFechamento || "N/A"}</p>
             </div>
             
-            <h3 style="color: #ff4d00; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES DO SISTEMA</h3>
+            <h3 style="color: #d10a0a; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES DO SISTEMA</h3>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               <tr>
                 <td style="padding: 8px 0; color: #aaa;">Fundo de Caixa (Inicial):</td>
@@ -9159,11 +9159,11 @@ function setupCaixasFechadosRealtimeSync(db: any) {
                 <td style="padding: 8px 0; text-align: right; font-weight: bold;">${formatCurrency(reportData.totalMaquininhaSistema)}</td>
               </tr>
               <tr style="border-top: 1px solid #333;">
-                <td style="padding: 8px 0; font-weight: bold; color: #ff4d00;">Faturamento Líquido:</td>
-                <td style="padding: 8px 0; text-align: right; font-weight: bold; color: #ff4d00;">${formatCurrency(reportData.faturamentoLiquido)}</td>
+                <td style="padding: 8px 0; font-weight: bold; color: #d10a0a;">Faturamento Líquido:</td>
+                <td style="padding: 8px 0; text-align: right; font-weight: bold; color: #d10a0a;">${formatCurrency(reportData.faturamentoLiquido)}</td>
               </tr>
             </table>
-            <h3 style="color: #ff4d00; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES CONFERIDOS (INFORMADOS)</h3>
+            <h3 style="color: #d10a0a; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES CONFERIDOS (INFORMADOS)</h3>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               <tr>
                 <td style="padding: 8px 0; color: #aaa;">Dinheiro em Caixa:</td>
@@ -9174,7 +9174,7 @@ function setupCaixasFechadosRealtimeSync(db: any) {
                 <td style="padding: 8px 0; text-align: right; font-weight: bold;">${formatCurrency(reportData.valorInformadoMaquininha)}</td>
               </tr>
             </table>
-            <h3 style="color: #ff4d00; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">DIVERGÊNCIAS</h3>
+            <h3 style="color: #d10a0a; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">DIVERGÊNCIAS</h3>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               <tr>
                 <td style="padding: 8px 0; color: #aaa;">Diferença em Dinheiro:</td>
@@ -9201,11 +9201,11 @@ function setupCaixasFechadosRealtimeSync(db: any) {
             `}
             
             <p style="text-align: center; color: #666; font-size: 11px; margin-top: 30px; border-top: 1px solid #222; padding-top: 15px;">
-              Este é um e-mail automático gerado pelo sistema PDV do RG Bar Club.
+              Este é um e-mail automático gerado pelo sistema PDV do Upgrade Club.
             </p>
           </div>
         `;
-        const sent = await queueEmail(db, "rgbarclubleather@gmail.com", subject, emailBody, {
+        const sent = await queueEmail(db, "contato@upgradeclub.com.br", subject, emailBody, {
           flowId: "pdv_fatura",
           cc: "andergomes.sp@gmail.com"
         });
@@ -9299,7 +9299,7 @@ app.post("/api/admin/gmail/export-csv", express.json({ limit: "50mb" }), async (
     const mailOptions = {
       from: fromString,
       to: smtpConfig.from, // Send it to the administrator sender account
-      subject: "Exportação de Contatos - RG Bar Club",
+      subject: "Exportação de Contatos - Upgrade Club",
       html: "<p>Segue em anexo a exportação dos contatos para importação no Google Contacts.</p>",
       attachments: [
         {
@@ -9472,7 +9472,7 @@ async function grantReplayVipIfEligible(
     if (targetEmail && targetEmail.includes("@") && !BLOCKED_INVALID_EMAILS.has(targetEmail)) {
       try {
         let isFlowActive = true;
-        let subjectTemplate = "[RG] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido";
+        let subjectTemplate = "[Upgrade Club] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido";
         let customHtml = "";
 
         const flowSnap = await db.collection("email_flows").doc("promo_replay").get();
@@ -9497,19 +9497,19 @@ async function grantReplayVipIfEligible(
           const innerContent = customHtml
             ? replaceTemplateVariables(customHtml, payload)
             : `
-              <h3 style="color:#ff4d00;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
+              <h3 style="color:#d10a0a;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
               <p>Olá <strong>${memberName}</strong>,</p>
-              <p>Por ter garantido seu ingresso de fim de semana (${safeEvent}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no RG Bar Club!</p>
-              <div style="background:#111;border:2px solid #ff4d00;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
-                <p style="margin:0 0 6px 0;color:#ff4d00;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
+              <p>Por ter garantido seu ingresso de fim de semana (${safeEvent}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no Upgrade Club!</p>
+              <div style="background:#111;border:2px solid #d10a0a;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
+                <p style="margin:0 0 6px 0;color:#d10a0a;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
                 <h2 style="margin:0 0 10px 0;color:#ffffff;font-size:22px;">1 ENTRADA VIP NA SEGUNDA-FEIRA</h2>
-                <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#ff4d00;font-weight:bold;">${code}</p>
+                <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${code}</p>
                 <p style="margin:0;color:#cccccc;font-size:13px;">Válido exclusivamente em: <strong style="color:#ffffff;">Segunda-feira, ${validadeBR}</strong></p>
               </div>
               <p style="font-size:13px;color:#cccccc;"><strong>Como usar:</strong> Não precisa resgatar nada! Ao chegar na segunda-feira, basta informar seus dados no balcão — seu VIP Replay já aparecerá ativo automaticamente no seu cadastro.</p>
               <p style="font-size:12px;color:#888888;"><em>Importante: Benefício pessoal e não cumulativo. Compras de sexta, sábado e domingo da mesma semana garantem 1 VIP válido exclusivamente para a próxima segunda-feira. Após essa data, o benefício expira automaticamente.</em></p>
               <p style="text-align:center;margin-top:24px;">
-                <a href="https://rgbarclub.com.br/clientes" style="background:#ff4d00;color:#000000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
+                <a href="https://upgradeclub.com.br/clientes" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
               </p>
             `;
 
@@ -9519,17 +9519,17 @@ async function grantReplayVipIfEligible(
             <head><meta charset="utf-8"/></head>
             <body style="background-color:#000000;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:25px;margin:0;">
               <div style="max-width:600px;margin:0 auto;background-color:#0a0a0a;border:1px solid #222222;border-radius:8px;overflow:hidden;">
-                <div style="background-color:#000000;padding:20px;text-align:center;border-bottom:2px solid #ff4d00;">
-                  <h2 style="color:#ff4d00;margin:0;font-size:22px;text-transform:uppercase;letter-spacing:2px;">RG BAR CLUB</h2>
+                <div style="background-color:#000000;padding:20px;text-align:center;border-bottom:2px solid #d10a0a;">
+                  <h2 style="color:#d10a0a;margin:0;font-size:22px;text-transform:uppercase;letter-spacing:2px;">UPGRADE CLUB</h2>
                   <p style="color:#888888;font-size:11px;margin:4px 0 0 0;text-transform:uppercase;letter-spacing:1px;">Promoção Replay • VIP Segunda-feira</p>
                 </div>
                 <div style="padding:25px;font-size:14px;line-height:1.6;color:#cccccc;">
                   ${innerContent}
                 </div>
                 <div style="background-color:#050505;border-top:1px solid #1a1a1a;padding:15px 20px;text-align:center;font-size:11px;color:#666666;">
-                  <p style="margin:0 0 4px 0;color:#888888;font-weight:bold;">RG BAR CLUB</p>
-                  <p style="margin:0 0 4px 0;">Rua Rio Grande, 33 - Vila Mariana | São Paulo - SP</p>
-                  <p style="margin:0;">WhatsApp: (11) 92659-6659 | rgbarclubleather@gmail.com</p>
+                  <p style="margin:0 0 4px 0;color:#888888;font-weight:bold;">UPGRADE CLUB</p>
+                  <p style="margin:0 0 4px 0;">Rua Santa Isabel, 200, Vila Buarque | São Paulo - SP</p>
+                  <p style="margin:0;">WhatsApp: (11) 92659-6659 | contato@upgradeclub.com.br</p>
                 </div>
               </div>
             </body>
@@ -10196,7 +10196,7 @@ const BLOCKED_INVALID_EMAILS = new Set([
   'praianosol2012@outlook.com',
   'reinaldoarteixeira@gmail.co',
   'renata.2013.freitas@gmail.com',
-  'rgbarclubleather@gmail.com',
+  'contato@upgradeclub.com.br',
   'rodrigovedeschi@gmail.com',
   'rogger.fernandes10@gmail.co',
   'samuel.pereir.2012@gmail.com',
@@ -11013,7 +11013,7 @@ app.post("/api/mercadopago/create-payment", async (req, res) => {
          if (items.length === 1 && items[0].title) {
            description = items[0].title;
          } else {
-           description = `Loja RG Bar Club (${items.length} itens)`;
+           description = `Loja Upgrade Club (${items.length} itens)`;
          }
       }
     }
@@ -11545,7 +11545,7 @@ app.get(["/llms.txt", "/llms-full.txt"], async (req, res) => {
     }
 
     if (!baseContent) {
-      baseContent = `# RG Bar Club\n\n> Clube e bar libertino masculino em São Paulo (Rua Rio Grande, 33 - Vila Mariana).\nSite oficial: https://rgbarclub.com.br\n`;
+      baseContent = `# Upgrade Club\n\n> Clube e bar libertino masculino em São Paulo (Rua Santa Isabel, 200, Vila Buarque).\nSite oficial: https://upgradeclub.com.br\n`;
     }
 
     // Enriquecimento dinâmico com os últimos artigos e guias publicados no Firestore
@@ -11561,7 +11561,7 @@ app.get(["/llms.txt", "/llms-full.txt"], async (req, res) => {
           if (g.visible !== false && g.status !== "draft" && g.title) {
             const cleanSlug = g.slug || g.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
             const desc = g.seoDescription || g.excerpt || (g.content ? g.content.replace(/<[^>]*>/g, '').substring(0, 180) + '...' : '');
-            guidesMarkdown += `- **[${g.title}](https://rgbarclub.com.br/guias/${cleanSlug})** (${g.category || 'Curiosidades'})\n  ${desc}\n`;
+            guidesMarkdown += `- **[${g.title}](https://upgradeclub.com.br/guias/${cleanSlug})** (${g.category || 'Curiosidades'})\n  ${desc}\n`;
           }
         });
         baseContent += guidesMarkdown;
@@ -11576,7 +11576,7 @@ app.get(["/llms.txt", "/llms-full.txt"], async (req, res) => {
           if (ev.title) {
             const evDesc = ev.description || ev.highlight || '';
             const evDate = ev.specificDate || ev.date || '';
-            const evLink = `https://rgbarclub.com.br/agenda`;
+            const evLink = `https://upgradeclub.com.br/agenda`;
             eventsMarkdown += `- **${ev.title}** ${evDate ? `(${evDate})` : ''}: ${evDesc} - [Comprar Ingresso](${evLink})\n`;
           }
         });
@@ -11617,10 +11617,10 @@ app.get([
     const admin = await getFirebaseAdmin();
     const db = await getFirestoreDB(admin);
     
-    let title = "RG Bar Club";
+    let title = "Upgrade Club";
     let description = "Clube de fetiche e social para homens em São Paulo.";
     let image = DEFAULT_SITE_THUMBNAIL;
-    let url = "https://" + (req.get("host") || "rgbarclub.com.br") + req.originalUrl;
+    let url = "https://" + (req.get("host") || "upgradeclub.com.br") + req.originalUrl;
 
     const pathParts = req.path.split("/").filter(Boolean);
     const isEvent = req.path.includes("/evento") || req.path.includes("/agenda/evento") || req.path.includes("/eventos");
@@ -11673,7 +11673,7 @@ app.get([
       }
 
       if (eventDoc) {
-        title = eventDoc.socialShareTitle || (eventDoc.title ? `${eventDoc.title} | RG Bar Club` : title);
+        title = eventDoc.socialShareTitle || (eventDoc.title ? `${eventDoc.title} | Upgrade Club` : title);
         description = eventDoc.socialShareDesc || eventDoc.description || eventDoc.highlight || description;
         
         let specificImg = undefined;
@@ -11697,17 +11697,17 @@ app.get([
           const tagStr = Array.isArray(eventDoc.tags) ? eventDoc.tags.join(" ") : String(eventDoc.tags);
           const tagLower = tagStr.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
           if (tagLower.includes("malhado") || tagLower.includes("hardplay") || tagLower.includes("musculo") || tagLower.includes("fit")) {
-            image = "/images/@rgbarclub-agenda-hardplay.webp";
+            image = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
           } else if (tagLower.includes("executivo") || tagLower.includes("hunter")) {
-            image = "/images/@rgbarclub-agenda-thehunters.webp";
+            image = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
           } else if (tagLower.includes("gang")) {
-            image = "/images/@rgbarclub-agenda-gangbang.webp";
+            image = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
           } else if (tagLower.includes("blind")) {
-            image = "/images/@rgbarclub-agenda-blindcontrol.webp";
+            image = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
           } else if (tagLower.includes("piss")) {
-            image = "/images/@rgbarclub-agenda-pissparty.webp";
+            image = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
           } else if (tagLower.includes("leather")) {
-            image = "/media/wix_1781725028457_0pxwef.jpeg";
+            image = "https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg";
           }
         }
       }
@@ -11731,7 +11731,7 @@ app.get([
       });
 
       if (guideDoc) {
-        title = guideDoc.socialShareTitle || guideDoc.title ? `${guideDoc.socialShareTitle || guideDoc.title} | RG Bar Club` : title;
+        title = guideDoc.socialShareTitle || guideDoc.title ? `${guideDoc.socialShareTitle || guideDoc.title} | Upgrade Club` : title;
         description = guideDoc.socialShareDesc || guideDoc.seoDescription || guideDoc.excerpt || (guideDoc.content ? guideDoc.content.replace(/<[^>]*>/g, '').substring(0, 160) : description);
         image = guideDoc.socialShareImage || guideDoc.imageUrl || guideDoc.image || image;
       }
@@ -11743,7 +11743,7 @@ app.get([
         const docSnap = await db.collection("pdv_produtos").doc(productId).get();
         if (docSnap.exists) {
           const prodDoc = docSnap.data();
-          title = (prodDoc.nome || prodDoc.name) ? `${prodDoc.nome || prodDoc.name} | Loja RG` : title;
+          title = (prodDoc.nome || prodDoc.name) ? `${prodDoc.nome || prodDoc.name} | Loja Upgrade Club` : title;
           description = prodDoc.descricao || prodDoc.description || description;
           image = (prodDoc.images && prodDoc.images[0]) || prodDoc.imagem || prodDoc.image || image;
         }
@@ -11752,7 +11752,7 @@ app.get([
 
     // Ensure absolute image URL for external social network scrapers (WhatsApp, Facebook, Twitter, Telegram, etc.)
     if (image && !image.startsWith("http://") && !image.startsWith("https://")) {
-      const host = req.get("host") || "rgbarclub.com.br";
+      const host = req.get("host") || "upgradeclub.com.br";
       const cleanImg = image.startsWith("/") ? image : `/${image}`;
       image = `https://${host}${cleanImg}`;
     }
@@ -11789,7 +11789,7 @@ app.get([
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content="${url}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="RG Bar Club" />
+    <meta property="og:site_name" content="Upgrade Club" />
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}" />
@@ -11865,7 +11865,7 @@ async function startViteServer() {
               await db.collection("crm_config").doc("settings").set({
                 emailCopyTo: "",
                 emailCopyToEnable: false,
-                emailSenderAddress: "rgbarclubleather@gmail.com"
+                emailSenderAddress: "contato@upgradeclub.com.br"
               }, { merge: true });
               console.log("[BOOT] Configurações de e-mail atualizadas com sucesso!");
             } catch (settingsErr: any) {

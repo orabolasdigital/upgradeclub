@@ -290,8 +290,8 @@ export function Voucher() {
   return (
     <div className="w-full min-h-screen bg-black text-white pt-24 pb-20 relative overflow-hidden flex flex-col items-center justify-center">
       <SEO 
-         title={(config as any).seoTitle || "Voucher RG Bar Club"} 
-         description={(config as any).seoDescription || "Resgate seu voucher de consumação para a sua primeira vez no RG Bar Club."} 
+         title={(config as any).seoTitle || "Voucher Upgrade Club"} 
+         description={(config as any).seoDescription || "Resgate seu voucher de consumação para a sua primeira vez no Upgrade Club."} 
          keywords={(config as any).seoKeywords}
          image={(config as any).seoImage}
          ogTitle={(config as any).ogTitle}

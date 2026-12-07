@@ -4,39 +4,39 @@ import { collection, getDocs, query, where } from 'firebase/firestore';
 
 type Period = 'Hoje' | 'Ontem' | 'Esta semana' | 'Últimos 7 dias' | 'Este mês' | 'Últimos 30 dias' | 'Últimos 90 dias' | 'Últimos 12 meses' | 'Personalizado';
 
-// Tabela de 24 fluxos oficiais do RG Bar Club
+// Tabela de 24 fluxos oficiais do Upgrade Club
 const FLOW_MAP: Record<string, { name: string, category: string }> = {
   // Notificações
-  'n_ingresso': { name: '[RG] NOVO INGRESSO COMPRADO!', category: 'Notificações' },
-  'n_agendamento': { name: '[RG] NOVO AGENDAMENTO!', category: 'Notificações' },
-  'n_whatsapp': { name: '[RG] NOVO WHATSAPP!', category: 'Notificações' },
+  'n_ingresso': { name: '[Upgrade Club] NOVO INGRESSO COMPRADO!', category: 'Notificações' },
+  'n_agendamento': { name: '[Upgrade Club] NOVO AGENDAMENTO!', category: 'Notificações' },
+  'n_whatsapp': { name: '[Upgrade Club] NOVO WHATSAPP!', category: 'Notificações' },
   // Eventos
-  'ev_interesse': { name: '[RG] INTERESSE EVENTO', category: 'Eventos' },
-  'ev_aprovada': { name: '[RG] INGRESSO COMPRADO', category: 'Eventos' },
-  'ev_abertura': { name: '[RG] ABERTURA EVENTO', category: 'Eventos' },
-  'ev_mudanca': { name: '[RG] MUDANÇA EVENTO', category: 'Eventos' },
-  'ev_avaliacao': { name: '[RG] AVALIAÇÃO EVENTO', category: 'Eventos' },
-  'ev_sabado': { name: '[RG] DIVULGAÇÃO EVENTO DE SÁBADO', category: 'Eventos' },
+  'ev_interesse': { name: '[Upgrade Club] INTERESSE EVENTO', category: 'Eventos' },
+  'ev_aprovada': { name: '[Upgrade Club] INGRESSO COMPRADO', category: 'Eventos' },
+  'ev_abertura': { name: '[Upgrade Club] ABERTURA EVENTO', category: 'Eventos' },
+  'ev_mudanca': { name: '[Upgrade Club] MUDANÇA EVENTO', category: 'Eventos' },
+  'ev_avaliacao': { name: '[Upgrade Club] AVALIAÇÃO EVENTO', category: 'Eventos' },
+  'ev_sabado': { name: '[Upgrade Club] DIVULGAÇÃO EVENTO DE SÁBADO', category: 'Eventos' },
   // Agendamentos
-  'age_solicita': { name: '[RG] SOLICITAÇÃO AGENDAMENTO', category: 'Agendamentos' },
-  'age_confirma': { name: '[RG] CONFIRMAÇÃO AGENDAMENTO', category: 'Agendamentos' },
-  'age_avaliacao': { name: '[RG] AVALIAÇÃO AGENDAMENTO', category: 'Agendamentos' },
+  'age_solicita': { name: '[Upgrade Club] SOLICITAÇÃO AGENDAMENTO', category: 'Agendamentos' },
+  'age_confirma': { name: '[Upgrade Club] CONFIRMAÇÃO AGENDAMENTO', category: 'Agendamentos' },
+  'age_avaliacao': { name: '[Upgrade Club] AVALIAÇÃO AGENDAMENTO', category: 'Agendamentos' },
   // Loja
-  'loj_abandono': { name: '[RG] INTERESSE PRODUTO', category: 'Loja' },
-  'loj_aprovada': { name: '[RG] PRODUTO COMPRADO', category: 'Loja' },
-  'loj_avaliacao': { name: '[RG] AVALIAÇÃO PRODUTO', category: 'Loja' },
+  'loj_abandono': { name: '[Upgrade Club] INTERESSE PRODUTO', category: 'Loja' },
+  'loj_aprovada': { name: '[Upgrade Club] PRODUTO COMPRADO', category: 'Loja' },
+  'loj_avaliacao': { name: '[Upgrade Club] AVALIAÇÃO PRODUTO', category: 'Loja' },
   // Balcão
-  'pdv_cadastro': { name: '[RG] CADASTRO NOVO', category: 'Balcão' },
-  'pdv_fechamento': { name: '[RG] FECHAMENTO CLIENTE', category: 'Balcão' },
-  'pdv_fatura': { name: '[RG] FECHAMENTO EVENTO', category: 'Balcão' },
-  'pdv_estoque': { name: '[RG] FECHAMENTO ESTOQUE', category: 'Balcão' },
+  'pdv_cadastro': { name: '[Upgrade Club] CADASTRO NOVO', category: 'Balcão' },
+  'pdv_fechamento': { name: '[Upgrade Club] FECHAMENTO CLIENTE', category: 'Balcão' },
+  'pdv_fatura': { name: '[Upgrade Club] FECHAMENTO EVENTO', category: 'Balcão' },
+  'pdv_estoque': { name: '[Upgrade Club] FECHAMENTO ESTOQUE', category: 'Balcão' },
   // Membros
-  'mem_inscricao': { name: '[RG] INSCRIÇÃO', category: 'Membros' },
-  'vou_cadastro': { name: '[RG] VOUCHER CADASTRADO', category: 'Membros' },
-  'vou_vence': { name: '[RG] VOUCHER VENCIMENTO', category: 'Membros' },
-  'mem_bonus': { name: '[RG] PONTUAÇÃO STATUS', category: 'Membros' },
-  'not_resgate_vip': { name: '[RG] PONTUAÇÃO RESGATE', category: 'Membros' },
-  'not_news': { name: '[RG] PROGRAMAÇÃO SEMANAL', category: 'Membros' }
+  'mem_inscricao': { name: '[Upgrade Club] INSCRIÇÃO', category: 'Membros' },
+  'vou_cadastro': { name: '[Upgrade Club] VOUCHER CADASTRADO', category: 'Membros' },
+  'vou_vence': { name: '[Upgrade Club] VOUCHER VENCIMENTO', category: 'Membros' },
+  'mem_bonus': { name: '[Upgrade Club] PONTUAÇÃO STATUS', category: 'Membros' },
+  'not_resgate_vip': { name: '[Upgrade Club] PONTUAÇÃO RESGATE', category: 'Membros' },
+  'not_news': { name: '[Upgrade Club] PROGRAMAÇÃO SEMANAL', category: 'Membros' }
 };
 
 export function AutomationsDashboard() {

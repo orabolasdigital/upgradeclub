@@ -12,7 +12,7 @@ export function Falhou() {
 
   // Mensagem do WhatsApp personalizada do suporte caso ocorra erro
   const wppNum = "5511963517102";
-  const whatsappMessage = `Olá Suporte! Tentei realizar o pagamento do pedido Ref: ${externalReference || 'Sem Ref'} no site do RG Bar Club, mas o pagamento não foi aprovado pelo gateway. Gostaria de entender o ocorrido ou realizar o acerto via PIX de suporte.`;
+  const whatsappMessage = `Olá Suporte! Tentei realizar o pagamento do pedido Ref: ${externalReference || 'Sem Ref'} no site do Upgrade Club, mas o pagamento não foi aprovado pelo gateway. Gostaria de entender o ocorrido ou realizar o acerto via PIX de suporte.`;
   const wppUrl = `https://wa.me/${wppNum}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (

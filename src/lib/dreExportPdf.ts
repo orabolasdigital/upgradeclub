@@ -57,7 +57,7 @@ export async function generateDREPDF(data: any, options: DREExportOptions) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
 
-  // Logo RG Bar Club (fundo escuro no cabeçalho do DRE)
+  // Logo Upgrade Club (fundo escuro no cabeçalho do DRE)
   const logoB64 = await getBase64ImageFromURL(BRAND_LOGOS.squareColor);
 
   // 1. Filtragem das movimentações para o período do DRE
@@ -238,7 +238,7 @@ export async function generateDREPDF(data: any, options: DREExportOptions) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
   doc.setTextColor(255, 255, 255);
-  doc.text("RG BAR CLUB", 36, 12);
+  doc.text("UPGRADE CLUB", 36, 12);
 
   doc.setFontSize(10);
   doc.setTextColor(209, 10, 10);
