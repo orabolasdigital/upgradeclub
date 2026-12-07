@@ -227,12 +227,55 @@
         "updatedAt": { "type": "number" }
       },
       "required": ["name", "text"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Control panel operator account (SUPORTE, Rodrigo, Recepção, Barman)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "password": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["suporte", "proprietario", "admin", "editor", "atendimento", "visualizador", "custom"] },
+        "accessLevels": { "type": "array", "items": { "type": "string" } },
+        "defaultRoute": { "type": "string", "maxLength": 80 },
+        "pdvDefaultTab": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "OperationalRecord": {
+      "title": "OperationalRecord",
+      "description": "Internal PDV, checkout, financial, or automation record",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
     }
   },
   "firestore": {
     "admins/{adminId}": {
       "schema": "Admin",
-      "description": "List of administrators"
+      "description": "List of Firebase Auth administrators"
+    },
+    "admin_users/{userId}": {
+      "schema": "AdminUser",
+      "description": "Control panel access accounts (SUPORTE, Rodrigo, Recepção, Barman)"
+    },
+    "admin_config/{configId}": {
+      "schema": "Setting",
+      "description": "Operational admin and PDV configuration including pdv_caixa_atual and mercadopago"
+    },
+    "admin_notifications/{notifId}": {
+      "schema": "OperationalRecord",
+      "description": "Internal admin alerts and notifications"
+    },
+    "acumulados_mensais/{docId}": {
+      "schema": "OperationalRecord",
+      "description": "Monthly financial rollups for PDV reporting"
     },
     "events/{eventId}": {
       "schema": "Event",
@@ -242,6 +285,10 @@
       "schema": "Guide",
       "description": "Blog and guides"
     },
+    "guides_comments/{commentId}": {
+      "schema": "Guide",
+      "description": "User comments on guides"
+    },
     "products/{productId}": {
       "schema": "Product",
       "description": "Store products"
@@ -249,6 +296,14 @@
     "menuItems/{menuItemId}": {
       "schema": "MenuItem",
       "description": "Bar menu items and combos"
+    },
+    "bar_items/{itemId}": {
+      "schema": "MenuItem",
+      "description": "Bar cardápio items synchronized with PDV"
+    },
+    "toys_items/{productId}": {
+      "schema": "Product",
+      "description": "Store catalog items"
     },
     "accessories/{accessoryId}": {
       "schema": "Accessory",
@@ -262,6 +317,10 @@
       "schema": "Rental",
       "description": "Space rental definitions"
     },
+    "agendamentos/{agendamentoId}": {
+      "schema": "OperationalRecord",
+      "description": "Space rental and private booking records"
+    },
     "communities/{communityId}": {
       "schema": "Community",
       "description": "Official WhatsApp / Telegram links"
@@ -272,11 +331,11 @@
     },
     "settings/{settingId}": {
       "schema": "Setting",
-      "description": "General settings (e.g. functioning info text)"
+      "description": "General settings (home_config, functioning info)"
     },
     "system_settings/{settingId}": {
       "schema": "Setting",
-      "description": "System and page visibility settings"
+      "description": "System, PDV rules, and page visibility settings"
     },
     "site-content/{contentId}": {
       "schema": "Setting",
@@ -285,10 +344,6 @@
     "agenda/{agendaId}": {
       "schema": "Event",
       "description": "Scheduled agenda items"
-    },
-    "guides_comments/{commentId}": {
-      "schema": "Guide",
-      "description": "User comments on guides"
     },
     "promocoes/{promoId}": {
       "schema": "Setting",
@@ -306,6 +361,18 @@
       "schema": "GalleryImage",
       "description": "Media library items"
     },
+    "drive_files/{fileId}": {
+      "schema": "GalleryImage",
+      "description": "Synced media asset metadata"
+    },
+    "layout_presets/{presetId}": {
+      "schema": "Setting",
+      "description": "Visual theme and layout presets"
+    },
+    "tax_categories/{taxId}": {
+      "schema": "Setting",
+      "description": "PDV tax and product classification categories"
+    },
     "users/{userId}": {
       "schema": "Admin",
       "description": "Authenticated member profiles"
@@ -314,9 +381,93 @@
       "schema": "Admin",
       "description": "CRM contacts linked to member accounts"
     },
-    "admin_config/{configId}": {
+    "clientes/{clienteId}": {
+      "schema": "OperationalRecord",
+      "description": "Legacy/synced customer profiles"
+    },
+    "leads/{leadId}": {
+      "schema": "OperationalRecord",
+      "description": "Inbound customer leads and check-in registrations"
+    },
+    "compras/{compraId}": {
+      "schema": "OperationalRecord",
+      "description": "Ticket purchases and issued vouchers"
+    },
+    "orders/{orderId}": {
+      "schema": "OperationalRecord",
+      "description": "Mercado Pago ticket checkout orders"
+    },
+    "orders_store/{orderStoreId}": {
+      "schema": "OperationalRecord",
+      "description": "Store merchandise checkout orders"
+    },
+    "vouchers/{voucherId}": {
+      "schema": "OperationalRecord",
+      "description": "Promotional and VIP vouchers"
+    },
+    "page_views/{viewId}": {
+      "schema": "OperationalRecord",
+      "description": "Site analytics page view events"
+    },
+    "comandas/{comandaId}": {
+      "schema": "OperationalRecord",
+      "description": "PDV active and settled customer tabs (comandas)"
+    },
+    "pdv_armarios/{armarioId}": {
+      "schema": "OperationalRecord",
+      "description": "PDV 100 individual lockers status and reservations"
+    },
+    "pdv_produtos/{productId}": {
+      "schema": "Product",
+      "description": "PDV bar products and pricing catalog"
+    },
+    "pdv_logs/{logId}": {
+      "schema": "OperationalRecord",
+      "description": "PDV operational audit logs"
+    },
+    "caixas_fechados/{caixaId}": {
+      "schema": "OperationalRecord",
+      "description": "Closed cash register shift reports"
+    },
+    "custos/{custoId}": {
+      "schema": "OperationalRecord",
+      "description": "Club fixed and variable operational costs"
+    },
+    "contas_pagar/{contasPagarId}": {
+      "schema": "OperationalRecord",
+      "description": "Accounts payable financial entries"
+    },
+    "contas_receber/{contasReceberId}": {
+      "schema": "OperationalRecord",
+      "description": "Accounts receivable financial entries"
+    },
+    "crm_config/{configId}": {
       "schema": "Setting",
-      "description": "Operational admin and PDV configuration"
+      "description": "Server-only CRM integration configuration"
+    },
+    "email_flows/{flowId}": {
+      "schema": "Setting",
+      "description": "Server-only automated email flow definitions"
+    },
+    "automation_logs/{logId}": {
+      "schema": "OperationalRecord",
+      "description": "Server-only automation execution logs"
+    },
+    "email_logs/{logId}": {
+      "schema": "OperationalRecord",
+      "description": "Server-only outbound email logs"
+    },
+    "email_queue/{queueId}": {
+      "schema": "OperationalRecord",
+      "description": "Server-only outbound email queue"
+    },
+    "blocked_invalid_emails/{emailId}": {
+      "schema": "OperationalRecord",
+      "description": "Server-only bounced/invalid email blocklist"
+    },
+    "newsletter_subscribers/{subId}": {
+      "schema": "OperationalRecord",
+      "description": "Newsletter subscriber contacts"
     },
     "interativos/{interativoId}": {
       "schema": "Interativo",

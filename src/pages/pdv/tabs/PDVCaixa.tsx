@@ -440,11 +440,26 @@ export function PDVCaixa({ caixaAberto, onFecharCaixa, onAbrirCaixa, horaAbertur
       try {
         const deduplicated = [
            { id: '1', name: 'Rodrigo' },
-           { id: '3', name: 'Barman' },
-           { id: '4', name: 'Freela' }
+           { id: '2', name: 'Recepção' },
+           { id: '3', name: 'Barman' }
         ];
         
         setFuncionarios(deduplicated);
+        try {
+          const logged = (sessionStorage.getItem('adminDisplayName') || sessionStorage.getItem('adminUsername') || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+          const matchedOp = deduplicated.find((f) =>
+            f.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === logged
+          );
+          if (matchedOp) {
+            setFuncionario((prev) => prev || matchedOp.name);
+          }
+        } catch {
+          // ignore
+        }
 
         const snapE = await getDocs(query(collection(db, 'events')));
         const eList = snapE.docs.map(d => ({ id: d.id, ...d.data() as any }));

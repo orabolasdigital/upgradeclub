@@ -4,7 +4,7 @@
  */
 
 import { db } from "../lib/firebase";
-import { doc, setDoc, deleteDoc, getDoc } from "firebase/firestore";
+import { collection, doc, setDoc, deleteDoc, getDoc, getDocs } from "firebase/firestore";
 
 export interface AdminApiResponse {
   success: boolean;
@@ -46,10 +46,16 @@ export async function adminList(collectionName: string): Promise<any[]> {
     });
     if (!res.ok) throw new Error("Erro ao listar coleção");
     const data = await res.json();
-    return data.success ? data.items : [];
+    const list = data.items || data.data;
+    return data.success && Array.isArray(list) ? list : [];
   } catch (e: any) {
-    console.warn("Aviso adminList:", e.message);
-    return [];
+    console.warn("Aviso adminList, tentando fallback direto:", e.message);
+    try {
+      const snap = await getDocs(collection(db, collectionName));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch {
+      return [];
+    }
   }
 }
 

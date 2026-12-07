@@ -137,28 +137,78 @@ export function initHomeLogic() {
       const parseTimeString = (tString: string) => {
           if (!tString) return 0;
           const parts = tString.split(':');
-          return parseInt(parts[0], 10) + parseInt(parts[1]||'0', 10)/60;
+          return parseInt(parts[0], 10) + parseInt(parts[1] || '0', 10) / 60;
+      };
+
+      const formatHourLabel = (dec: number) => {
+          const norm = ((dec % 24) + 24) % 24;
+          const h = Math.floor(norm);
+          const m = Math.round((norm - h) * 60);
+          return m > 0
+            ? `${String(h).padStart(2, '0')}H${String(m).padStart(2, '0')}`
+            : `${String(h).padStart(2, '0')}H`;
       };
 
       const now = new Date();
-      let rawDay = now.getDay();
-      let rawDecimal = now.getHours() + (now.getMinutes() / 60);
+      const rawDay = now.getDay();
+      const rawDecimal = now.getHours() + (now.getMinutes() / 60);
 
       // Nightlife adjustment: Horas da madrugada antes das 06:00 pertencem ao expediente do dia anterior
-      let day = (rawDecimal < 6) ? (rawDay === 0 ? 6 : rawDay - 1) : rawDay;
-      let effectiveDecimal = (rawDecimal < 6) ? rawDecimal + 24 : rawDecimal;
+      const day = (rawDecimal < 6) ? (rawDay === 0 ? 6 : rawDay - 1) : rawDay;
+      const effectiveDecimal = (rawDecimal < 6) ? rawDecimal + 24 : rawDecimal;
 
       const timeEl = document.getElementById('time-display');
-      if(timeEl) timeEl.innerText = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (timeEl) timeEl.innerText = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
       const dateEl = document.getElementById('date-display');
-      if(dateEl) dateEl.innerText = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+      if (dateEl) dateEl.innerText = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
       const main = document.getElementById('main-content-radar');
       const tag = document.getElementById('live-status-tag');
       const dot = document.getElementById('live-dot');
 
       if (!main) return;
+
+      const officialHoursSummary =
+        'SEXTA E SÁBADO: 21H ÀS 05H (INTERATIVOS 00H30 ÀS 02H) • DOMINGO E SEGUNDA: 16H ÀS 23H (INTERATIVOS 20H30 ÀS 22H)';
+
+      const renderStaticState = (
+        stateKey: string,
+        tagText: string,
+        titleText: string,
+        subtitleText: string,
+        iconKey: string,
+        accentColor: string
+      ) => {
+        if (dot) dot.style.display = 'none';
+        if (tag) {
+          tag.classList.add('static-radar');
+          tag.innerText = tagText;
+          tag.style.setProperty('--status-color', accentColor);
+        }
+
+        const iconSvg = (radarSvgs as Record<string, string>)[iconKey] || radarSvgs.gear;
+        if (w._lastRadarStaticKey !== stateKey || !main.querySelector('.state-content')) {
+          w._lastRadarStaticKey = stateKey;
+          w._lastRadarRenderSignature = null;
+          main.innerHTML = `
+            <div class="state-content flex flex-col items-center justify-center w-full max-w-lg mx-auto py-6">
+              <div class="radar-floating-icon" style="transform: scale(1.25); margin-bottom: 22px; color: ${accentColor};">
+                ${iconSvg}
+              </div>
+              <div class="font-oswald font-medium text-xl md:text-2xl text-center uppercase tracking-[0.16em]" style="color: #ffffff; line-height: 1.35;">
+                ${escapeHtml(titleText)}
+              </div>
+              <div class="mt-4 font-oswald text-xs md:text-sm uppercase tracking-[0.18em] text-[#9eb0dc] text-center leading-relaxed">
+                ${escapeHtml(subtitleText)}
+              </div>
+            </div>
+          `;
+        }
+
+        w._lastRadarActiveIndex = -1;
+        w.currentRadarVibeText = titleText;
+      };
 
       const maintenanceTextCfg =
         w.HOME_CONFIG?.maintenanceText ||
@@ -169,64 +219,25 @@ export function initHomeLogic() {
         ? !!w.HOME_CONFIG.radarClosedDays[day]
         : !!OFFICIAL_RADAR_CLOSED_DAYS[day];
 
-      const isNightWeekend = day === 5 || day === 6; // Sexta e Sábado: 21h às 05h
-      const operStart = isNightWeekend ? 21.0 : 16.0;
-      const operEnd = isNightWeekend ? 29.0 : 23.0; // 29.0 = 05:00 da madrugada
-      const preStart = operStart - 2.0;
-      const closingEnd = isNightWeekend ? 30.0 : 24.5;
-
-      const isOperatingNow = !isClosed && effectiveDecimal >= operStart && effectiveDecimal < operEnd;
-      const isPreparingNow = !isClosed && effectiveDecimal >= preStart && effectiveDecimal < operStart;
-      const isClosingNow = !isClosed && effectiveDecimal >= operEnd && effectiveDecimal < closingEnd;
-
-      const interativosWin = getInterativosWindowForDay(day);
-
       if (isClosed) {
-        if (dot) dot.style.display = 'none';
-        if (tag) {
-          tag.classList.add('static-radar');
-          tag.innerText = maintenanceTextCfg;
-          tag.style.setProperty('--status-color', '#3b4cff');
-        }
-
-        const stateKey = `closed_${day}_${maintenanceTextCfg}`;
-        if (w._lastRadarStaticKey !== stateKey || !main.querySelector('.state-content')) {
-          w._lastRadarStaticKey = stateKey;
-          main.innerHTML = `
-            <div class="state-content flex flex-col items-center justify-center w-full max-w-lg mx-auto py-6">
-              <div class="radar-floating-icon" style="transform: scale(1.25); margin-bottom: 22px; color: #3b4cff;">
-                ${radarSvgs.gear}
-              </div>
-              <div class="font-oswald font-medium text-xl md:text-2xl text-center uppercase tracking-[0.16em]" style="color: #ffffff; line-height: 1.35;">
-                ${escapeHtml(maintenanceTextCfg)}
-              </div>
-              <div class="mt-4 font-oswald text-xs md:text-sm uppercase tracking-[0.18em] text-[#9eb0dc] text-center">
-                SEXTA E SÁBADO: 21H ÀS 05H (INTERATIVOS 00H30 ÀS 02H) • DOMINGO E SEGUNDA: 16H ÀS 23H (INTERATIVOS 20H30 ÀS 22H)
-              </div>
-            </div>
-          `;
-        }
-
-        w._lastRadarActiveIndex = -1;
-        w.currentRadarVibeText = maintenanceTextCfg;
+        renderStaticState(
+          `closed_${day}_${maintenanceTextCfg}`,
+          'ESTAMOS FECHADOS',
+          maintenanceTextCfg,
+          officialHoursSummary,
+          'gear',
+          '#3b4cff'
+        );
         return;
       }
 
-      // Resetar chave estática quando exibir o gráfico interativo proporcional do dia aberto
-      w._lastRadarStaticKey = null;
-
-      if (tag) tag.classList.remove('static-radar');
-      if (dot) {
-        dot.style.display = isOperatingNow ? 'block' : 'none';
-        dot.style.backgroundColor = '#d10a0a';
-      }
-
+      const isNightWeekend = day === 5 || day === 6; // Sexta e Sábado: 21h às 05h
       const targetDowStr = day.toString();
       const configuredDaySchedule =
         w.HOME_CONFIG?.radarWeeklySchedule &&
         (w.HOME_CONFIG.radarWeeklySchedule[targetDowStr] || w.HOME_CONFIG.radarWeeklySchedule[day]);
 
-      // Usa a grade proporcional oficial (Sexta/Sábado 21h-05h, Domingo/Segunda 16h-23h) se o admin ainda não salvou uma customizada válida para o dia
+      // Usa a grade proporcional oficial (Sexta/Sábado 21h às 05h, Domingo/Segunda 16h às 23h) se o admin ainda não salvou uma customizada válida para o dia
       const customRadarParamsRaw =
         Array.isArray(configuredDaySchedule) && configuredDaySchedule.length > 0
           ? configuredDaySchedule
@@ -236,8 +247,7 @@ export function initHomeLogic() {
         let val = p.val;
         const time = p.time || p.start_time;
         if (val === undefined && p.start_time) {
-          const parts = p.start_time.split(':');
-          val = parseInt(parts[0], 10) + parseInt(parts[1] || '0', 10) / 60;
+          val = parseTimeString(p.start_time);
         }
         const sortVal = val < 6 ? val + 24 : val;
         // Detecta automaticamente a janela dos interativos caso o item venha sem a flag explícita
@@ -252,6 +262,111 @@ export function initHomeLogic() {
           isInterativos: p.isInterativos !== undefined ? Boolean(p.isInterativos) : autoInterativos,
         };
       }).sort((a: any, b: any) => a.sortVal - b.sortVal);
+
+      // Define horário real de abertura e fechamento respeitando grade customizada (se houver) ou grade oficial
+      const defaultOperStart = isNightWeekend ? 21.0 : 16.0;
+      const defaultOperEnd = isNightWeekend ? 29.0 : 23.0; // 29.0 = 05:00 da madrugada
+
+      const operStart = customRadarParams.length > 0 ? customRadarParams[0].sortVal : defaultOperStart;
+      let operEnd = defaultOperEnd;
+      if (customRadarParams.length > 0) {
+        const lastSlot = customRadarParams[customRadarParams.length - 1];
+        if (lastSlot.end_time) {
+          const parsedEnd = parseTimeString(lastSlot.end_time);
+          operEnd = parsedEnd < 6 ? parsedEnd + 24 : parsedEnd;
+        } else {
+          operEnd = Math.max(lastSlot.sortVal + 1.0, defaultOperEnd);
+        }
+      }
+
+      // Janela de preparação (padrão 2h antes da abertura; respeita duração configurada no admin)
+      let prepLeadHours = 2.0;
+      const beforeCfg = w.HOME_CONFIG?.radarBeforeOpen;
+      if (beforeCfg?.startTime && beforeCfg?.endTime) {
+        let bStart = parseTimeString(beforeCfg.startTime);
+        let bEnd = parseTimeString(beforeCfg.endTime);
+        if (bEnd <= bStart) bEnd += 24;
+        const cfgLead = bEnd - bStart;
+        if (cfgLead >= 0.5 && cfgLead <= 4.0) prepLeadHours = cfgLead;
+      }
+      const preStart = operStart - prepLeadHours;
+
+      // Janela pós-fechamento (padrão 1h30 após fechar)
+      let closeTailHours = 1.5;
+      const afterCfg = w.HOME_CONFIG?.radarAfterClose;
+      if (afterCfg?.startTime && afterCfg?.endTime) {
+        let aStart = parseTimeString(afterCfg.startTime);
+        let aEnd = parseTimeString(afterCfg.endTime);
+        if (aEnd <= aStart) aEnd += 24;
+        const cfgTail = aEnd - aStart;
+        if (cfgTail >= 0.5 && cfgTail <= 3.0) closeTailHours = cfgTail;
+      }
+      const closingEnd = Math.min(30.0, operEnd + closeTailHours);
+
+      const isOperatingNow = effectiveDecimal >= operStart && effectiveDecimal < operEnd;
+      const isPreparingNow = effectiveDecimal >= preStart && effectiveDecimal < operStart;
+      const isClosingNow = effectiveDecimal >= operEnd && effectiveDecimal < closingEnd;
+
+      const interativosWin = getInterativosWindowForDay(day);
+      const todayScheduleSubtitle = interativosWin.label
+        ? `ABRIMOS HOJE ÀS ${formatHourLabel(operStart)} • INTERATIVOS ${interativosWin.label.toUpperCase()}`
+        : `ABRIMOS HOJE ÀS ${formatHourLabel(operStart)} ATÉ ${formatHourLabel(operEnd)}`;
+
+      // REGRA RG: O gráfico interativo só é revelado enquanto a casa estiver aberta (isOperatingNow === true)
+      if (!isOperatingNow) {
+        if (isPreparingNow) {
+          const prepText = beforeCfg?.text || w.HOME_CONFIG?.radarText || 'ESTAMOS NOS PREPARANDO';
+          const prepIcon = beforeCfg?.icon || 'gear';
+          renderStaticState(
+            `preparing_${day}_${prepText}_${prepIcon}`,
+            prepText,
+            prepText,
+            todayScheduleSubtitle,
+            prepIcon,
+            '#d10a0a'
+          );
+          return;
+        }
+
+        if (isClosingNow) {
+          const closeText = afterCfg?.text || 'ORGANIZANDO PARA O PRÓXIMO EVENTO';
+          const closeIcon = afterCfg?.icon || 'sleep';
+          renderStaticState(
+            `closing_${day}_${closeText}_${closeIcon}`,
+            'ESTAMOS FECHADOS',
+            closeText,
+            officialHoursSummary,
+            closeIcon,
+            '#3b4cff'
+          );
+          return;
+        }
+
+        const isAfterCloseToday = effectiveDecimal >= operEnd;
+        const restingCfg = w.HOME_CONFIG?.radarResting;
+        const restingText = restingCfg?.text || 'ESTAMOS FECHADOS';
+        const restingIcon = isAfterCloseToday ? 'sleep' : (restingCfg?.icon || 'battery');
+        const restingSub = isAfterCloseToday ? officialHoursSummary : todayScheduleSubtitle;
+
+        renderStaticState(
+          `resting_${day}_${isAfterCloseToday ? 'post' : 'pre'}_${restingText}_${restingIcon}`,
+          'ESTAMOS FECHADOS',
+          restingText,
+          restingSub,
+          restingIcon,
+          '#3b4cff'
+        );
+        return;
+      }
+
+      // Casa ABERTA: reseta estado estático e revela o gráfico interativo ao vivo
+      w._lastRadarStaticKey = null;
+
+      if (tag) tag.classList.remove('static-radar');
+      if (dot) {
+        dot.style.display = 'block';
+        dot.style.backgroundColor = '#d10a0a';
+      }
 
       const endT = operEnd;
       const renderSignature = `${day}_${customRadarParams.map((p: any) => `${p.time}:${p.pct}:${p.isInterativos ? 1 : 0}`).join('|')}`;
@@ -384,17 +499,11 @@ export function initHomeLogic() {
         }
       }
 
-      // Tag de status dinâmica do Radar
-      let displayTagText = '';
-      if (activeIndex !== -1) {
-        displayTagText = customRadarParams[activeIndex].vibe || 'CLUBE EM OPERAÇÃO';
-      } else if (isPreparingNow) {
-        displayTagText = isNightWeekend ? 'ABRIMOS HOJE ÀS 21H • PREPARANDO' : 'ABRIMOS HOJE ÀS 16H • PREPARANDO';
-      } else if (isClosingNow) {
-        displayTagText = 'ENCERRADO POR HOJE';
-      } else {
-        displayTagText = isNightWeekend ? 'ABRIMOS HOJE ÀS 21H • ATÉ 05H' : 'ABRIMOS HOJE ÀS 16H • ATÉ 23H';
-      }
+      // Tag de status dinâmica do Radar (exibida apenas com a casa aberta)
+      const displayTagText =
+        activeIndex !== -1
+          ? (customRadarParams[activeIndex].vibe || 'CLUBE EM OPERAÇÃO')
+          : 'CLUBE EM OPERAÇÃO';
 
       if (tag) {
         tag.innerText = displayTagText;

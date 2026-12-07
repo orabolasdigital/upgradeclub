@@ -57,7 +57,36 @@ export function PDV() {
     localStorage.setItem("pdv_theme", nextTheme);
   };
 
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const resolveCurrentPdvFlow = (): "recepcao" | "barman" | "default" => {
+    try {
+      const explicit = sessionStorage.getItem("adminPdvFlow");
+      if (explicit === "recepcao" || explicit === "barman") return explicit;
+      const rawUser =
+        sessionStorage.getItem("adminDisplayName") ||
+        sessionStorage.getItem("adminUsername") ||
+        "";
+      const norm = rawUser
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+      if (norm === "recepcao") return "recepcao";
+      if (norm === "barman") return "barman";
+    } catch {
+      // ignore storage access issues
+    }
+    return "default";
+  };
+
+  const pdvFlowRef = useRef<"recepcao" | "barman" | "default">(resolveCurrentPdvFlow());
+  const recepcaoAutoAdvancedRef = useRef(false);
+
+  const [activeTab, setActiveTab] = useState(() => {
+    const flow = pdvFlowRef.current;
+    if (flow === "barman") return "consumo";
+    if (flow === "recepcao") return "caixa";
+    return "dashboard";
+  });
   const [caixaAberto, setCaixaAberto] = useState(false);
   const [horaAbertura, setHoraAbertura] = useState<Date | null>(null);
   const [activeComandaId, setActiveComandaId] = useState<string | null>(() => {
@@ -268,6 +297,11 @@ export function PDV() {
               setValorInicialCaixa((prev: number) => prev === vInit ? prev : vInit);
               if (data.funcionario) {
                 localStorage.setItem("pdv_funcionarioCaixa", data.funcionario);
+              }
+              // Recepção: se o caixa já estiver aberto na entrada do PDV, avança automaticamente para Armários
+              if (pdvFlowRef.current === "recepcao" && !recepcaoAutoAdvancedRef.current) {
+                recepcaoAutoAdvancedRef.current = true;
+                setActiveTab((prevTab) => (prevTab === "caixa" ? "entrada" : prevTab));
               }
             } else {
               setCaixaAberto((prev: boolean) => prev === false ? prev : false);
@@ -865,7 +899,9 @@ export function PDV() {
     setFuncionarioCaixa(func);
     setEventoCaixa(evt);
     setValorInicialCaixa(valor);
-    setActiveTab("entrada");
+    recepcaoAutoAdvancedRef.current = true;
+    // Após abrir o caixa, exibe na sequência a página de Armários (exceto Barman que permanece na Comanda)
+    setActiveTab(pdvFlowRef.current === "barman" ? "consumo" : "entrada");
     localStorage.setItem("pdv_funcionarioCaixa", func);
   };
 

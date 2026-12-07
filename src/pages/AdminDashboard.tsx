@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { db } from "../lib/firebase";
 import {
   doc,
@@ -253,33 +254,49 @@ const ITEM_MODULES: Record<string, { module: 'presenca' | 'operacoes' | 'retenca
 };
 
 
+const normalizeAdminKey = (val?: string | null) =>
+  String(val || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+
+const resolvePdvFlowForUser = (username?: string | null, userObj?: any): "recepcao" | "barman" | "default" => {
+  if (userObj?.pdvFlow === "recepcao" || userObj?.pdvFlow === "barman") {
+    return userObj.pdvFlow;
+  }
+  const key = normalizeAdminKey(userObj?.name || userObj?.email || username);
+  if (key === "recepcao") return "recepcao";
+  if (key === "barman") return "barman";
+  return "default";
+};
+
 export const DEFAULT_PUBLIC_USERS = [
-  { id: "suporte", name: "SUPORTE", email: "orabolasdigital" },
-  { id: "rodrigo", name: "Rodrigo", email: "Rodrigo" },
-  { id: "barman", name: "Barman", email: "Barman" },
-  { id: "freela", name: "Freela", email: "Freela" }
+  { id: "suporte", name: "SUPORTE", email: "orabolasdigital", defaultRoute: "/painel", pdvFlow: "default" },
+  { id: "rodrigo", name: "Rodrigo", email: "Rodrigo", defaultRoute: "/painel", pdvFlow: "default" },
+  { id: "recepcao", name: "Recepção", email: "Recepção", defaultRoute: "/pdv", pdvFlow: "recepcao" },
+  { id: "barman", name: "Barman", email: "Barman", defaultRoute: "/pdv", pdvFlow: "barman" }
 ];
 
 const getInitialPublicUsers = (): any[] => {
+  // Garante sempre exatamente os 4 usuários oficiais sem resquícios em cache local
   try {
-    const cached = localStorage.getItem('upgrade_admin_public_users');
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (e) {
-    // fallback
+    localStorage.setItem("upgrade_admin_public_users", JSON.stringify(DEFAULT_PUBLIC_USERS));
+  } catch {
+    // ignore storage errors
   }
   return DEFAULT_PUBLIC_USERS;
 };
 
 export function AdminDashboard() {
+  const navigate = useNavigate();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [username, setUsername] = useState(() => {
     const lastUser = sessionStorage.getItem("adminUsername");
-    if (lastUser) return lastUser;
-    const initialList = getInitialPublicUsers();
-    return initialList[0]?.email || initialList[0]?.name || "orabolasdigital";
+    if (lastUser && DEFAULT_PUBLIC_USERS.some((u) => normalizeAdminKey(u.email) === normalizeAdminKey(lastUser) || normalizeAdminKey(u.name) === normalizeAdminKey(lastUser))) {
+      return lastUser;
+    }
+    return DEFAULT_PUBLIC_USERS[0].email;
   });
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -376,7 +393,7 @@ export function AdminDashboard() {
     return () => {
       // Balcão PDV é ferramenta operacional prioritária do clube: acesso direto garantido a todos os usuários
       if (tab === "pdv" || bypassRedirect) {
-        window.location.href = '/pdv';
+        navigate("/pdv");
         return;
       }
 
@@ -403,11 +420,38 @@ export function AdminDashboard() {
     };
   };
 
+  const completeAdminLogin = (cleanUser: string, cleanPass: string, userObj?: any) => {
+    const pdvFlow = resolvePdvFlowForUser(cleanUser, userObj);
+    setIsAuthenticated(true);
+    if (userObj) setCurrentAdminUser(userObj);
+    sessionStorage.setItem("adminAuth", "true");
+    sessionStorage.setItem("adminUsername", userObj?.email || cleanUser);
+    sessionStorage.setItem("adminDisplayName", userObj?.name || cleanUser);
+    sessionStorage.setItem("adminPassword", cleanPass);
+    sessionStorage.setItem("adminPdvFlow", pdvFlow);
+    window.dispatchEvent(new Event("adminAuthChange"));
+
+    // Recepção e Barman entram diretamente no Balcão PDV com seus fluxos dedicados
+    if (pdvFlow === "recepcao" || pdvFlow === "barman") {
+      navigate("/pdv", { replace: true });
+    }
+  };
+
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanUser = (username || "").trim();
     const cleanPass = (password || "").trim();
-    const lowerUser = cleanUser.toLowerCase();
+    const lowerUser = normalizeAdminKey(cleanUser);
+
+    if (
+      lowerUser.includes("anderson") ||
+      lowerUser.includes("marcelo") ||
+      lowerUser.includes("freela") ||
+      lowerUser.includes("frila")
+    ) {
+      alert("Credenciais inválidas");
+      return;
+    }
 
     // 1. Autenticação oficial no servidor (/api/admin/login)
     try {
@@ -418,12 +462,11 @@ export function AdminDashboard() {
       });
       if (res.ok) {
         const data = await res.json().catch(() => ({}));
-        setIsAuthenticated(true);
-        if (data?.user) setCurrentAdminUser(data.user);
-        sessionStorage.setItem("adminAuth", "true");
-        sessionStorage.setItem("adminUsername", cleanUser);
-        sessionStorage.setItem("adminPassword", cleanPass);
-        window.dispatchEvent(new Event("adminAuthChange"));
+        completeAdminLogin(cleanUser, cleanPass, data?.user);
+        return;
+      }
+      if (res.status === 403) {
+        alert("Credenciais inválidas");
         return;
       }
     } catch (apiErr) {
@@ -432,8 +475,6 @@ export function AdminDashboard() {
 
     // 2. Fallback resiliente via Firestore com comparação de hash SHA-256
     try {
-      const { collection, getDocs } = await import("firebase/firestore");
-      const { db } = await import("../lib/firebase");
       const snap = await getDocs(collection(db, "admin_users"));
       const msgBuffer = new TextEncoder().encode(cleanPass);
       const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
@@ -442,8 +483,8 @@ export function AdminDashboard() {
       let foundUser: any = null;
       snap.forEach((docSnap) => {
         const data = docSnap.data();
-        const emailMatches = data.email && data.email.toLowerCase() === lowerUser;
-        const nameMatches = data.name && data.name.toLowerCase() === lowerUser;
+        const emailMatches = data.email && normalizeAdminKey(data.email) === lowerUser;
+        const nameMatches = data.name && normalizeAdminKey(data.name) === lowerUser;
         if (emailMatches || nameMatches) {
           if (data.password === inputHash || data.password === cleanPass) {
             foundUser = { id: docSnap.id, ...data };
@@ -452,12 +493,7 @@ export function AdminDashboard() {
       });
 
       if (foundUser) {
-        setIsAuthenticated(true);
-        setCurrentAdminUser(foundUser);
-        sessionStorage.setItem("adminAuth", "true");
-        sessionStorage.setItem("adminUsername", cleanUser);
-        sessionStorage.setItem("adminPassword", cleanPass);
-        window.dispatchEvent(new Event("adminAuthChange"));
+        completeAdminLogin(cleanUser, cleanPass, foundUser);
         return;
       }
     } catch (fsErr) {
@@ -471,7 +507,9 @@ export function AdminDashboard() {
     setIsAuthenticated(false);
     sessionStorage.removeItem("adminAuth");
     sessionStorage.removeItem("adminUsername");
+    sessionStorage.removeItem("adminDisplayName");
     sessionStorage.removeItem("adminPassword");
+    sessionStorage.removeItem("adminPdvFlow");
     window.dispatchEvent(new Event("adminAuthChange"));
   };
 

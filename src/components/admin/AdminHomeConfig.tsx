@@ -64,7 +64,7 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
     // GRAFICO INTERATIVO
     radarBeforeOpen: { startTime: '19:00', endTime: '21:00', text: 'ESTAMOS NOS PREPARANDO', icon: 'gear' },
     radarAfterClose: { startTime: '05:00', endTime: '06:30', text: 'ORGANIZANDO PARA O PRÓXIMO EVENTO', icon: 'sleep' },
-    radarResting: { text: 'ABRIREMOS EM BREVE', icon: 'battery' },
+    radarResting: { text: 'ESTAMOS FECHADOS', icon: 'battery' },
     maintenanceText: 'TERÇA, QUARTA E QUINTA FECHADOS PARA DESCANSO',
     radarWeeklySchedule: OFFICIAL_RADAR_SCHEDULE as Record<number, any[]>,
     radarClosedDays: OFFICIAL_RADAR_CLOSED_DAYS as Record<number, boolean>,

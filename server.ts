@@ -2813,70 +2813,125 @@ const verifyPasswordHash = (inputHash: string, expectedHash: string): boolean =>
   }
 };
 
+const normalizeAdminIdentifier = (value?: string) =>
+  String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+
+const OFFICIAL_ADMIN_ACCOUNTS = [
+  {
+    id: "suporte",
+    name: "SUPORTE",
+    email: "orabolasdigital",
+    aliases: ["orabolasdigital", "suporte", "hora bola"],
+    hash: "63adb1da46afbcbaa2ca380e7fdd116644d94a42f20b8b56d9436a5aac18d080",
+    role: "admin",
+    accessLevels: ["operacoes", "servicos", "configuracoes", "paginas", "crm", "pdv", "fluxos", "site"],
+    defaultRoute: "/painel",
+    pdvFlow: "default",
+  },
+  {
+    id: "rodrigo",
+    name: "Rodrigo",
+    email: "Rodrigo",
+    aliases: ["rodrigo"],
+    hash: "c9fd92c735c7609969a0ab48b6dc2fda85a06e135196571c06708222baf5a2e7",
+    role: "custom",
+    accessLevels: ["operacoes", "servicos", "configuracoes", "paginas", "fluxos"],
+    defaultRoute: "/painel",
+    pdvFlow: "default",
+  },
+  {
+    id: "recepcao",
+    name: "Recepção",
+    email: "Recepção",
+    aliases: ["recepcao"],
+    hash: "1c3ae5382d9c463da74914d715ff1bdee926784de699a0a9e391403e5a1f7201",
+    role: "custom",
+    accessLevels: ["operacoes"],
+    defaultRoute: "/pdv",
+    pdvFlow: "recepcao",
+  },
+  {
+    id: "barman",
+    name: "Barman",
+    email: "Barman",
+    aliases: ["barman"],
+    hash: "d7fa96b0923a796d06f7c732d3cc3a8b6579b9e4c921748fd3d93ded5e673aff",
+    role: "custom",
+    accessLevels: ["operacoes"],
+    defaultRoute: "/pdv",
+    pdvFlow: "barman",
+  },
+];
+
+const isBlockedLegacyAdmin = (value?: string) => {
+  const norm = normalizeAdminIdentifier(value);
+  return (
+    norm.includes("anderson") ||
+    norm.includes("marcelo") ||
+    norm.includes("freela") ||
+    norm.includes("frila")
+  );
+};
+
 const authorizeAdmin = async (db: any, username?: string, password?: string) => {
   if (!username || !password) {
     return false;
   }
-  const lowerUser = username.toLowerCase().trim();
+  const lowerUser = normalizeAdminIdentifier(username);
+  if (isBlockedLegacyAdmin(lowerUser)) {
+    return false;
+  }
+
   const inputHash = crypto.createHash("sha256").update(password).digest("hex");
 
   // Credenciais oficiais verificadas por hash no servidor
   const envSuporteHash = process.env.ADMIN_PASSWORD
     ? crypto.createHash("sha256").update(process.env.ADMIN_PASSWORD).digest("hex")
     : null;
-  const suporteHash = "63adb1da46afbcbaa2ca380e7fdd116644d94a42f20b8b56d9436a5aac18d080";
-  const rodrigoHash = "c9fd92c735c7609969a0ab48b6dc2fda85a06e135196571c06708222baf5a2e7";
-  const barmanHash = "d7fa96b0923a796d06f7c732d3cc3a8b6579b9e4c921748fd3d93ded5e673aff";
-  const freelaHash = "4667cf662263d2f492de87781643ea9c2c0e2ca0775cd5abdf2b1d62d785c514";
 
-  if ((lowerUser === "orabolasdigital" || lowerUser === "suporte") &&
-      (verifyPasswordHash(inputHash, suporteHash) || (envSuporteHash && verifyPasswordHash(inputHash, envSuporteHash)))) {
-    return {
-      id: "suporte",
-      name: "SUPORTE",
-      email: "orabolasdigital",
-      role: "admin",
-      accessLevels: ["operacoes", "servicos", "configuracoes", "paginas", "crm", "pdv", "fluxos", "site"]
-    };
+  for (const acc of OFFICIAL_ADMIN_ACCOUNTS) {
+    if (acc.aliases.includes(lowerUser)) {
+      const hashMatches =
+        verifyPasswordHash(inputHash, acc.hash) ||
+        (acc.id === "suporte" && envSuporteHash && verifyPasswordHash(inputHash, envSuporteHash));
+      if (hashMatches) {
+        return {
+          id: acc.id,
+          name: acc.name,
+          email: acc.email,
+          role: acc.role,
+          accessLevels: acc.accessLevels,
+          defaultRoute: acc.defaultRoute,
+          pdvFlow: acc.pdvFlow,
+        };
+      }
+    }
   }
-  if (lowerUser === "rodrigo" && verifyPasswordHash(inputHash, rodrigoHash)) {
-    return {
-      id: "rodrigo",
-      name: "Rodrigo",
-      email: "Rodrigo",
-      role: "custom",
-      accessLevels: ["operacoes", "servicos", "configuracoes", "paginas", "fluxos"]
-    };
-  }
-  if (lowerUser === "barman" && verifyPasswordHash(inputHash, barmanHash)) {
-    return {
-      id: "barman",
-      name: "Barman",
-      email: "Barman",
-      role: "custom",
-      accessLevels: ["operacoes"]
-    };
-  }
-  if ((lowerUser === "freela" || lowerUser === "frila") && verifyPasswordHash(inputHash, freelaHash)) {
-    return {
-      id: "freela",
-      name: "Freela",
-      email: "Freela",
-      role: "custom",
-      accessLevels: ["operacoes"]
-    };
+
+  if (!db) {
+    return false;
   }
 
   try {
     const snap = await db.collection("admin_users").get();
     let foundUser: any = null;
-    
+
     snap.forEach((doc: any) => {
       const data = doc.data();
-      const emailMatches = data.email && data.email.toLowerCase() === lowerUser;
-      const nameMatches = data.name && data.name.toLowerCase() === lowerUser;
+      if (isBlockedLegacyAdmin(data.name) || isBlockedLegacyAdmin(data.email)) return;
+      const emailMatches = data.email && normalizeAdminIdentifier(data.email) === lowerUser;
+      const nameMatches = data.name && normalizeAdminIdentifier(data.name) === lowerUser;
       if (emailMatches || nameMatches) {
-        if (data.password === inputHash || data.password === password) {
+        const storedPass = String(data.password || "");
+        const isStoredHash = /^[0-9a-fA-F]{64}$/.test(storedPass);
+        const passMatches = isStoredHash
+          ? verifyPasswordHash(inputHash, storedPass.toLowerCase())
+          : storedPass === password;
+        if (passMatches) {
           foundUser = { id: doc.id, ...data };
         }
       }
@@ -2890,31 +2945,38 @@ const authorizeAdmin = async (db: any, username?: string, password?: string) => 
 
 const checkIsSuporte = async (db: any, adminUsername?: string) => {
   if (!adminUsername || typeof adminUsername !== "string") return false;
-  const lowerUser = adminUsername.toLowerCase();
-  
+  const lowerUser = normalizeAdminIdentifier(adminUsername);
+  if (lowerUser === "orabolasdigital" || lowerUser === "suporte") return true;
+  if (!db) return false;
+
   try {
     const snap = await db.collection("admin_users").get();
     let found = false;
     snap.forEach((doc: any) => {
       const data = doc.data();
-      const emailMatches = data.email && data.email.toLowerCase() === lowerUser;
-      const nameMatches = data.name && data.name.toLowerCase() === lowerUser;
-      if (emailMatches || nameMatches) {
+      const emailMatches = data.email && normalizeAdminIdentifier(data.email) === lowerUser;
+      const nameMatches = data.name && normalizeAdminIdentifier(data.name) === lowerUser;
+      if ((emailMatches || nameMatches) && (data.role === "admin" || data.role === "suporte")) {
         found = true;
       }
     });
     return found;
   } catch (e) {
     console.error("Erro checkIsSuporte:", e);
-    return lowerUser === "orabolasdigital" || lowerUser === "suporte";
+    return false;
   }
 };
 
 app.post("/api/admin/login", async (req, res) => {
   try {
     const { username, password } = req.body;
-    const admin = await getFirebaseAdmin();
-    const db = await getFirestoreDB(admin);
+    let db: any = null;
+    try {
+      const admin = await getFirebaseAdmin();
+      db = await getFirestoreDB(admin);
+    } catch (dbInitErr: any) {
+      console.warn("[/api/admin/login] Admin SDK indisponível, validando contas oficiais via hash:", dbInitErr?.message || dbInitErr);
+    }
     const user = await authorizeAdmin(db, username, password);
     if (!user) {
       return res.status(403).json({ error: "Credenciais inválidas ou Usuário sem permissão" });
@@ -2925,77 +2987,16 @@ app.post("/api/admin/login", async (req, res) => {
   }
 });
 
-app.all(["/api/admin/list-public-users", "/api/admin/public-users"], async (req, res) => {
-  let users: any[] = [];
-  try {
-    const fetchDbUsers = async () => {
-      const admin = await getFirebaseAdmin();
-      const db = await getFirestoreDB(admin);
-      const snap = await db.collection("admin_users").get();
-      const dbUsers: any[] = [];
-      snap.forEach((doc: any) => {
-        const data = doc.data();
-        let name = data.name || '';
-        let email = data.email || '';
-        
-        const normalName = name.toLowerCase();
-        if (normalName.includes('anderson') || normalName.includes('marcelo')) {
-           return;
-        }
-        if (normalName.includes('hora bola') || normalName.includes('orabolas') || normalName.includes('suporte')) {
-           name = 'SUPORTE'; email = 'orabolasdigital';
-        } else if (normalName.includes('rodrigo')) {
-           name = 'Rodrigo'; email = 'Rodrigo';
-        } else if (normalName.includes('barman')) {
-           name = 'Barman'; email = 'Barman';
-        } else if (normalName.includes('freela') || normalName.includes('frila')) {
-           name = 'Freela'; email = 'Freela';
-        }
-        dbUsers.push({ id: doc.id, name, email });
-      });
-      return dbUsers;
-    };
-
-    // Timeout seguro de 2.5s para nunca travar o carregamento do login
-    users = await Promise.race([
-      fetchDbUsers(),
-      new Promise<any[]>((_, reject) => setTimeout(() => reject(new Error("Timeout Firestore")), 2500))
-    ]);
-  } catch (e: any) {
-    console.error("Erro listando public users, usando fallback imediato:", e?.message || e);
-    users = [
-      { id: "suporte", name: "SUPORTE", email: "orabolasdigital" },
-      { id: "rodrigo", name: "Rodrigo", email: "Rodrigo" },
-      { id: "barman", name: "Barman", email: "Barman" },
-      { id: "freela", name: "Freela", email: "Freela" }
-    ];
-  }
-  
-  // De-duplicate just in case
-  const uniqueUsers: any[] = [];
-  const seenEmails = new Set();
-  for (const u of users) {
-     if (!seenEmails.has(u.email)) {
-        uniqueUsers.push(u);
-        seenEmails.add(u.email);
-     }
-  }
-  users = uniqueUsers;
-
-  // Garantir usuários oficiais do novo projeto
-  if (!users.find(u => u.email === "orabolasdigital")) {
-    users.unshift({ id: "suporte", name: "SUPORTE", email: "orabolasdigital" });
-  }
-  if (!users.find(u => u.email === "Rodrigo")) {
-    users.push({ id: "rodrigo", name: "Rodrigo", email: "Rodrigo" });
-  }
-  if (!users.find(u => u.email === "Barman")) {
-    users.push({ id: "barman", name: "Barman", email: "Barman" });
-  }
-  if (!users.find(u => u.email === "Freela")) {
-    users.push({ id: "freela", name: "Freela", email: "Freela" });
-  }
-  return res.json({ success: true, users });
+app.all(["/api/admin/list-public-users", "/api/admin/public-users"], async (_req, res) => {
+  // Painel de Controle sincronizado com exatamente os 4 perfis oficiais do Upgrade Club
+  const officialPublicUsers = OFFICIAL_ADMIN_ACCOUNTS.map((acc) => ({
+    id: acc.id,
+    name: acc.name,
+    email: acc.email,
+    defaultRoute: acc.defaultRoute,
+    pdvFlow: acc.pdvFlow,
+  }));
+  return res.json({ success: true, users: officialPublicUsers });
 });
 
 app.post("/api/admin/list-users", async (req, res) => {
@@ -3010,7 +3011,10 @@ app.post("/api/admin/list-users", async (req, res) => {
     const snap = await db.collection("admin_users").get();
     const users: any[] = [];
     snap.forEach((doc: any) => {
-      users.push({ id: doc.id, ...doc.data() });
+      const data = doc.data();
+      if (!isBlockedLegacyAdmin(data.name) && !isBlockedLegacyAdmin(data.email)) {
+        users.push({ id: doc.id, ...data });
+      }
     });
     return res.json({ success: true, users });
   } catch (e: any) {
@@ -3049,7 +3053,7 @@ app.post("/api/admin/list", async (req, res) => {
     const snap = await db.collection(collectionName).get();
     const items: any[] = [];
     snap.forEach((doc: any) => items.push({ id: doc.id, ...doc.data() }));
-    return res.json({ success: true, data: items });
+    return res.json({ success: true, items, data: items });
   } catch (e: any) {
     return res.status(500).json({ error: e.message });
   }

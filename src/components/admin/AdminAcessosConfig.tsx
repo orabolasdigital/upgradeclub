@@ -44,105 +44,139 @@ export function AdminAcessosConfig({ onBack }: { onBack: () => void }) {
   const fetchUsers = async () => {
     setLoading(true);
     try {
-      const { adminList, adminSave } = await import('../../utils/adminApi');
-      let fetched = await adminList('admin_users');
-      
-      let hasHoraBola = false;
-      let hasRodrigo = false;
-      let hasBarman = false;
-      let hasFrila = false;
+      const { adminList, adminSave, adminDelete } = await import('../../utils/adminApi');
+      const normalizeName = (val?: string) =>
+        String(val || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
 
-      // Remove qualquer resquício de Anderson ou Marcelo da lista exibida
+      let fetched = await adminList('admin_users');
+
+      // Remove qualquer resquício de Anderson, Marcelo ou Freela da base e da lista exibida
+      const legacyDocs = fetched.filter((u: any) => {
+        const n = normalizeName(u.name || u.email || u.id);
+        return n.includes('anderson') || n.includes('marcelo') || n.includes('freela') || n.includes('frila');
+      });
+      for (const leg of legacyDocs) {
+        if (leg.id) {
+          await adminDelete('admin_users', leg.id).catch(() => {});
+        }
+      }
+
       fetched = fetched.filter((u: any) => {
-        const normalName = (u.name || '').toLowerCase();
-        return !normalName.includes('anderson') && !normalName.includes('marcelo');
+        const n = normalizeName(u.name || u.email || u.id);
+        return !n.includes('anderson') && !n.includes('marcelo') && !n.includes('freela') && !n.includes('frila');
       });
 
+      let hasSuporte = false;
+      let hasRodrigo = false;
+      let hasRecepcao = false;
+      let hasBarman = false;
+
       for (const u of fetched) {
-         const normalName = (u.name || '').toLowerCase();
-         if (normalName.includes('hora bola') || normalName.includes('orabolas') || normalName.includes('suporte')) {
-             hasHoraBola = true;
-         }
-         if (normalName.includes('rodrigo')) {
-             hasRodrigo = true;
-         }
-         if (normalName.includes('barman')) {
-             hasBarman = true;
-         }
-         if (normalName.includes('frila') || normalName.includes('freela')) {
-             hasFrila = true;
-         }
+        const n = normalizeName(u.name || u.email);
+        if (n.includes('hora bola') || n.includes('orabolas') || n.includes('suporte')) {
+          hasSuporte = true;
+        }
+        if (n.includes('rodrigo')) {
+          hasRodrigo = true;
+        }
+        if (n.includes('recepcao')) {
+          hasRecepcao = true;
+        }
+        if (n.includes('barman')) {
+          hasBarman = true;
+        }
       }
-      
+
       const allLevels = ['operacoes', 'servicos', 'configuracoes', 'paginas', 'crm', 'pdv', 'fluxos', 'site'];
 
-      if (!hasHoraBola) {
+      if (!hasSuporte) {
         const payload = {
-           name: 'SUPORTE',
-           email: 'orabolasdigital',
-           password: '63adb1da46afbcbaa2ca380e7fdd116644d94a42f20b8b56d9436a5aac18d080',
-           role: 'admin',
-           accessLevels: allLevels,
-           createdAt: new Date().toISOString()
+          name: 'SUPORTE',
+          email: 'orabolasdigital',
+          password: '63adb1da46afbcbaa2ca380e7fdd116644d94a42f20b8b56d9436a5aac18d080',
+          role: 'admin',
+          accessLevels: allLevels,
+          defaultRoute: '/painel',
+          pdvFlow: 'default',
+          createdAt: new Date().toISOString()
         };
         const docRef = await adminSave('admin_users', 'suporte', payload);
         fetched.push({
-           id: docRef.success && docRef.id ? docRef.id : 'suporte',
-           ...payload
+          id: docRef.success && docRef.id ? docRef.id : 'suporte',
+          ...payload
         } as any);
       }
 
       if (!hasRodrigo) {
         const payload = {
-           name: 'Rodrigo',
-           email: 'Rodrigo',
-           password: 'c9fd92c735c7609969a0ab48b6dc2fda85a06e135196571c06708222baf5a2e7',
-           role: 'custom',
-           accessLevels: ['operacoes', 'servicos', 'configuracoes', 'paginas', 'fluxos'],
-           createdAt: new Date().toISOString()
+          name: 'Rodrigo',
+          email: 'Rodrigo',
+          password: 'c9fd92c735c7609969a0ab48b6dc2fda85a06e135196571c06708222baf5a2e7',
+          role: 'custom',
+          accessLevels: ['operacoes', 'servicos', 'configuracoes', 'paginas', 'fluxos'],
+          defaultRoute: '/painel',
+          pdvFlow: 'default',
+          createdAt: new Date().toISOString()
         };
         const docRef = await adminSave('admin_users', 'rodrigo', payload);
         fetched.push({
-           id: docRef.success && docRef.id ? docRef.id : 'rodrigo',
-           ...payload
+          id: docRef.success && docRef.id ? docRef.id : 'rodrigo',
+          ...payload
+        } as any);
+      }
+
+      if (!hasRecepcao) {
+        const payload = {
+          name: 'Recepção',
+          email: 'Recepção',
+          password: '1c3ae5382d9c463da74914d715ff1bdee926784de699a0a9e391403e5a1f7201',
+          role: 'custom',
+          accessLevels: ['operacoes'],
+          defaultRoute: '/pdv',
+          pdvFlow: 'recepcao',
+          createdAt: new Date().toISOString()
+        };
+        const docRef = await adminSave('admin_users', 'recepcao', payload);
+        fetched.push({
+          id: docRef.success && docRef.id ? docRef.id : 'recepcao',
+          ...payload
         } as any);
       }
 
       if (!hasBarman) {
         const payload = {
-           name: 'Barman',
-           email: 'Barman',
-           password: 'd7fa96b0923a796d06f7c732d3cc3a8b6579b9e4c921748fd3d93ded5e673aff',
-           role: 'custom',
-           accessLevels: ['operacoes'],
-           createdAt: new Date().toISOString()
+          name: 'Barman',
+          email: 'Barman',
+          password: 'd7fa96b0923a796d06f7c732d3cc3a8b6579b9e4c921748fd3d93ded5e673aff',
+          role: 'custom',
+          accessLevels: ['operacoes'],
+          defaultRoute: '/pdv',
+          pdvFlow: 'barman',
+          createdAt: new Date().toISOString()
         };
         const docRef = await adminSave('admin_users', 'barman', payload);
         fetched.push({
-           id: docRef.success && docRef.id ? docRef.id : 'barman',
-           ...payload
+          id: docRef.success && docRef.id ? docRef.id : 'barman',
+          ...payload
         } as any);
       }
 
-      if (!hasFrila) {
-        const payload = {
-           name: 'Freela',
-           email: 'Freela',
-           password: '4667cf662263d2f492de87781643ea9c2c0e2ca0775cd5abdf2b1d62d785c514',
-           role: 'custom',
-           accessLevels: ['operacoes'],
-           createdAt: new Date().toISOString()
-        };
-        const docRef = await adminSave('admin_users', 'freela', payload);
-        fetched.push({
-           id: docRef.success && docRef.id ? docRef.id : 'freela',
-           ...payload
-        } as any);
-      }
-      
+      const orderMap: Record<string, number> = { suporte: 0, rodrigo: 1, recepcao: 2, barman: 3 };
+      fetched.sort((a: any, b: any) => {
+        const aKey = normalizeName(a.name || a.id);
+        const bKey = normalizeName(b.name || b.id);
+        const aOrd = aKey in orderMap ? orderMap[aKey] : 99;
+        const bOrd = bKey in orderMap ? orderMap[bKey] : 99;
+        return aOrd - bOrd;
+      });
+
       setUsers(fetched);
-    } catch(e) {
-       console.error("Error fetching users", e);
+    } catch (e) {
+      console.error("Error fetching users", e);
     } finally {
       setLoading(false);
     }

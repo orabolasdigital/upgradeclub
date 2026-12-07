@@ -498,5 +498,34 @@ service cloud.firestore {
     match /drive_files/{fileId} {
       allow read, create, update, delete: if isAdmin();
     }
+
+    match /agendamentos/{agendamentoId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /clientes/{clienteId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /vouchers/{voucherId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /newsletter_subscribers/{subId} {
+      allow create: if isValidId(subId) && incoming().keys().size() > 0 && incoming().keys().size() <= 10;
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    match /email_logs/{logId} {
+      allow read, write: if false;
+    }
+
+    match /email_queue/{queueId} {
+      allow read, write: if false;
+    }
+
+    match /blocked_invalid_emails/{emailId} {
+      allow read, write: if false;
+    }
   }
 }

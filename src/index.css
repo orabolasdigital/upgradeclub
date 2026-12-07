@@ -736,7 +736,7 @@ input, textarea { -webkit-user-select: auto; user-select: auto; }
 .event-rainbow { background: linear-gradient(90deg, #ff0000, #3b4cff, #d10a0a, #00c4ff, #1c1a8f, #9b1240, #e61919); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border-color: rgba(209, 10, 10, 0.5); }
 
 .state-content { text-align: center; margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.svg-icon { width: 80px; height: 80px; fill: var(--neon-red-text); margin-bottom: 10px; filter: none; }
+.svg-icon { width: 80px; height: 80px; margin-bottom: 10px; filter: none; }
 .rotate { animation: rotateIcon 4s linear infinite; } .pulse-icon { animation: pulseIcon 2.5s ease-in-out infinite; } .float { animation: floatIcon 4.5s ease-in-out infinite; will-change: transform; }
 @keyframes rotateIcon { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes pulseIcon { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.8; } }
