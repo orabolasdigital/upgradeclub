@@ -1,0 +1,12 @@
+{
+  "projectId": "upgradeclub-cloud",
+  "appId": "1:499560486125:web:8e0f65054b531b7fd828e4",
+  "apiKey": "AIzaSyC_Wr5Te02ePj8vUIZVFgcGj_U_JTk5UPY",
+  "authDomain": "upgradeclub-cloud.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "upgradeclub-cloud.firebasestorage.app",
+  "messagingSenderId": "499560486125",
+  "measurementId": "G-L77XBEXBX7",
+  "oAuthClientId": "",
+  "recaptchaSiteKey": ""
+}

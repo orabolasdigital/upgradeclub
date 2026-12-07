@@ -1,0 +1,502 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == "ocristianogarcia@gmail.com" ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['email', 'createdAt'])
+        && data.keys().hasOnly(['email', 'createdAt'])
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 200
+        && data.createdAt is number;
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll(['title'])
+        && data.keys().size() <= 50
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && (!('date' in data) || (data.date is string && data.date.size() <= 100))
+        && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128))
+        && (!('createdAt' in data) || (data.createdAt is number || data.createdAt is string))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 5000))
+        && (!('time' in data) || (data.time is string && data.time.size() <= 100))
+        && (!('startTime' in data) || (data.startTime is string && data.startTime.size() <= 20))
+        && (!('endTime' in data) || (data.endTime is string && data.endTime.size() <= 20))
+        && (!('entryLimit' in data) || (data.entryLimit is string && data.entryLimit.size() <= 60))
+        && (!('theme' in data) || (data.theme is string && data.theme.size() <= 100))
+        && (!('highlight' in data) || (data.highlight is string && data.highlight.size() <= 500))
+        && (!('publico' in data) || (data.publico is string && data.publico.size() <= 500))
+        && (!('audience' in data) || (data.audience is string && data.audience.size() <= 500))
+        && (!('priceAdvance' in data) || (data.priceAdvance is number || data.priceAdvance is string))
+        && (!('priceDoor' in data) || (data.priceDoor is number || data.priceDoor is string))
+        && (!('dressCode' in data) || (data.dressCode is string && data.dressCode.size() <= 200))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1500))
+        && (!('selectedDates' in data) || (data.selectedDates is list && data.selectedDates.size() <= 120))
+        && (!('interativosCount' in data) || data.interativosCount is number)
+        && (!('interativosSchedule' in data) || (data.interativosSchedule is string && data.interativosSchedule.size() <= 120))
+        && (!('updatedAt' in data) || (data.updatedAt is number || data.updatedAt is string));
+    }
+
+    function isValidGuide(data) {
+      return data.keys().hasAll(['title', 'content', 'createdAt', 'authorId'])
+        && data.title is string && data.title.size() <= 200
+        && data.content is string && data.content.size() <= 50000
+        && data.createdAt is number
+        && data.authorId is string && data.authorId.size() <= 128
+        && (!('excerpt' in data) || (data.excerpt is string && data.excerpt.size() <= 500))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000));
+    }
+
+    function isValidGuideComment(data) {
+      return data.keys().hasAll(['guideId', 'content', 'userId'])
+        && data.keys().hasOnly(['guideId', 'content', 'userId', 'userName', 'userPhoto', 'createdAt', 'approved'])
+        && data.guideId is string && isValidId(data.guideId)
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 2000
+        && data.userId is string && data.userId == request.auth.uid
+        && (!('userName' in data) || (data.userName is string && data.userName.size() <= 120))
+        && (!('userPhoto' in data) || (data.userPhoto is string && data.userPhoto.size() <= 1000));
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['name', 'price', 'createdAt'])
+        && data.name is string && data.name.size() <= 200
+        && data.price is number
+        && data.createdAt is number
+        && (!('description' in data) || (data.description is string && data.description.size() <= 5000))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('stock' in data) || (data.stock is number));
+    }
+
+    function isValidMenuItem(data) {
+      return data.keys().hasAll(['name', 'category', 'createdAt'])
+        && data.name is string && data.name.size() <= 200
+        && data.category is string && data.category in ['combo', 'drink', 'food']
+        && data.createdAt is number
+        && (!('description' in data) || (data.description is string && data.description.size() <= 1000))
+        && (!('price' in data) || (data.price is number));
+    }
+
+    function isValidAccessory(data) {
+      return data.keys().hasAll(['name', 'price', 'createdAt'])
+        && data.name is string && data.name.size() <= 200
+        && data.price is number
+        && data.createdAt is number
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000));
+    }
+
+    function isValidAppRule(data) {
+      return data.keys().hasAll(['title', 'createdAt'])
+        && data.title is string && data.title.size() <= 200
+        && data.createdAt is number
+        && (!('description' in data) || (data.description is string && data.description.size() <= 2000))
+        && (!('order' in data) || (data.order is number));
+    }
+
+    function isValidRental(data) {
+      return data.keys().hasAll(['title', 'createdAt'])
+        && data.title is string && data.title.size() <= 200
+        && data.createdAt is number
+        && (!('description' in data) || (data.description is string && data.description.size() <= 2000))
+        && (!('price' in data) || (data.price is string && data.price.size() <= 100));
+    }
+
+    function isValidCommunity(data) {
+      return data.keys().hasAll(['name', 'url', 'createdAt'])
+        && data.name is string && data.name.size() <= 200
+        && data.url is string && data.url.size() <= 1000
+        && data.createdAt is number
+        && (!('platform' in data) || (data.platform is string && data.platform.size() <= 100));
+    }
+
+    function isValidGalleryImage(data) {
+      return data.keys().hasAll(['url', 'createdAt'])
+        && data.url is string && data.url.size() <= 1000
+        && data.createdAt is number
+        && (!('caption' in data) || (data.caption is string && data.caption.size() <= 200));
+    }
+
+    function isValidUserProfile(data) {
+      return !('role' in data) && !('isAdmin' in data)
+        && data.keys().size() <= 30;
+    }
+
+    function isValidInterativo(data) {
+      return data.keys().size() > 0 && data.keys().size() <= 25
+        && (!('nome' in data) || (data.nome is string && data.nome.size() <= 200))
+        && (!('apelido' in data) || (data.apelido is string && data.apelido.size() <= 120))
+        && (!('fotoUrl' in data) || (data.fotoUrl is string && data.fotoUrl.size() <= 1500))
+        && (!('whatsapp' in data) || (data.whatsapp is string && data.whatsapp.size() <= 60))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('twitter' in data) || (data.twitter is string && data.twitter.size() <= 300))
+        && (!('instagram' in data) || (data.instagram is string && data.instagram.size() <= 300))
+        && (!('miniBio' in data) || (data.miniBio is string && data.miniBio.size() <= 2000))
+        && (!('altura' in data) || (data.altura is string && data.altura.size() <= 40))
+        && (!('peso' in data) || (data.peso is string && data.peso.size() <= 40))
+        && (!('posicao' in data) || (data.posicao is string && data.posicao.size() <= 40))
+        && (!('fetichesHashtags' in data) || (data.fetichesHashtags is string && data.fetichesHashtags.size() <= 1000))
+        && (!('ativo' in data) || data.ativo is bool);
+    }
+
+    function isValidEventInterativo(data) {
+      return data.keys().hasAll(['eventId', 'date', 'interativoIds'])
+        && data.keys().size() <= 10
+        && data.eventId is string && data.eventId.size() > 0 && data.eventId.size() <= 128
+        && data.date is string && data.date.size() <= 20
+        && data.interativoIds is list && data.interativoIds.size() <= 4;
+    }
+
+    function isValidClipping(data) {
+      return data.keys().hasAll(['portal', 'title', 'url'])
+        && data.keys().hasOnly(['order', 'portal', 'title', 'url', 'date', 'img', 'desc', 'status', 'stars', 'createdAt', 'updatedAt', 'updatedBy'])
+        && data.portal is string && data.portal.size() > 0 && data.portal.size() <= 120
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && data.url is string && data.url.size() > 0 && data.url.size() <= 1000
+        && (!('order' in data) || data.order is number)
+        && (!('date' in data) || (data.date is string && data.date.size() <= 30))
+        && (!('img' in data) || (data.img is string && data.img.size() <= 1500))
+        && (!('desc' in data) || (data.desc is string && data.desc.size() <= 1000))
+        && (!('status' in data) || (data.status is string && data.status in ['Ativo', 'Inativo']))
+        && (!('stars' in data) || (data.stars is number && data.stars >= 1 && data.stars <= 5))
+        && (!('createdAt' in data) || (data.createdAt is number || data.createdAt is string))
+        && (!('updatedAt' in data) || (data.updatedAt is number || data.updatedAt is string))
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 120));
+    }
+
+    function isValidDepoimento(data) {
+      return data.keys().hasAll(['name', 'text'])
+        && data.keys().hasOnly(['order', 'name', 'role', 'stars', 'source', 'text', 'status', 'createdAt', 'updatedAt', 'updatedBy'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.text is string && data.text.size() > 0 && data.text.size() <= 2000
+        && (!('order' in data) || data.order is number)
+        && (!('role' in data) || (data.role is string && data.role.size() <= 160))
+        && (!('stars' in data) || (data.stars is number && data.stars >= 1 && data.stars <= 5))
+        && (!('source' in data) || (data.source is string && data.source.size() <= 60))
+        && (!('status' in data) || (data.status is string && data.status in ['Ativo', 'Inativo']))
+        && (!('createdAt' in data) || (data.createdAt is number || data.createdAt is string))
+        && (!('updatedAt' in data) || (data.updatedAt is number || data.updatedAt is string))
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 120));
+    }
+
+    // ===============================================
+    // REGRAS POR COLEÇÃO - PÚBLICAS E ADMINISTRATIVAS
+    // ===============================================
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isAdmin() || (isVerifiedUser() && adminId == request.auth.uid));
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId)
+                    && (isAdmin() || (isVerifiedUser() && adminId == request.auth.uid && request.auth.token.email == "ocristianogarcia@gmail.com"))
+                    && isValidAdmin(incoming())
+                    && incoming().createdAt == request.time.toMillis();
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin() && adminId != request.auth.uid;
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(eventId) && isValidEvent(incoming());
+      allow update: if isAdmin() && isValidId(eventId) && isValidEvent(incoming());
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    match /guides/{guideId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(guideId) && isValidGuide(incoming());
+      allow update: if isAdmin() && isValidId(guideId) && isValidGuide(incoming());
+      allow delete: if isAdmin() && isValidId(guideId);
+    }
+
+    match /guides_comments/{commentId} {
+      allow read: if true;
+      allow create: if isVerifiedUser() && isValidId(commentId) && isValidGuideComment(incoming());
+      allow update: if isAdmin() && isValidId(commentId);
+      allow delete: if isValidId(commentId) && (isAdmin() || (isVerifiedUser() && existing().userId == request.auth.uid));
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /menuItems/{menuItemId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(menuItemId) && isValidMenuItem(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(menuItemId) && isValidMenuItem(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(menuItemId);
+    }
+
+    match /accessories/{accessoryId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(accessoryId) && isValidAccessory(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(accessoryId) && isValidAccessory(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(accessoryId);
+    }
+
+    match /rules/{ruleId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(ruleId) && isValidAppRule(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(ruleId) && isValidAppRule(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(ruleId);
+    }
+
+    match /rentals/{rentalId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(rentalId) && isValidRental(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(rentalId) && isValidRental(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(rentalId);
+    }
+
+    match /communities/{communityId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(communityId) && isValidCommunity(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(communityId) && isValidCommunity(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(communityId);
+    }
+
+    match /gallery/{imageId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidId(imageId) && isValidGalleryImage(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isAdmin() && isValidId(imageId) && isValidGalleryImage(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(imageId);
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(settingId);
+    }
+
+    match /system_settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(settingId);
+    }
+
+    match /site-content/{contentId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(contentId);
+    }
+
+    match /agenda/{agendaId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(agendaId);
+    }
+
+    match /pdv_produtos/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /bar_items/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /toys_items/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /promocoes/{promoId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(promoId);
+    }
+
+    match /loja/{lojaId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(lojaId);
+    }
+
+    match /vinculacoes/{vincId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(vincId);
+    }
+
+    match /media/{mediaId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(mediaId);
+    }
+
+    match /tax_categories/{taxId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(taxId);
+    }
+
+    match /interativos/{interativoId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(interativoId) && isValidInterativo(incoming());
+      allow delete: if isAdmin() && isValidId(interativoId);
+    }
+
+    match /event_interativos/{linkId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(linkId) && isValidEventInterativo(incoming());
+      allow delete: if isAdmin() && isValidId(linkId);
+    }
+
+    match /clipping/{clippingId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(clippingId) && isValidClipping(incoming());
+      allow delete: if isAdmin() && isValidId(clippingId);
+    }
+
+    match /depoimentos/{depoimentoId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(depoimentoId) && isValidDepoimento(incoming());
+      allow delete: if isAdmin() && isValidId(depoimentoId);
+    }
+
+    // ===============================================
+    // REGRAS DE PROTEÇÃO DO CLIENTE E COMPRAS (PII)
+    // ===============================================
+
+    match /leads/{leadId} {
+      allow create: if isValidId(leadId) && incoming().keys().size() > 0 && incoming().keys().size() <= 30;
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    match /compras/{compraId} {
+      allow create: if isValidId(compraId) && incoming().keys().size() > 0 && incoming().keys().size() <= 40;
+      allow get: if isValidId(compraId);
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.email == request.auth.token.email);
+      allow update: if isAdmin() && isValidId(compraId);
+      allow delete: if isAdmin() && isValidId(compraId);
+    }
+
+    match /orders/{orderId} {
+      allow create: if isValidId(orderId) && incoming().keys().size() > 0 && incoming().keys().size() <= 40;
+      allow get: if isValidId(orderId);
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.email == request.auth.token.email);
+      allow update, delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /orders_store/{orderStoreId} {
+      allow create: if isValidId(orderStoreId) && incoming().keys().size() > 0 && incoming().keys().size() <= 40;
+      allow get: if isValidId(orderStoreId);
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.email == request.auth.token.email);
+      allow update, delete: if isAdmin() && isValidId(orderStoreId);
+    }
+
+    match /page_views/{viewId} {
+      allow create: if isValidId(viewId) && incoming().keys().size() > 0 && incoming().keys().size() <= 15;
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    // ===============================================
+    // REGRAS DA ÁREA DE MEMBROS E CRM
+    // ===============================================
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isAdmin() || (isVerifiedUser() && userId == request.auth.uid));
+      allow create: if isValidId(userId) && (isAdmin() || (isVerifiedUser() && userId == request.auth.uid && isValidUserProfile(incoming())));
+      allow update: if isValidId(userId) && (isAdmin() || (isVerifiedUser() && userId == request.auth.uid && isValidUserProfile(incoming())));
+      allow list, delete: if isAdmin();
+    }
+
+    match /crm_contatos/{contactId} {
+      allow get: if isValidId(contactId) && (isAdmin() || (isVerifiedUser() && (contactId == request.auth.uid || existing().email == request.auth.token.email)));
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.email == request.auth.token.email);
+      allow create: if isValidId(contactId) && (isAdmin() || (isVerifiedUser() && (contactId == request.auth.uid || incoming().email == request.auth.token.email)));
+      allow update: if isValidId(contactId) && (isAdmin() || (isVerifiedUser() && (contactId == request.auth.uid || existing().email == request.auth.token.email)));
+      allow delete: if isAdmin() && isValidId(contactId);
+    }
+
+    match /crm_config/{configId} {
+      allow read, write: if false;
+    }
+
+    match /email_flows/{flowId} {
+      allow read, write: if false;
+    }
+
+    match /automation_logs/{logId} {
+      allow read, write: if false;
+    }
+
+    // ===============================================
+    // REGRAS OPERACIONAIS INTERNAS DO PDV E ADMIN
+    // ===============================================
+
+    match /admin_config/{configId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /admin_notifications/{notifId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /acumulados_mensais/{docId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /layout_presets/{presetId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /comandas/{comandaId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /caixas_fechados/{caixaId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /custos/{custoId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /contas_pagar/{contasPagarId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /contas_receber/{contasReceberId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /pdv_armarios/{armarioId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /pdv_logs/{logId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /admin_users/{userId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /drive_files/{fileId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+  }
+}

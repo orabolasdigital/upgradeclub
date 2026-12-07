@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrators",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "A club event with recurrence and Interativos schedule",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "emoji": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "entryLimit": { "type": "string" },
+        "frequencyType": { "type": "string" },
+        "dayOfWeek": { "type": "string" },
+        "weekOfMonth": { "type": "array", "items": { "type": "string" } },
+        "selectedDates": { "type": "array", "items": { "type": "string" } },
+        "infoFrequencia": { "type": "string" },
+        "theme": { "type": "string" },
+        "highlight": { "type": "string" },
+        "publico": { "type": "string" },
+        "audience": { "type": "string" },
+        "hashtags": { "type": "string" },
+        "promo": { "type": "string" },
+        "desafio": { "type": "string" },
+        "color": { "type": "string" },
+        "interativosCount": { "type": "number" },
+        "interativosSchedule": { "type": "string" },
+        "priceAdvance": { "type": "number" },
+        "priceDoor": { "type": "number" },
+        "dressCode": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["title"]
+    },
+    "Guide": {
+      "title": "Guide",
+      "description": "Blog post or guide",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "authorId": { "type": "string" }
+      },
+      "required": ["title", "content", "createdAt", "authorId"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Store product",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "stock": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "price", "createdAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Menu and combos",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["combo", "drink", "food"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "category", "createdAt"]
+    },
+    "Accessory": {
+      "title": "Accessory",
+      "description": "Fetish accessory",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "price", "createdAt"]
+    },
+    "AppRule": {
+      "title": "AppRule",
+      "description": "Club rule",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "createdAt"]
+    },
+    "Rental": {
+      "title": "Rental",
+      "description": "Space rental info",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "createdAt"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Official community link",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "platform": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "url", "createdAt"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Image in gallery",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "caption": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["url", "createdAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "App setting like functioning info",
+      "type": "object",
+      "properties": {
+        "value": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["value", "updatedAt"]
+    },
+    "Interativo": {
+      "title": "Interativo",
+      "description": "Casting member profile for club events",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string" },
+        "apelido": { "type": "string" },
+        "fotoUrl": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "twitter": { "type": "string" },
+        "instagram": { "type": "string" },
+        "miniBio": { "type": "string" },
+        "altura": { "type": "string" },
+        "peso": { "type": "string" },
+        "posicao": { "type": "string", "enum": ["Ativo", "Passivo", "Versátil"] },
+        "fetichesHashtags": { "type": "string" },
+        "ativo": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["nome", "apelido"]
+    },
+    "EventInterativo": {
+      "title": "EventInterativo",
+      "description": "Up to 4 casting interativos linked to a specific event date",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "date": { "type": "string" },
+        "eventTitle": { "type": "string" },
+        "interativoIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["eventId", "date", "interativoIds"]
+    },
+    "ClippingItem": {
+      "title": "ClippingItem",
+      "description": "Press clipping or directory listing featuring Upgrade Club",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "portal": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 300 },
+        "url": { "type": "string", "maxLength": 1000 },
+        "date": { "type": "string", "maxLength": 30 },
+        "img": { "type": "string", "maxLength": 1500 },
+        "desc": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] },
+        "stars": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["portal", "title", "url"]
+    },
+    "Depoimento": {
+      "title": "Depoimento",
+      "description": "Verified customer review or Google testimonial",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 160 },
+        "stars": { "type": "number" },
+        "source": { "type": "string", "maxLength": 60 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name", "text"]
+    }
+  },
+  "firestore": {
+    "admins/{adminId}": {
+      "schema": "Admin",
+      "description": "List of administrators"
+    },
+    "events/{eventId}": {
+      "schema": "Event",
+      "description": "Club events"
+    },
+    "guides/{guideId}": {
+      "schema": "Guide",
+      "description": "Blog and guides"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Store products"
+    },
+    "menuItems/{menuItemId}": {
+      "schema": "MenuItem",
+      "description": "Bar menu items and combos"
+    },
+    "accessories/{accessoryId}": {
+      "schema": "Accessory",
+      "description": "Fetish accessories for rent or sale"
+    },
+    "rules/{ruleId}": {
+      "schema": "AppRule",
+      "description": "Club rules"
+    },
+    "rentals/{rentalId}": {
+      "schema": "Rental",
+      "description": "Space rental definitions"
+    },
+    "communities/{communityId}": {
+      "schema": "Community",
+      "description": "Official WhatsApp / Telegram links"
+    },
+    "gallery/{imageId}": {
+      "schema": "GalleryImage",
+      "description": "Gallery images"
+    },
+    "settings/{settingId}": {
+      "schema": "Setting",
+      "description": "General settings (e.g. functioning info text)"
+    },
+    "system_settings/{settingId}": {
+      "schema": "Setting",
+      "description": "System and page visibility settings"
+    },
+    "site-content/{contentId}": {
+      "schema": "Setting",
+      "description": "CMS page content blocks"
+    },
+    "agenda/{agendaId}": {
+      "schema": "Event",
+      "description": "Scheduled agenda items"
+    },
+    "guides_comments/{commentId}": {
+      "schema": "Guide",
+      "description": "User comments on guides"
+    },
+    "promocoes/{promoId}": {
+      "schema": "Setting",
+      "description": "Club promotions"
+    },
+    "loja/{lojaId}": {
+      "schema": "Product",
+      "description": "Store configuration and catalog"
+    },
+    "vinculacoes/{vincId}": {
+      "schema": "Setting",
+      "description": "Tracking and analytics links"
+    },
+    "media/{mediaId}": {
+      "schema": "GalleryImage",
+      "description": "Media library items"
+    },
+    "users/{userId}": {
+      "schema": "Admin",
+      "description": "Authenticated member profiles"
+    },
+    "crm_contatos/{contactId}": {
+      "schema": "Admin",
+      "description": "CRM contacts linked to member accounts"
+    },
+    "admin_config/{configId}": {
+      "schema": "Setting",
+      "description": "Operational admin and PDV configuration"
+    },
+    "interativos/{interativoId}": {
+      "schema": "Interativo",
+      "description": "Casting profiles of interactive guests"
+    },
+    "event_interativos/{linkId}": {
+      "schema": "EventInterativo",
+      "description": "Mapping of up to 4 interativos per scheduled event date"
+    },
+    "clipping/{clippingId}": {
+      "schema": "ClippingItem",
+      "description": "Press clipping and media mentions for Home Na Mídia and Guias Clipping"
+    },
+    "depoimentos/{depoimentoId}": {
+      "schema": "Depoimento",
+      "description": "Customer testimonials displayed on the Home page"
+    }
+  }
+}
+

@@ -1,0 +1,81 @@
+{
+  "builds": [
+    { "src": "server.ts", "use": "@vercel/node" },
+    { "src": "package.json", "use": "@vercel/static-build" }
+  ],
+  "redirects": [
+    { "source": "/rgbarclub/post/trocatrocadecuecas", "destination": "/guias/codigo-das-cuecas-rg-bar-club-fetiche-stank-room", "permanent": true },
+    { "source": "/post/trocatrocadecuecas", "destination": "/guias/codigo-das-cuecas-rg-bar-club-fetiche-stank-room", "permanent": true },
+
+    { "source": "/rgbarclub/post/codigohankydorgbar", "destination": "/guias/codigo-hanky-linguagem-secreta-rgbarclub-fetiche-cruising", "permanent": true },
+    { "source": "/post/codigohankydorgbar", "destination": "/guias/codigo-hanky-linguagem-secreta-rgbarclub-fetiche-cruising", "permanent": true },
+
+    { "source": "/rgbarclub/post/grupos-de-whatsapp-do-brasil", "destination": "/guias/grupos-whatsapp-fetiches-rg-bar-club-sp", "permanent": true },
+    { "source": "/post/grupos-de-whatsapp-do-brasil", "destination": "/guias/grupos-whatsapp-fetiches-rg-bar-club-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/scat-raw-o-que-você-precisa-saber", "destination": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo", "permanent": true },
+    { "source": "/post/scat-raw-o-que-você-precisa-saber", "destination": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo", "permanent": true },
+    { "source": "/rgbarclub/post/scat-raw-o-que-voc%C3%AA-precisa-saber", "destination": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo", "permanent": true },
+    { "source": "/post/scat-raw-o-que-voc%C3%AA-precisa-saber", "destination": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo", "permanent": true },
+
+    { "source": "/rgbarclub/post/aluguel-de-toys-e-acessórios-no-rg", "destination": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp", "permanent": true },
+    { "source": "/post/aluguel-de-toys-e-acessórios-no-rg", "destination": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp", "permanent": true },
+    { "source": "/rgbarclub/post/aluguel-de-toys-e-acess%C3%B3rios-no-rg", "destination": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp", "permanent": true },
+    { "source": "/post/aluguel-de-toys-e-acess%C3%B3rios-no-rg", "destination": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/benefícios-membros-do-rg-bar-club", "destination": "/guias/beneficios-membros-rg-bar-club-sp", "permanent": true },
+    { "source": "/post/benefícios-membros-do-rg-bar-club", "destination": "/guias/beneficios-membros-rg-bar-club-sp", "permanent": true },
+    { "source": "/rgbarclub/post/benef%C3%ADcios-membros-do-rg-bar-club", "destination": "/guias/beneficios-membros-rg-bar-club-sp", "permanent": true },
+    { "source": "/post/benef%C3%ADcios-membros-do-rg-bar-club", "destination": "/guias/beneficios-membros-rg-bar-club-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/sabado-rgbarclub", "destination": "/guias/festas-fetiche-sabado-rg-bar-club-sao-paulo", "permanent": true },
+    { "source": "/post/sabado-rgbarclub", "destination": "/guias/festas-fetiche-sabado-rg-bar-club-sao-paulo", "permanent": true },
+
+    { "source": "/rgbarclub/post/sextas-rgbarclub", "destination": "/guias/sextas-fetiche-cruising-rg-bar-club-sp", "permanent": true },
+    { "source": "/post/sextas-rgbarclub", "destination": "/guias/sextas-fetiche-cruising-rg-bar-club-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/semana-rgbarclub", "destination": "/guias/eventos-semanais-rg-bar-club-fetiche-cruising-sp", "permanent": true },
+    { "source": "/post/semana-rgbarclub", "destination": "/guias/eventos-semanais-rg-bar-club-fetiche-cruising-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/blindbottomrgbarclub", "destination": "/guias/blind-bottom-rg-bar-club-experiencia-sensorial-fetiche-sp", "permanent": true },
+    { "source": "/post/blindbottomrgbarclub", "destination": "/guias/blind-bottom-rg-bar-club-experiencia-sensorial-fetiche-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experiência", "destination": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp", "permanent": true },
+    { "source": "/post/como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experiência", "destination": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp", "permanent": true },
+    { "source": "/rgbarclub/post/como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experi%C3%AAncia", "destination": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp", "permanent": true },
+    { "source": "/post/como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experi%C3%AAncia", "destination": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/melhoresdiasnorgbarclub", "destination": "/guias/melhores-dias-horarios-rgbarclub-sp", "permanent": true },
+    { "source": "/post/melhoresdiasnorgbarclub", "destination": "/guias/melhores-dias-horarios-rgbarclub-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/o-público-do-rg-bar-club-diversidade-e-fraternidade", "destination": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp", "permanent": true },
+    { "source": "/post/o-público-do-rg-bar-club-diversidade-e-fraternidade", "destination": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp", "permanent": true },
+    { "source": "/rgbarclub/post/o-p%C3%BAblico-do-rg-bar-club-diversidade-e-fraternidade", "destination": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp", "permanent": true },
+    { "source": "/post/o-p%C3%BAblico-do-rg-bar-club-diversidade-e-fraternidade", "destination": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp", "permanent": true },
+
+    { "source": "/rgbarclub/post/o-universo-do-fetiche-e-bdsm-para-o-público-gay-em-são-paulo", "destination": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo", "permanent": true },
+    { "source": "/post/o-universo-do-fetiche-e-bdsm-para-o-público-gay-em-são-paulo", "destination": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo", "permanent": true },
+    { "source": "/rgbarclub/post/o-universo-do-fetiche-e-bdsm-para-o-p%C3%BAblico-gay-em-s%C3%A3o-paulo", "destination": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo", "permanent": true },
+    { "source": "/post/o-universo-do-fetiche-e-bdsm-para-o-p%C3%BAblico-gay-em-s%C3%A3o-paulo", "destination": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo", "permanent": true },
+
+    { "source": "/rgbarclub/post/comparação-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn", "destination": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo", "permanent": true },
+    { "source": "/post/comparação-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn", "destination": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo", "permanent": true },
+    { "source": "/rgbarclub/post/compara%C3%A7%C3%A3o-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn", "destination": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo", "permanent": true },
+    { "source": "/post/compara%C3%A7%C3%A3o-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn", "destination": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo", "permanent": true },
+
+    { "source": "/rgbarclub/post/o-que-é-fetiche-origem-ramificações-e-relação-com-o-mundo-bdsm", "destination": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club", "permanent": true },
+    { "source": "/post/o-que-é-fetiche-origem-ramificações-e-relação-com-o-mundo-bdsm", "destination": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club", "permanent": true },
+    { "source": "/rgbarclub/post/o-que-%C3%A9-fetiche-origem-ramifica%C3%B5es-e-rela%C3%A7%C3%A3o-com-o-mundo-bdsm", "destination": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club", "permanent": true },
+    { "source": "/post/o-que-%C3%A9-fetiche-origem-ramifica%C3%B5es-e-rela%C3%A7%C3%A3o-com-o-mundo-bdsm", "destination": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club" }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/server.ts" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/reminders",
+      "schedule": "0 * * * *"
+    }
+  ]
+}
