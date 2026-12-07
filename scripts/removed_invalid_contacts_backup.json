@@ -1,0 +1,1275 @@
+[
+  {
+    "id": "1mo2tmmo4ys",
+    "pontos": 0,
+    "valorTotalConsumo": 434,
+    "dataCadastro": "07/01/2026",
+    "cpf": "",
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: k7b6ppymje, 9m4yluv06rk, 29a9aqju51y, e727wdeuuua.",
+        "date": "2026-08-17T12:45:21.980Z",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "date": "2026-08-02T22:06:11.713Z",
+        "canal": "PDV",
+        "description": "Abertura de armário no PDV (Hard Play). Ingresso: balcao"
+      },
+      {
+        "date": "2026-08-01T23:23:35.402Z",
+        "canal": "PDV",
+        "description": "Abertura de armário no PDV (Red Night). Ingresso: vip"
+      },
+      {
+        "date": "2026-07-29T22:03:38.137Z",
+        "canal": "PDV",
+        "description": "Abertura de armário no PDV (Hot Men). Ingresso: balcao"
+      },
+      {
+        "canal": "PDV",
+        "date": "2026-07-26T22:54:14.195Z",
+        "description": "Abertura de armário no PDV (Hard Play). Ingresso: balcao"
+      },
+      {
+        "canal": "PDV",
+        "description": "Abertura de armário no PDV (All Leather). Ingresso: balcao",
+        "date": "2026-07-17T21:49:57.025Z"
+      },
+      {
+        "date": "2026-07-16T22:23:22.658Z",
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: balcao",
+        "canal": "PDV"
+      },
+      {
+        "canal": "PDV",
+        "date": "2026-07-10T21:25:20.260Z",
+        "description": "Abertura de armário no PDV (Blind Control). Ingresso: balcao"
+      },
+      {
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: balcao",
+        "date": "2026-07-02T21:38:35.653Z",
+        "canal": "PDV"
+      },
+      {
+        "date": "2026-06-26T22:46:48.399Z",
+        "description": "Abertura de armário no PDV (Truck & Beers). Ingresso: vip",
+        "canal": "PDV"
+      },
+      {
+        "description": "Cadastro rápido efetuado no caixa do PDV.",
+        "canal": "PDV",
+        "date": "2026-06-26T22:46:39.894Z"
+      },
+      {
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais",
+        "canal": "WHATSAPP",
+        "date": "07/01/2026"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "canal": "GMAIL",
+        "date": "07/01/2026"
+      },
+      {
+        "description": "Compra Ingresso: STANK GEAR [QUINTA] (R$ 50)",
+        "canal": "INGRESSOS",
+        "date": "30/04/2026"
+      },
+      {
+        "date": "20/12/2024",
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "canal": "PDV",
+        "date": "07/01/2026",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp"
+      },
+      {
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro",
+        "date": "20/12/2024"
+      },
+      {
+        "canal": "PDV",
+        "date": "10/12/2024",
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro"
+      }
+    ],
+    "observacoes": "SITE Whatsapp",
+    "updatedAt": "2026-09-12T02:03:36.263Z",
+    "tags": [
+      "ZAP",
+      "BALCÃO",
+      "BEAR",
+      "FRQ",
+      "BDSM",
+      "LEATHER",
+      "SITE",
+      "ATIVO",
+      "MEMBROS",
+      "INATIVO"
+    ],
+    "valorTotalGasto": 490,
+    "sobrenome": "Cibin",
+    "documento": "",
+    "status": "ATIVO",
+    "sourceType": "ImportacaoMassa",
+    "whatsapp": "5511949645112",
+    "assuntoWhatsApp": "Dúvidas Gerais",
+    "nome": "Eduardo",
+    "vouchers": [
+      {
+        "emissao": "2026-08-02T22:06:12.476Z",
+        "validade": "2026-08-23T22:06:12.476Z",
+        "diasValidos": [
+          "Quarta",
+          "Quinta",
+          "Sexta",
+          "Domingo"
+        ],
+        "promoId": "promo_vip_semanal",
+        "id": "VIPSEM_1785708372476",
+        "code": "RG260802-224R",
+        "tipo": "Ingresso VIP",
+        "status": "disponível",
+        "promoNome": "⭐ VIP SEMANAL"
+      }
+    ],
+    "canais": [
+      "WHATSAPP",
+      "Balcão (pdv)",
+      "PDV",
+      "INGRESSOS",
+      "Ingressos"
+    ],
+    "classificacao": "ZAP",
+    "saldoPontos": 0,
+    "points": 140,
+    "email": "eduardo@usp.br"
+  },
+  {
+    "id": "cou3schpcbi",
+    "valorTotalGasto": 0,
+    "tags": [
+      "SITE",
+      "BALCÃO",
+      "FRQ"
+    ],
+    "vouchers": [
+      {
+        "diasValidos": [
+          "Quarta",
+          "Quinta",
+          "Sexta",
+          "Domingo"
+        ],
+        "promoId": "promo_vip_semanal",
+        "validade": "2026-07-25T21:17:39.335Z",
+        "id": "VIPSEM_1783199859335",
+        "status": "disponível",
+        "emissao": "2026-07-04T21:17:39.335Z",
+        "code": "RG260704-447R",
+        "promoNome": "⭐ VIP SEMANAL",
+        "tipo": "Ingresso VIP"
+      }
+    ],
+    "whatsapp": "5511995090265",
+    "sobrenome": "Willian",
+    "documento": "",
+    "observacoes": "SITE Ingresso",
+    "nome": "Jhonatan",
+    "historico": [
+      {
+        "date": "2026-07-02T20:50:52.442Z",
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: vip",
+        "canal": "PDV"
+      },
+      {
+        "canal": "PDV",
+        "date": "2026-07-02T20:50:31.807Z",
+        "description": "Cadastro rápido efetuado no caixa do PDV."
+      },
+      {
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: SITE Ingresso",
+        "date": "20/08/2024"
+      },
+      {
+        "date": "20/08/2024",
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail."
+      }
+    ],
+    "points": 0,
+    "valorTotalConsumo": 0,
+    "updatedAt": "2026-09-05T22:18:40.442Z",
+    "canais": [
+      "PDV",
+      "Ingressos",
+      "Balcão (pdv)"
+    ],
+    "classificacao": "FIST",
+    "sourceType": "ImportacaoMassa",
+    "email": "orabolds@gmail.com",
+    "status": "ATIVO",
+    "dataCadastro": "20/08/2024"
+  },
+  {
+    "id": "mgl9qsxxcn",
+    "classificacao": "ZAP",
+    "whatsapp": "5511988554322",
+    "status": "INATIVO",
+    "assuntoWhatsApp": "Dúvidas Gerais",
+    "tags": [
+      "ZAP",
+      "MEMBRO",
+      "INATIVO",
+      "BALCÃO"
+    ],
+    "vouchers": [],
+    "observacoes": "SITE Whatsapp",
+    "valorTotalConsumo": 0,
+    "documento": "",
+    "sobrenome": "Pereir",
+    "canais": [
+      "WHATSAPP",
+      "WhatsApp",
+      "PDV"
+    ],
+    "updatedAt": "2026-08-17T12:45:37.451Z",
+    "valorTotalGasto": 0,
+    "pontos": 0,
+    "historico": [
+      {
+        "date": "2026-08-17T12:45:37.451Z",
+        "canal": "SISTEMA_CRM",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: mx23prb103, pltgjci2yt."
+      },
+      {
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais",
+        "date": "17/8/2025"
+      },
+      {
+        "date": "17/8/2025",
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: BALCAO Cadastro",
+        "canal": "PDV",
+        "date": "20/08/2025"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV",
+        "date": "17/8/2025"
+      }
+    ],
+    "nome": "Samuel",
+    "cpf": "",
+    "sourceType": "ImportacaoMassa",
+    "dataCadastro": "17/8/2025",
+    "email": "samuel.pereir.2012@gmail.com",
+    "saldoPontos": 0
+  },
+  {
+    "id": "ms6gsk1plyi",
+    "classificacao": "ZAP",
+    "updatedAt": "2026-08-17T12:45:37.454Z",
+    "sourceType": "ImportacaoMassa",
+    "saldoPontos": 0,
+    "nome": "Dias",
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: rco42pf2se.",
+        "date": "2026-08-17T12:45:37.454Z",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "date": "05/01/2026",
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Fazer Parceria"
+      },
+      {
+        "canal": "GMAIL",
+        "date": "05/01/2026",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "canal": "PDV",
+        "date": "05/01/2026",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp"
+      }
+    ],
+    "email": "diasevangivaldo373@gmail.com",
+    "canais": [
+      "WHATSAPP",
+      "WhatsApp",
+      "PDV"
+    ],
+    "assuntoWhatsApp": "Fazer Parceria",
+    "dataCadastro": "05/01/2026",
+    "valorTotalConsumo": 0,
+    "status": "INATIVO",
+    "valorTotalGasto": 0,
+    "vouchers": [],
+    "cpf": "",
+    "tags": [
+      "ZAP",
+      "MEMBRO",
+      "INATIVO"
+    ],
+    "observacoes": "SITE Whatsapp",
+    "whatsapp": "5574981164004",
+    "documento": "",
+    "sobrenome": "",
+    "pontos": 0
+  },
+  {
+    "id": "mw6sxfi2kfc",
+    "email": "gigho@glail.com",
+    "nome": "Geo",
+    "sourceType": "ImportacaoMassa",
+    "pontos": 0,
+    "cpf": "",
+    "documento": "",
+    "dataCadastro": "03/01/2026",
+    "sobrenome": "Zap",
+    "saldoPontos": 0,
+    "whatsapp": "5561996060259",
+    "vouchers": [],
+    "tags": [
+      "ZAP",
+      "INATIVO",
+      "MEMBRO"
+    ],
+    "updatedAt": "2026-08-17T12:45:37.456Z",
+    "status": "INATIVO",
+    "classificacao": "ZAP",
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: yup26ny4h9.",
+        "date": "2026-08-17T12:45:37.456Z",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV",
+        "date": "03/01/2026"
+      },
+      {
+        "canal": "GMAIL",
+        "date": "03/01/2026",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "date": "03/01/2026",
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Fazer Parceria"
+      }
+    ],
+    "valorTotalGasto": 0,
+    "observacoes": "SITE Whatsapp",
+    "canais": [
+      "PDV",
+      "WHATSAPP"
+    ],
+    "valorTotalConsumo": 0
+  },
+  {
+    "id": "nqqvxxywjcc",
+    "valorTotalGasto": 0,
+    "nome": "Levi",
+    "canais": [
+      "WHATSAPP",
+      "LOCAÇÃO",
+      "Locação",
+      "PDV"
+    ],
+    "cpf": "",
+    "status": "INATIVO",
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:37.461Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: zb0dqcb11el."
+      },
+      {
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Locação do Clube",
+        "date": "01/02/2026"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "date": "01/02/2026",
+        "canal": "GMAIL"
+      },
+      {
+        "date": "01/02/2026",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV"
+      }
+    ],
+    "observacoes": "SITE Whatsapp",
+    "updatedAt": "2026-08-17T12:45:37.461Z",
+    "vouchers": [],
+    "tags": [
+      "ZAP",
+      "LOC",
+      "MEMBRO",
+      "INATIVO"
+    ],
+    "whatsapp": "5585994485469",
+    "dataCadastro": "01/02/2026",
+    "sobrenome": "",
+    "documento": "",
+    "assuntoWhatsApp": "Locação do Clube",
+    "email": "markuslevu@gmail.com",
+    "saldoPontos": 0,
+    "classificacao": "ZAP",
+    "pontos": 0,
+    "valorTotalConsumo": 0,
+    "sourceType": "ImportacaoMassa"
+  },
+  {
+    "id": "ny0njgbrm9",
+    "updatedAt": "2026-08-17T12:45:37.462Z",
+    "pontos": 0,
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:37.462Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: s2sxjo9xkj."
+      },
+      {
+        "date": "20/12/2024",
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: Whatsapp"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "canal": "GMAIL",
+        "date": "20/12/2024"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro",
+        "canal": "PDV",
+        "date": "10/12/2024"
+      }
+    ],
+    "nome": "Alfredo",
+    "dataCadastro": "20/12/2024",
+    "observacoes": "ZAP Grupos",
+    "whatsapp": "5511999822148",
+    "classificacao": "ZAP",
+    "vouchers": [],
+    "valorTotalConsumo": 0,
+    "saldoPontos": 0,
+    "status": "INATIVO",
+    "cpf": "",
+    "tags": [
+      "ZAP",
+      "INATIVO",
+      "MEMBROS"
+    ],
+    "documento": "",
+    "valorTotalGasto": 0,
+    "sobrenome": "Paim",
+    "email": "jun.ju@hotmail.com",
+    "sourceType": "ImportacaoMassa",
+    "canais": [
+      "PDV"
+    ]
+  },
+  {
+    "id": "o7vnv80jj2m",
+    "saldoPontos": 0,
+    "status": "ATIVO",
+    "nome": "Marcio",
+    "email": "penetra@gmail.com",
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: lkta69ebyo8, qs83lypq5c, o5n6juwij2m.",
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:37.445Z"
+      },
+      {
+        "date": "2026-07-31T21:31:15.086Z",
+        "canal": "PDV",
+        "description": "Abertura de armário no PDV (Novatos). Ingresso: balcao"
+      },
+      {
+        "canal": "PDV",
+        "date": "2026-07-26T21:18:09.060Z",
+        "description": "Abertura de armário no PDV (Hard Play). Ingresso: vip"
+      },
+      {
+        "date": "2026-07-25T21:10:43.406Z",
+        "description": "Abertura de armário no PDV (Scat Raw). Ingresso: balcao",
+        "canal": "PDV"
+      },
+      {
+        "date": "2026-07-25T21:10:37.691Z",
+        "description": "Cadastro rápido efetuado no caixa do PDV.",
+        "canal": "PDV"
+      },
+      {
+        "date": "2026-07-18T21:46:42.806Z",
+        "canal": "PDV",
+        "description": "Abertura de armário no PDV (Fisting Night). Ingresso: balcao"
+      },
+      {
+        "canal": "PDV",
+        "date": "2026-07-16T22:43:58.542Z",
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: balcao"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Voucher",
+        "date": "25/05/2024",
+        "canal": "PDV"
+      },
+      {
+        "date": "25/05/2024",
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: balcao",
+        "date": "2026-07-09T23:02:07.963Z",
+        "canal": "PDV"
+      },
+      {
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: balcao",
+        "date": "2026-07-09T22:14:42.846Z",
+        "canal": "PDV"
+      },
+      {
+        "description": "Abertura de armário no PDV (Stank Gear). Ingresso: balcao",
+        "date": "2026-07-02T21:58:10.398Z",
+        "canal": "PDV"
+      },
+      {
+        "date": "2026-07-02T21:58:05.968Z",
+        "description": "Cadastro rápido efetuado no caixa do PDV.",
+        "canal": "PDV"
+      },
+      {
+        "description": "Abertura de armário no PDV (Caixa). Ingresso: balcao",
+        "date": "2026-06-25T21:39:53.919Z",
+        "canal": "PDV"
+      },
+      {
+        "date": "03/09/2024",
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro"
+      },
+      {
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail.",
+        "date": "03/09/2024"
+      },
+      {
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: SITE Ingresso",
+        "date": "11/05/2024"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: BALCAO Cadastro",
+        "canal": "PDV",
+        "date": "22/11/2025"
+      }
+    ],
+    "classificacao": "SCAT",
+    "updatedAt": "2026-08-29T22:24:18.240Z",
+    "cpf": "",
+    "points": 90,
+    "valorTotalConsumo": 526,
+    "canais": [
+      "PDV",
+      "Voucher",
+      "Balcão (pdv)"
+    ],
+    "sourceType": "ImportacaoMassa",
+    "whatsapp": "5511967552130",
+    "tags": [
+      "NEW",
+      "SCAT",
+      "BALCÃO",
+      "FRQ",
+      "FIST",
+      "BDSM",
+      "MEMBROS",
+      "SITE",
+      "INATIVO"
+    ],
+    "sobrenome": "Giacomazzi",
+    "valorTotalGasto": 530,
+    "documento": "",
+    "vouchers": [],
+    "dataCadastro": "25/05/2024",
+    "pontos": 0,
+    "observacoes": "SITE Voucher"
+  },
+  {
+    "id": "oa3sjhucdd",
+    "canais": [
+      "PDV"
+    ],
+    "cpf": "",
+    "valorTotalGasto": 0,
+    "classificacao": "FRQ",
+    "saldoPontos": 0,
+    "status": "INATIVO",
+    "documento": "",
+    "tags": [
+      "MEMBROS",
+      "INATIVO",
+      "SITE"
+    ],
+    "sobrenome": "Araujo",
+    "dataCadastro": "03/08/2024",
+    "valorTotalConsumo": 0,
+    "updatedAt": "2026-08-17T12:45:37.465Z",
+    "email": "pedro_tancini@gmail.com",
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:37.465Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: r9ap24ssri."
+      },
+      {
+        "date": "03/08/2024",
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro",
+        "canal": "PDV"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "canal": "GMAIL",
+        "date": "03/08/2024"
+      },
+      {
+        "canal": "PDV",
+        "date": "27/04/2024",
+        "description": "Importado via Planilha PDV. Obs: SITE Ingresso"
+      }
+    ],
+    "nome": "Ade",
+    "vouchers": [],
+    "sourceType": "ImportacaoMassa",
+    "pontos": 0,
+    "observacoes": "SITE Cadastro",
+    "whatsapp": "5511918551825"
+  },
+  {
+    "id": "ogodzuhy67j",
+    "sobrenome": "Ilhermeyago",
+    "assuntoWhatsApp": "Dúvidas Gerais",
+    "documento": "",
+    "status": "INATIVO",
+    "saldoPontos": 0,
+    "valorTotalConsumo": 0,
+    "cpf": "",
+    "email": "guiilhermeyago@yahoo.com",
+    "canais": [
+      "WHATSAPP",
+      "WhatsApp",
+      "PDV"
+    ],
+    "nome": "Gui",
+    "dataCadastro": "1/10/2025",
+    "whatsapp": "5511933254150",
+    "pontos": 0,
+    "vouchers": [],
+    "valorTotalGasto": 0,
+    "sourceType": "ImportacaoMassa",
+    "classificacao": "ZAP",
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:37.466Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: tz893c22ih."
+      },
+      {
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais",
+        "date": "1/10/2025"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "date": "1/10/2025",
+        "canal": "GMAIL"
+      },
+      {
+        "date": "1/10/2025",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV"
+      }
+    ],
+    "tags": [
+      "ZAP",
+      "MEMBRO",
+      "INATIVO"
+    ],
+    "updatedAt": "2026-08-17T12:45:37.466Z",
+    "observacoes": "SITE Whatsapp"
+  },
+  {
+    "id": "osm3j8wej4g",
+    "email": "nd@gmail.com",
+    "canais": [
+      "PDV",
+      "WHATSAPP"
+    ],
+    "valorTotalGasto": 0,
+    "observacoes": "SITE Whatsapp",
+    "nome": "Douglas",
+    "vouchers": [],
+    "status": "ATIVO",
+    "whatsapp": "5511975297490",
+    "cpf": "",
+    "historico": [
+      {
+        "date": "2026-08-17T12:45:37.468Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: oyo4erggj8.",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "date": "09/03/2026"
+      },
+      {
+        "date": "09/03/2026",
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "canal": "WHATSAPP",
+        "date": "09/03/2026",
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais"
+      }
+    ],
+    "updatedAt": "2026-08-17T12:45:37.468Z",
+    "sourceType": "ImportacaoMassa",
+    "classificacao": "ZAP",
+    "tags": [
+      "ZAP",
+      "ATIVO",
+      "MEMBRO"
+    ],
+    "sobrenome": "Zap",
+    "dataCadastro": "09/03/2026",
+    "documento": "",
+    "saldoPontos": 0,
+    "valorTotalConsumo": 0,
+    "pontos": 0
+  },
+  {
+    "id": "p4ymwojpxp",
+    "tags": [
+      "SITE",
+      "INATIVO",
+      "FIST"
+    ],
+    "status": "INATIVO",
+    "valorTotalGasto": 60,
+    "whatsapp": "",
+    "vouchers": [],
+    "cpf": "",
+    "sobrenome": "Marcorio",
+    "canais": [
+      "PDV",
+      "Ingressos",
+      "INGRESSOS"
+    ],
+    "observacoes": "SITE Ingresso",
+    "documento": "",
+    "sourceType": "ImportacaoMassa",
+    "pontos": 0,
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: r08v2udj1g.",
+        "date": "2026-08-17T12:45:37.469Z",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Ingresso",
+        "date": "19/04/2025",
+        "canal": "PDV"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "canal": "GMAIL",
+        "date": "19/04/2025"
+      },
+      {
+        "date": "19/04/2025",
+        "canal": "INGRESSOS",
+        "description": "Compra Ingresso: FISTING NIGHT [SÁBADO] (R$ 60)"
+      }
+    ],
+    "updatedAt": "2026-08-17T12:45:37.469Z",
+    "nome": "Wilson",
+    "email": "spicom83@gmail.com.br",
+    "saldoPontos": 0,
+    "valorTotalConsumo": 0,
+    "classificacao": "FIST",
+    "dataCadastro": "19/04/2025"
+  },
+  {
+    "id": "pesrfss8yp",
+    "whatsapp": "5511976988119",
+    "valorTotalGasto": 0,
+    "vouchers": [],
+    "dataCadastro": "4/10/2025",
+    "status": "INATIVO",
+    "tags": [
+      "ZAP",
+      "MEMBRO",
+      "INATIVO"
+    ],
+    "sobrenome": "",
+    "cpf": "",
+    "documento": "",
+    "canais": [
+      "WHATSAPP",
+      "WhatsApp",
+      "PDV"
+    ],
+    "email": "andreo@gmail.com",
+    "saldoPontos": 0,
+    "historico": [
+      {
+        "date": "2026-08-17T12:45:37.471Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: u6hq6u4ch5g.",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais",
+        "date": "4/10/2025",
+        "canal": "WHATSAPP"
+      },
+      {
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail.",
+        "date": "4/10/2025"
+      },
+      {
+        "date": "4/10/2025",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV"
+      }
+    ],
+    "classificacao": "ZAP",
+    "pontos": 0,
+    "updatedAt": "2026-08-17T12:45:37.471Z",
+    "sourceType": "ImportacaoMassa",
+    "assuntoWhatsApp": "Dúvidas Gerais",
+    "observacoes": "SITE Whatsapp",
+    "nome": "Andre",
+    "valorTotalConsumo": 0
+  },
+  {
+    "id": "r0v822015ed",
+    "valorTotalConsumo": 0,
+    "sobrenome": "",
+    "documento": "",
+    "email": "o_quim99@yahoo.com",
+    "observacoes": "SITE Whatsapp",
+    "vouchers": [],
+    "assuntoWhatsApp": "Sobre os Eventos",
+    "whatsapp": "5511950511381",
+    "pontos": 0,
+    "tags": [
+      "ZAP",
+      "MEMBRO",
+      "INATIVO"
+    ],
+    "dataCadastro": "27/02/2025",
+    "canais": [
+      "WHATSAPP",
+      "WhatsApp",
+      "PDV"
+    ],
+    "classificacao": "ZAP",
+    "saldoPontos": 0,
+    "cpf": "",
+    "status": "INATIVO",
+    "nome": "Carlos",
+    "sourceType": "ImportacaoMassa",
+    "historico": [
+      {
+        "date": "2026-08-17T12:45:38.593Z",
+        "canal": "SISTEMA_CRM",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: t8ffiuzhfxb."
+      },
+      {
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Sobre os Eventos",
+        "date": "27/02/2025"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "date": "27/02/2025",
+        "canal": "GMAIL"
+      },
+      {
+        "date": "27/02/2025",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV"
+      }
+    ],
+    "valorTotalGasto": 0,
+    "updatedAt": "2026-08-17T12:45:38.593Z"
+  },
+  {
+    "id": "rpmeclocfi",
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:37.453Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: mnlhje2wy39."
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro",
+        "canal": "PDV",
+        "date": "04/04/2024"
+      },
+      {
+        "canal": "GMAIL",
+        "date": "04/04/2024",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Cadastro",
+        "date": "07/03/2024",
+        "canal": "PDV"
+      }
+    ],
+    "valorTotalGasto": 0,
+    "updatedAt": "2026-08-17T12:45:37.453Z",
+    "status": "INATIVO",
+    "sourceType": "ImportacaoMassa",
+    "valorTotalConsumo": 0,
+    "email": "jon.holguon17@gmail.com",
+    "saldoPontos": 0,
+    "canais": [
+      "PDV"
+    ],
+    "nome": "Guilherme",
+    "dataCadastro": "04/04/2024",
+    "observacoes": "SITE Cadastro",
+    "pontos": 0,
+    "tags": [
+      "MEMBROS",
+      "INATIVO"
+    ],
+    "cpf": "",
+    "whatsapp": "",
+    "sobrenome": "Bill",
+    "vouchers": [],
+    "classificacao": "FRQ",
+    "documento": ""
+  },
+  {
+    "id": "ru7gdk6layc",
+    "cpf": "",
+    "classificacao": "ZAP",
+    "tags": [
+      "ZAP",
+      "INATIVO",
+      "LOC",
+      "MEMBRO"
+    ],
+    "vouchers": [],
+    "valorTotalConsumo": 0,
+    "whatsapp": "5521989684663",
+    "observacoes": "SITE Whatsapp",
+    "pontos": 0,
+    "updatedAt": "2026-08-17T12:45:38.599Z",
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: v30ygosdvee.",
+        "date": "2026-08-17T12:45:38.599Z"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV",
+        "date": "19/02/2026"
+      },
+      {
+        "date": "19/02/2026",
+        "description": "Importado via Planilha Gmail.",
+        "canal": "GMAIL"
+      },
+      {
+        "date": "19/02/2026",
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Locação do Clube"
+      }
+    ],
+    "valorTotalGasto": 0,
+    "nome": "Daniel",
+    "documento": "",
+    "sourceType": "ImportacaoMassa",
+    "dataCadastro": "19/02/2026",
+    "sobrenome": "Medeiros Apolinario",
+    "canais": [
+      "PDV",
+      "WHATSAPP",
+      "LOCAÇÃO"
+    ],
+    "email": "danielapolloh869@icloud.com",
+    "status": "INATIVO",
+    "saldoPontos": 0
+  },
+  {
+    "id": "tjhbi98hzd",
+    "classificacao": "ZAP",
+    "nome": "Matheus",
+    "vouchers": [],
+    "pontos": 0,
+    "whatsapp": "5547988982871",
+    "email": "matheustoledodecampos@gmail.com",
+    "sobrenome": "Toledodecampos",
+    "sourceType": "ImportacaoMassa",
+    "observacoes": "SITE Whatsapp",
+    "documento": "",
+    "valorTotalConsumo": 0,
+    "historico": [
+      {
+        "date": "2026-08-17T12:45:38.607Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: vc5aestm6j.",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "canal": "PDV",
+        "date": "21/01/2026"
+      },
+      {
+        "description": "Importado via Planilha Gmail.",
+        "canal": "GMAIL",
+        "date": "21/01/2026"
+      },
+      {
+        "date": "21/01/2026",
+        "canal": "WHATSAPP",
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais"
+      }
+    ],
+    "canais": [
+      "PDV",
+      "WHATSAPP"
+    ],
+    "dataCadastro": "21/01/2026",
+    "cpf": "",
+    "tags": [
+      "ZAP",
+      "INATIVO",
+      "MEMBRO"
+    ],
+    "updatedAt": "2026-08-17T12:45:38.607Z",
+    "saldoPontos": 0,
+    "valorTotalGasto": 0,
+    "status": "INATIVO"
+  },
+  {
+    "id": "tjjjezhycq",
+    "valorTotalConsumo": 0,
+    "sourceType": "ImportacaoMassa",
+    "nome": "Nando",
+    "sobrenome": "Henmrique",
+    "status": "INATIVO",
+    "documento": "",
+    "saldoPontos": 0,
+    "assuntoWhatsApp": "Dúvidas Gerais",
+    "canais": [
+      "WHATSAPP",
+      "WhatsApp",
+      "PDV"
+    ],
+    "valorTotalGasto": 0,
+    "dataCadastro": "18/02/2026",
+    "pontos": 0,
+    "observacoes": "SITE Whatsapp",
+    "whatsapp": "5524999420621",
+    "tags": [
+      "ZAP",
+      "MEMBRO",
+      "INATIVO"
+    ],
+    "vouchers": [],
+    "cpf": "",
+    "email": "fe-henmrique@hotmail.com",
+    "classificacao": "ZAP",
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: tmsqv0q5hv.",
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:38.607Z"
+      },
+      {
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais",
+        "date": "18/02/2026",
+        "canal": "WHATSAPP"
+      },
+      {
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail.",
+        "date": "18/02/2026"
+      },
+      {
+        "canal": "PDV",
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "date": "18/02/2026"
+      }
+    ],
+    "updatedAt": "2026-08-17T12:45:38.607Z"
+  },
+  {
+    "id": "tlugtnz557b",
+    "nome": "Leonardo",
+    "cpf": "",
+    "eventoNome": "VALE TUDO [TERÇA]",
+    "documento": "",
+    "sobrenome": "Lima",
+    "dataCadastro": "12/08/2025",
+    "canais": [
+      "INGRESSOS",
+      "Ingressos",
+      "PDV"
+    ],
+    "sourceType": "ImportacaoMassa",
+    "status": "INATIVO",
+    "observacoes": "SITE Ingresso",
+    "valorTotalGasto": 50,
+    "valorTotalConsumo": 0,
+    "tags": [
+      "SITE",
+      "INATIVO"
+    ],
+    "saldoPontos": 0,
+    "pontos": 0,
+    "email": "leomrlima@gmail.com",
+    "eventoData": "12/08/2025",
+    "updatedAt": "2026-08-17T12:45:38.607Z",
+    "vouchers": [],
+    "whatsapp": "5519997291011",
+    "historico": [
+      {
+        "canal": "SISTEMA_CRM",
+        "date": "2026-08-17T12:45:38.607Z",
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: uv7yv0kotwa."
+      },
+      {
+        "date": "12/08/2025",
+        "description": "Compra Ingresso: VALE TUDO [TERÇA] (R$ 50)",
+        "canal": "INGRESSOS"
+      },
+      {
+        "canal": "GMAIL",
+        "date": "12/08/2025",
+        "description": "Importado via Planilha Gmail."
+      },
+      {
+        "canal": "PDV",
+        "date": "12/08/2025",
+        "description": "Importado via Planilha PDV. Obs: SITE Ingresso"
+      }
+    ],
+    "classificacao": "FRQ"
+  },
+  {
+    "id": "v697v4yj7ci",
+    "valorTotalConsumo": 0,
+    "saldoPontos": 0,
+    "classificacao": "ZAP",
+    "status": "INATIVO",
+    "canais": [
+      "PDV",
+      "WHATSAPP"
+    ],
+    "whatsapp": "5537998709120",
+    "vouchers": [],
+    "tags": [
+      "ZAP",
+      "INATIVO",
+      "MEMBRO"
+    ],
+    "historico": [
+      {
+        "description": "Cadastro mesclado automaticamente. Histórico de compras e pontuação combinados dos perfis anteriores: vvclud22t4p.",
+        "date": "2026-08-17T12:45:38.613Z",
+        "canal": "SISTEMA_CRM"
+      },
+      {
+        "description": "Importado via Planilha PDV. Obs: SITE Whatsapp",
+        "date": "9/8/2025",
+        "canal": "PDV"
+      },
+      {
+        "canal": "GMAIL",
+        "description": "Importado via Planilha Gmail.",
+        "date": "9/8/2025"
+      },
+      {
+        "description": "Importado via Planilha WhatsApp. Assunto: Dúvidas Gerais",
+        "canal": "WHATSAPP",
+        "date": "9/8/2025"
+      }
+    ],
+    "valorTotalGasto": 0,
+    "sourceType": "ImportacaoMassa",
+    "updatedAt": "2026-08-17T12:45:38.613Z",
+    "observacoes": "SITE Whatsapp",
+    "pontos": 0,
+    "email": "pedroasi7@gmail.com",
+    "sobrenome": "Asi",
+    "documento": "",
+    "dataCadastro": "9/8/2025",
+    "cpf": "",
+    "nome": "Pedro"
+  },
+  {
+    "id": "yPUQvknqW61PjvDDyM9k",
+    "createdAt": "2026-08-21T22:25:15.514Z",
+    "tags": [
+      "ATIVO",
+      "MEMBRO",
+      "INGRESSOS",
+      "SITE",
+      "LEATHER",
+      "CLIENTE"
+    ],
+    "valorTotalGasto": 63,
+    "codigoVoucher": "RG260821-395E",
+    "sobrenome": "Cardoso De França",
+    "documento": "39507792805",
+    "status": "Ativo",
+    "whatsapp": "11996230427",
+    "nome": "Eric Renan",
+    "email": "silverthechoixe@gmail.com",
+    "historico": [
+      {
+        "date": "2026-08-21T22:25:46.346Z",
+        "canal": "Ingressos",
+        "description": "Ingresso Aprovado via Site: Antecipado: All Leather (RG260821-395E)"
+      },
+      {
+        "date": "2026-08-21T22:25:15.514Z",
+        "canal": "Ingressos",
+        "description": "Ingresso Pendente via Site: Antecipado: All Leather (RG260821-395E)"
+      }
+    ],
+    "eventoNome": "Antecipado: All Leather",
+    "updatedAt": "2026-08-21T22:25:46.346Z",
+    "canais": [
+      "Ingressos"
+    ]
+  }
+]
