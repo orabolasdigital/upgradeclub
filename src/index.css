@@ -1919,3 +1919,12 @@ button.pdv-cat-btn-active svg polyline {
   fill: #ffffff !important;
   color: #ffffff !important;
 }
+
+
+/* Logo do WhatsApp branco puro no botão flutuante verde */
+#wpp-btn-open-desktop svg,
+#wpp-btn-open-desktop svg path,
+#wpp-btn-open-desktop svg circle {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}

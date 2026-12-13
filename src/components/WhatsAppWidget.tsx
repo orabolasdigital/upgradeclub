@@ -605,7 +605,7 @@ export function WhatsAppWidget() {
             title="Falar no WhatsApp"
             aria-label="Abrir atendimento no WhatsApp"
           >
-            <WhatsappLogo size={32} weight="fill" />
+            <WhatsappLogo size={32} weight="fill" className="no-icon-grad text-white" data-icon-keep="true" />
           </motion.button>
         )}
       </AnimatePresence>
