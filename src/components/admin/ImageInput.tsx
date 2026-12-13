@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Upload, Image as ImageIcon, Link as LinkIcon, Check, Loader2, X } from 'lucide-react';
-import { storage, db } from '../../lib/firebase';
+import { storage, db } from '../../lib/pdvDb';
 import { ref as storageRef, uploadString, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, getDocs, query, orderBy } from 'firebase/firestore';
 

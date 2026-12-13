@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Plus, Trash, FloppyDisk, LockKey, Users, UserList, Archive, CheckCircle } from '@phosphor-icons/react';
 import { doc, getDoc, setDoc, getDocs, query, collection, deleteDoc, writeBatch, deleteField } from 'firebase/firestore';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { PDVProdutosConsolidado } from './PDVProdutosConsolidado';
 import { PDVDrive } from './PDVDrive';
 import { formatPhone } from '../../../utils/formValidation';

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Plus, Trash, CheckCircle, FloppyDisk, Pencil, Copy, Tag, Percent } from '@phosphor-icons/react';
 import { doc, getDoc, setDoc, getDocs, query, collection } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { Table, Thead, Tbody, Tr, Th, Td } from '../ui/Table';
 import { Button } from '../ui/Button';
 import { AdminHeader } from './ui/AdminHeader';

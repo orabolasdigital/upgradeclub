@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Door, Package, LockKey, Backpack, Wind, Plus, Trash, MagnifyingGlass, X, Gear, IdentificationCard, WhatsappLogo, EnvelopeSimple, Warning, CheckCircle, ClockCountdown, Receipt, ArrowsLeftRight } from '@phosphor-icons/react';
 import { collection, doc, getDocs, getDoc, setDoc, query, where, updateDoc, writeBatch, onSnapshot, addDoc } from 'firebase/firestore';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { PDVCrmSearchModal } from './PDVCrmSearchModal';
 import { registrarAuditoria } from '../utils/auditoria';
 import { isVipVitalicio } from '../../../utils/crm';

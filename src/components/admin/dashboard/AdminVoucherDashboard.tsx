@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { collection, query, getDocs, where } from 'firebase/firestore';
 
 type Period = 'Hoje' | 'Ontem' | 'Esta semana' | 'Últimos 7 dias' | 'Este mês' | 'Últimos 30 dias' | 'Últimos 90 dias' | 'Últimos 12 meses' | 'Personalizado';

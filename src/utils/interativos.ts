@@ -23,8 +23,43 @@ export interface Interativo {
   ativo?: boolean;
   status?: InterativoStatus;
   origem?: 'admin' | 'inscricao_site';
+  categorias?: string[];
+  papeis?: string[];
+  tipo?: string;
+  funcao?: string;
+  isDj?: boolean;
+  isInterativo?: boolean;
   createdAt?: string | number;
   updatedAt?: string | number;
+}
+
+export function getInterativoRoles(person?: Partial<Interativo> | null): { isDj: boolean; isInterativo: boolean } {
+  if (!person) return { isDj: false, isInterativo: true };
+  const rawList = [
+    ...(Array.isArray(person.categorias) ? person.categorias : []),
+    ...(Array.isArray(person.papeis) ? person.papeis : []),
+    person.tipo || '',
+    person.funcao || '',
+  ]
+    .map((v) => String(v || '').toLowerCase().trim())
+    .filter(Boolean);
+
+  const hasDjWord = (val: string) => /\bdj\b|\bdjs\b|residente\s*dj/i.test(val);
+  const hasInterativoWord = (val: string) => /\binterativo\b|\binterativos\b|upgrade\s*boy/i.test(val);
+
+  const isDj =
+    person.isDj === true ||
+    rawList.some(hasDjWord) ||
+    /\bdj\b/i.test(person.apelido || '') ||
+    /\bdj\b/i.test(person.fetichesHashtags || '');
+
+  const explicitInterativo =
+    person.isInterativo === true ||
+    rawList.some(hasInterativoWord);
+
+  // Se não foi marcado exclusivamente como DJ, também aparece em Interativos
+  const isInterativo = explicitInterativo || !isDj || rawList.length === 0;
+  return { isDj, isInterativo };
 }
 
 export function isInterativoPublished(person?: Interativo | null): boolean {
@@ -352,8 +387,43 @@ export function resolveLinkedInterativos(
     .filter((item): item is Interativo => isInterativoPublished(item));
 }
 
-export function getInterativoPhotoUrl(person: Pick<Interativo, 'fotoUrl'>): string {
+export const LEGACY_OPAQUE_DJ_URLS: string[] = [];
+
+export const DJ_ID_TO_ASSET: Record<string, string> = {};
+
+function matchesWordBoundary(haystack: string, keyword: string): boolean {
+  const cleanKey = keyword.trim();
+  if (cleanKey.length < 3) return false;
+  const escaped = cleanKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(haystack);
+}
+
+export function getInterativoPhotoUrl(
+  person: Pick<Interativo, 'fotoUrl'> & Partial<Pick<Interativo, 'id' | 'nome' | 'apelido' | 'instagram' | 'twitter'>>
+): string {
   const raw = (person.fotoUrl || '').trim();
-  if (!raw) return BRAND_LOGOS.squareColor;
-  return sanitizeImageUrl(raw);
+  const isLegacyOpaque =
+    Boolean(raw) &&
+    LEGACY_OPAQUE_DJ_URLS.some((legacyUrl) => raw.toLowerCase().includes(legacyUrl.toLowerCase()));
+
+  if (raw && !isLegacyOpaque) {
+    return sanitizeImageUrl(raw);
+  }
+
+  if (person.id && DJ_ID_TO_ASSET[person.id]) {
+    return DJ_ID_TO_ASSET[person.id];
+  }
+
+  const searchText = [person.apelido, person.nome, person.instagram, person.twitter]
+    .filter(Boolean)
+    .join(' ');
+  if (searchText) {
+    for (const [assetKey, assetPath] of Object.entries(DJ_ID_TO_ASSET)) {
+      if (matchesWordBoundary(searchText, assetKey)) {
+        return assetPath;
+      }
+    }
+  }
+
+  return BRAND_LOGOS.squareColor;
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db, auth } from '../../../lib/firebase';
+import { db, auth } from '../../../lib/pdvDb';
 import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 
 export function AutomationsSettings() {

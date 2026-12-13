@@ -3320,6 +3320,7 @@ app.get("/api/diagnostico/events", async (req, res) => {
     
     res.json({
       success: true,
+      usingAdminSdk: !isWrappedClient,
       env: {
         projectIdExists: !!projectId,
         clientEmailExists: !!clientEmail,
@@ -3335,12 +3336,75 @@ app.get("/api/diagnostico/events", async (req, res) => {
   } catch (e: any) {
     res.status(500).json({
       success: false,
+      usingAdminSdk: false,
       error: e.message,
       stack: e.stack,
       env: {
         projectIdExists: !!process.env.FIREBASE_PROJECT_ID,
         clientEmailExists: !!process.env.FIREBASE_CLIENT_EMAIL,
         privateKeyExists: !!process.env.FIREBASE_PRIVATE_KEY
+      }
+    });
+  }
+});
+
+app.get("/api/admin/diag-firebase", async (req, res) => {
+  try {
+    const projectId = process.env.FIREBASE_PROJECT_ID || "upgradeclub-cloud";
+    const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+    const privateKey = process.env.FIREBASE_PRIVATE_KEY;
+
+    const admin = await getFirebaseAdmin();
+    const db = await getFirestoreDB(admin);
+    const isWrappedClient = Boolean(db && db.constructor && db.constructor.name === 'ClientDbAsAdmin');
+    const usingAdminSdk = !isWrappedClient;
+
+    const targetCollections = [
+      "events",
+      "comandas",
+      "caixas_fechados",
+      "pdv_produtos",
+      "pdv_metricas",
+      "promocoes",
+      "interativos",
+      "event_interativos",
+      "clientes_crm",
+      "admin_config"
+    ];
+
+    const collections: Record<string, number | string> = {};
+    for (const colName of targetCollections) {
+      try {
+        const snap = await db.collection(colName).get();
+        collections[colName] = snap.size ?? snap.docs?.length ?? 0;
+      } catch (colErr: any) {
+        collections[colName] = `error: ${colErr?.message || colErr}`;
+      }
+    }
+
+    res.json({
+      success: true,
+      usingAdminSdk,
+      projectId,
+      databaseId: process.env.FIREBASE_DATABASE_ID || "(default)",
+      env: {
+        FIREBASE_PROJECT_ID: !!process.env.FIREBASE_PROJECT_ID,
+        FIREBASE_CLIENT_EMAIL: !!clientEmail,
+        FIREBASE_PRIVATE_KEY: !!privateKey,
+        privateKeyHasNewlines: Boolean(privateKey && (privateKey.includes('\\n') || privateKey.includes('\n'))),
+        isWrappedClient
+      },
+      collections
+    });
+  } catch (e: any) {
+    res.status(500).json({
+      success: false,
+      usingAdminSdk: false,
+      error: e?.message || String(e),
+      env: {
+        FIREBASE_PROJECT_ID: !!process.env.FIREBASE_PROJECT_ID,
+        FIREBASE_CLIENT_EMAIL: !!process.env.FIREBASE_CLIENT_EMAIL,
+        FIREBASE_PRIVATE_KEY: !!process.env.FIREBASE_PRIVATE_KEY
       }
     });
   }

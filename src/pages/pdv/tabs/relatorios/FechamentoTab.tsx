@@ -11,7 +11,7 @@ import {
   generateFechamentoExcel,
 } from "../../../../lib/fechamentoExport";
 import { doc, updateDoc } from "firebase/firestore";
-import { db } from "../../../../lib/firebase";
+import { db } from "../../../../lib/pdvDb";
 
 import { parseDateAny } from '../../../../utils/dateUtils';
 

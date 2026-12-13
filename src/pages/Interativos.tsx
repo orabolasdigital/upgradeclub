@@ -7,6 +7,7 @@ import {
   Interativo,
   InterativoPosicao,
   isInterativoPublished,
+  getInterativoRoles,
   getInterativoPhotoUrl,
   getSafeExternalUrl,
   extractSocialHandle,
@@ -30,6 +31,7 @@ import {
 } from '@phosphor-icons/react';
 
 type PosicaoFilter = 'Todos' | 'Ativo' | 'Passivo' | 'Versátil';
+type RoleTab = 'Todos' | 'DJs' | 'Interativos';
 
 interface ApplicationFormState {
   nome: string;
@@ -66,6 +68,7 @@ export function Interativos() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [posicaoFilter, setPosicaoFilter] = useState<PosicaoFilter>('Todos');
+  const [roleTab, setRoleTab] = useState<RoleTab>('Todos');
 
   // Ficha completa modal
   const [selectedPerson, setSelectedPerson] = useState<Interativo | null>(null);
@@ -105,6 +108,9 @@ export function Interativos() {
   const filteredInterativos = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     return interativos.filter((person) => {
+      const roles = getInterativoRoles(person);
+      if (roleTab === 'DJs' && !roles.isDj) return false;
+      if (roleTab === 'Interativos' && !roles.isInterativo) return false;
       if (posicaoFilter !== 'Todos' && (person.posicao || '') !== posicaoFilter) {
         return false;
       }
@@ -123,7 +129,7 @@ export function Interativos() {
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [interativos, searchTerm, posicaoFilter]);
+  }, [interativos, searchTerm, posicaoFilter, roleTab]);
 
   const parsedFormTags = useMemo(
     () => parseFetichesHashtags(formData.fetichesHashtags),
@@ -192,34 +198,20 @@ export function Interativos() {
       <div className="w-full max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16 flex flex-col items-center">
         <PromoBannerRenderer page="interativos" position="top" />
 
-        {/* CABEÇALHO */}
-        <div className="text-center max-w-3xl mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#02040a] border border-[#3b4cff]/40 text-[#9eb0dc] font-oswald text-xs uppercase tracking-widest mb-4">
-            <UsersThree size={16} weight="bold" className="text-[#3b4cff]" />
-            <span>Casting Oficial</span>
-          </div>
-          <h1 className="font-alfa text-4xl sm:text-5xl md:text-6xl text-[#3b4cff] uppercase tracking-[0.04em] leading-none mb-4">
-            INTERATIVOS
-          </h1>
-          <p className="font-barlow text-gray-300 text-sm md:text-base leading-relaxed">
-            Conheça os interativos que integram o casting oficial das nossas noites temáticas. Clique em cada ficha para ver perfil completo, fetiches e redes sociais.
-          </p>
-        </div>
-
-        {/* BANNER DE INSCRIÇÃO PARA NOVOS INTERATIVOS */}
-        <section className="w-full mb-12 md:mb-14">
+        {/* BANNER PRINCIPAL DE INSCRIÇÃO (DJ + INTERATIVO) */}
+        <section className="w-full mb-10 md:mb-12">
           <div className="neon-box relative overflow-hidden p-6 sm:p-8 md:p-10">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-8 relative z-10">
               <div className="flex-1 space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#d10a0a] text-white font-oswald text-[11px] font-bold uppercase tracking-widest">
                   <Sparkle size={14} weight="fill" />
-                  <span>Casting Aberto • Avaliação Interna</span>
+                  <span>Inscrições Abertas • DJ & Interativo</span>
                 </div>
-                <h2 className="font-alfa text-2xl sm:text-3xl md:text-4xl text-[#3b4cff] uppercase tracking-[0.04em] leading-tight">
-                  QUER SER UM INTERATIVO NAS NOSSAS NOITES?
-                </h2>
+                <h1 className="font-alfa text-2xl sm:text-3xl md:text-4xl text-[#3b4cff] uppercase tracking-[0.04em] leading-tight">
+                  QUER SER DJ OU INTERATIVO NAS NOSSAS NOITES?
+                </h1>
                 <p className="font-barlow text-gray-300 text-sm md:text-[15px] leading-relaxed max-w-2xl">
-                  Envie seus dados, foto, fetiches e redes sociais através da ficha de inscrição. Nosso time avalia cada perfil internamente e, após a aprovação, sua ficha é publicada aqui no site e fica disponível para escalação nos eventos.
+                  Envie seus dados, foto, estilo ou fetiches e redes sociais através da ficha de inscrição. Nosso time avalia cada perfil internamente para atuar como DJ residente/convidado, Interativo ou ambos nos eventos do clube.
                 </p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-oswald uppercase tracking-wider text-[#9eb0dc]">
                   <span className="inline-flex items-center gap-1.5">
@@ -244,6 +236,29 @@ export function Interativos() {
                 </button>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ABAS DE CATEGORIA (TODOS / DJS / INTERATIVOS) */}
+        <section className="w-full mb-6">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {(['Todos', 'DJs', 'Interativos'] as RoleTab[]).map((tab) => {
+              const isActive = roleTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setRoleTab(tab)}
+                  className={`px-5 py-2.5 rounded-[10px] font-oswald text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#d10a0a] text-white'
+                      : 'neon-btn-outline text-gray-200 hover:text-white'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
           </div>
         </section>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { doc, setDoc, collection, getDocs, addDoc } from 'firebase/firestore';
 import { useThemeConfig, DEFAULT_THEME, UPGRADE_CLUB_OFFICIAL_PRESET, ThemeConfig } from '../../contexts/ThemeContext';
 import { adminSave } from '../../utils/adminApi';

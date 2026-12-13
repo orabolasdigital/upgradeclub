@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { collection, query, getDocs, limit } from 'firebase/firestore';
-import { db } from '../../../../lib/firebase';
+import { db } from '../../../../lib/pdvDb';
 import { parseDateAny } from '../../../../utils/dateUtils';
 import { 
   HISTORICO_MESES, 

@@ -7,7 +7,7 @@ import { AdminHeader } from './ui/AdminHeader';
 import { AdminGuiasList } from './guias/AdminGuiasList';
 import { AdminGuiasEditor } from './guias/AdminGuiasEditor';
 import { collection, addDoc, doc, setDoc } from 'firebase/firestore';
-import { db, auth } from '../../lib/firebase';
+import { db, auth } from '../../lib/pdvDb';
 
 export function AdminGuiasConfig({ onBack }: { onBack: () => void }) {
   const [activeTab, setActiveTab] = useState<'guias' | 'clipping' | 'midias' | 'grupos'>('guias');

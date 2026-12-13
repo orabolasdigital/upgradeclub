@@ -273,7 +273,7 @@ export function PDV() {
     (async () => {
       try {
         const { doc, onSnapshot } = await import("firebase/firestore");
-        const { db } = await import("../../lib/firebase");
+        const { db } = await import("../../lib/pdvDb");
         unsubscribe = onSnapshot(doc(db, "admin_config", "pdv_caixa_atual"), (snap) => {
           if (snap.exists()) {
             const data = snap.data();
@@ -400,7 +400,7 @@ export function PDV() {
 
     try {
       const { doc, getDoc, setDoc, getDocs, collection, query, where, updateDoc } = await import('firebase/firestore');
-      const { db } = await import('../../lib/firebase');
+      const { db } = await import('../../lib/pdvDb');
       
       const obsTexto = "Fechamento automático executado pelo SISTEMA. O prazo para fechamento de caixa é de até 6h após o horário de fechamento estipulado para o evento, não sendo permitido o fechamento em dia posterior.";
       const dataFechamentoIso = new Date().toISOString();
@@ -806,7 +806,7 @@ export function PDV() {
 
       try {
         const { doc, getDoc } = await import('firebase/firestore');
-        const { db } = await import('../../lib/firebase');
+        const { db } = await import('../../lib/pdvDb');
 
         let limiteHoras = 6;
         let closingTimeStr = '00:00';
@@ -1055,11 +1055,15 @@ export function PDV() {
                         {eventoCaixa.title}
                       </span>
                     )}
-                    {eventoCaixa?.edicaoTag && (
-                      <span className={`uppercase text-[10px] px-1.5 py-0.5 rounded font-black tracking-wider ${theme === 'light' ? 'bg-purple-800 text-white shadow-sm' : 'bg-purple-600 text-white font-oswald'}`}>
-                        {eventoCaixa.edicaoTag}
-                      </span>
-                    )}
+                    {(() => {
+                      const cleanDateTag = String(eventoCaixa?.edicaoTag || '').replace(/#\S+/g, '').trim();
+                      if (!cleanDateTag) return null;
+                      return (
+                        <span className={`uppercase text-[10px] px-1.5 py-0.5 rounded font-black tracking-wider ${theme === 'light' ? 'bg-purple-800 text-white shadow-sm' : 'bg-purple-600 text-white font-oswald'}`}>
+                          {cleanDateTag}
+                        </span>
+                      );
+                    })()}
                   </span>
                 ) : (
                   <span className={`text-xs px-2.5 py-0.5 rounded font-black uppercase inline-flex items-center gap-1 shadow-sm ${theme === 'light' ? 'bg-rose-800 text-white' : 'bg-red-600 text-white'}`}>

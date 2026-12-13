@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { doc, getDoc, setDoc, collection, getDocs, query, where } from 'firebase/firestore';
 import { FLOWS_MOCK, FlowItem } from '../AdminEmailFlowsConfig';
 import { BRAND_LOGOS } from '../../../data/assets';

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { AdminHeader } from './ui/AdminHeader';
 import { Pencil, Copy, Trash, Plus, Code, Globe, ShieldCheck, CheckCircle, WarningCircle } from '@phosphor-icons/react';
@@ -475,7 +475,7 @@ export function AdminTrackingConfig({ onBack }: { onBack: () => void }) {
                   {renderInputField('googleMaps', 'Google Maps API Key', data.googleMaps || '', 'Ex: AIzaSy...', (val) =>
                     setData({ ...data, googleMaps: val })
                   )}
-                  {renderInputField('googleBusiness', 'Google Business ID', data.googleBusiness || '', 'Ex: rgbarclub', (val) =>
+                  {renderInputField('googleBusiness', 'Google Business ID', data.googleBusiness || '', 'Ex: upgradeclub', (val) =>
                     setData({ ...data, googleBusiness: val })
                   )}
                 </div>
@@ -505,10 +505,10 @@ export function AdminTrackingConfig({ onBack }: { onBack: () => void }) {
                   {renderInputField('metaConversionsApi', 'Conversions API Token', data.metaConversionsApi || '', 'Ex: EAAC...', (val) =>
                     setData({ ...data, metaConversionsApi: val })
                   )}
-                  {renderInputField('metaInstagram', 'Instagram Handle / Link', data.metaInstagram || '', 'Ex: @rgbarclub', (val) =>
+                  {renderInputField('metaInstagram', 'Instagram Handle / Link', data.metaInstagram || '', 'Ex: @upgradeclub', (val) =>
                     setData({ ...data, metaInstagram: val })
                   )}
-                  {renderInputField('metaThreads', 'Threads Username', data.metaThreads || '', 'Ex: @rgbarclub', (val) =>
+                  {renderInputField('metaThreads', 'Threads Username', data.metaThreads || '', 'Ex: @upgradeclub', (val) =>
                     setData({ ...data, metaThreads: val })
                   )}
                   <div className="md:col-span-2">

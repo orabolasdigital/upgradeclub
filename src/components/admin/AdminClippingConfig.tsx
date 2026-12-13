@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { collection, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { DEFAULT_CLIPPING_ITEMS, isLegacyRgClippingList } from '../../data/defaultClipping';
 import { ensureFirebaseAdminAuth, syncClippingCollection } from './seedAgenda';
 

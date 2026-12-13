@@ -917,50 +917,66 @@ export function Home() {
                     {bannerInterativos.length > 0 && (
                         <div
                             id="bannerInterativosOverlay"
-                            className="absolute top-4 left-4 right-4 md:top-auto md:bottom-6 md:left-5 md:right-10 z-20 pointer-events-none flex flex-col items-center md:items-start"
+                            className="absolute inset-0 z-20 pointer-events-none flex items-end justify-center overflow-hidden"
                         >
-                            <div className="flex items-end justify-center md:justify-start gap-2 sm:gap-2.5 md:gap-3 w-full">
-                                {bannerInterativos.slice(0, 4).map((person) => {
-                                    const social = getInterativoSocialDisplay(person);
-                                    const count = bannerInterativos.length;
-                                    const sizeClass =
-                                      count === 1
-                                        ? 'w-28 h-36 sm:w-32 sm:h-40 md:w-44 md:h-56'
-                                        : count === 2
-                                        ? 'w-24 h-32 sm:w-28 sm:h-36 md:w-36 md:h-48'
-                                        : count === 3
-                                        ? 'w-20 h-28 sm:w-24 sm:h-32 md:w-28 md:h-40'
-                                        : 'w-[72px] h-24 sm:w-20 sm:h-28 md:w-24 md:h-36';
+                            {/* Halo de luzes atrás da silhueta */}
+                            <div
+                                className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[78%] h-[62%] rounded-full blur-3xl opacity-35 pointer-events-none"
+                                style={{
+                                    background: 'radial-gradient(circle, var(--evento-cor-atual, #d10a0a) 0%, rgba(28,26,143,0.45) 55%, transparent 80%)',
+                                }}
+                            />
+                            <div className="relative w-full h-full flex items-end justify-center">
+                                {bannerInterativos.slice(0, 2).map((person, idx) => {
+                                    const photoUrl = getInterativoPhotoUrl(person);
+                                    const isFront = idx === 0;
+                                    const layerClass = isFront
+                                        ? 'z-20 h-[88%] max-w-[92%]'
+                                        : 'z-10 h-[74%] max-w-[82%] opacity-70 -translate-y-[18%]';
                                     return (
                                         <div
                                             key={person.id}
-                                            className={`relative ${sizeClass} overflow-hidden rounded-[10px] bg-black/90 border-2 shrink-0`}
-                                            style={{ borderColor: 'var(--evento-cor-atual, #d10a0a)' }}
+                                            className={`absolute bottom-0 left-1/2 -translate-x-1/2 flex items-end justify-center ${layerClass}`}
                                         >
                                             <img
-                                                src={getInterativoPhotoUrl(person)}
+                                                src={photoUrl}
                                                 alt={person.apelido || person.nome}
                                                 onError={(e) => {
                                                     e.currentTarget.src = BRAND_LOGOS.squareColor;
                                                 }}
-                                                className="w-full h-full object-cover object-top"
+                                                className="h-full w-auto max-w-none object-contain object-bottom dj-tv-cutout"
                                             />
-                                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-1.5 pt-4 pb-1 text-center">
-                                                <div className="font-oswald text-[10px] md:text-[11px] font-bold uppercase tracking-wider text-white truncate leading-tight">
-                                                    {person.apelido || person.nome}
-                                                </div>
-                                                {social.handle && (
-                                                    <div
-                                                        className="font-barlow text-[9px] md:text-[10px] font-semibold truncate leading-tight"
-                                                        style={{ color: 'var(--evento-cor-atual, #c40909)' }}
-                                                    >
-                                                        {social.handle}
-                                                    </div>
-                                                )}
-                                            </div>
+                                            <div
+                                                className="absolute inset-0 dj-tv-scanlines"
+                                                style={{
+                                                    WebkitMaskImage: `url(${photoUrl})`,
+                                                    maskImage: `url(${photoUrl})`,
+                                                }}
+                                            />
                                         </div>
                                     );
                                 })}
+                            </div>
+                            {/* Degradê escuro sólido na base fundindo o torso ao card */}
+                            <div className="absolute inset-x-0 bottom-0 h-[38%] z-[25] bg-gradient-to-t from-[#02040a] via-[#02040a]/75 to-transparent pointer-events-none" />
+                            {/* Identificação em 1 linha elevada acima do degradê */}
+                            <div className="absolute inset-x-4 bottom-14 sm:bottom-16 md:bottom-[78px] z-30 flex justify-center pointer-events-none">
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#02040a]/85 border border-white/15 backdrop-blur-sm font-oswald text-[10px] md:text-[11px] uppercase tracking-wider text-white max-w-full truncate">
+                                    {bannerInterativos.slice(0, 2).map((person, idx) => {
+                                        const social = getInterativoSocialDisplay(person);
+                                        const name = person.apelido || person.nome;
+                                        return (
+                                            <React.Fragment key={person.id}>
+                                                {idx > 0 && <span className="text-gray-500">•</span>}
+                                                <span className="font-bold text-white truncate">{name}</span>
+                                                {social.handle && (
+                                                    <span className="text-gray-300 truncate">{social.handle}</span>
+                                                )}
+                                            </React.Fragment>
+                                        );
+                                    })}
+                                    <span id="bannerDjTimeInline" className="text-gray-400"></span>
+                                </div>
                             </div>
                         </div>
                     )}
@@ -1001,16 +1017,16 @@ export function Home() {
                              <div className="font-oswald text-[10px] text-[var(--evento-cor-atual)] uppercase tracking-widest flex items-center gap-1.5" style={{ color: 'var(--evento-cor-atual)' }}>
                                 <i className="ph ph-ticket text-[14px]" style={{ color: 'var(--evento-cor-atual)' }}></i> VALORES
                              </div>
-                             <div className="font-oswald text-[var(--evento-cor-atual)] text-[15px] md:text-[17px] tracking-wide whitespace-nowrap" id="txtValorSite" style={{ color: 'var(--evento-cor-atual)' }}>--</div>
-                             <span className="text-gray-500 font-oswald text-[10px] md:text-[11px] uppercase whitespace-nowrap" id="txtValorBalcao">--</span>
+                             <div className="font-oswald text-[var(--evento-cor-atual)] text-[15px] md:text-[17px] tracking-wide whitespace-nowrap" id="txtValorBalcao" style={{ color: 'var(--evento-cor-atual)' }}>--</div>
+                             <span className="text-gray-400 font-oswald text-[11px] md:text-[12px] uppercase whitespace-nowrap" id="txtValorSite">--</span>
                         </div>
                     </div>
 
                     <div className="flex flex-col gap-1.5 mb-8 font-barlow text-[13px] md:text-[14px] text-gray-300 leading-tight border-y border-dashed border-white/10 py-5">
                         <div><strong className="text-[var(--evento-cor-atual)] mr-2 font-oswald uppercase tracking-widest text-[11px] md:text-[12px] font-medium" style={{ color: 'var(--evento-cor-atual)' }}>Destaque:</strong> <span id="txtDestaque">--</span></div>
                         <div><strong className="text-[var(--evento-cor-atual)] mr-2 font-oswald uppercase tracking-widest text-[11px] md:text-[12px] font-medium" style={{ color: 'var(--evento-cor-atual)' }}>Público:</strong> <span id="txtPublico">--</span></div>
-                        <div id="desafio-info-wrapper" style={{ display: 'none' }}><strong className="text-[var(--evento-cor-atual)] mr-2 font-oswald uppercase tracking-widest text-[11px] md:text-[12px] font-medium" style={{ color: 'var(--evento-cor-atual)' }}>Interativos Convidados:</strong> <span id="txtDesafio">--</span></div>
-                        <div id="promo-info-wrapper"><strong className="text-[var(--evento-cor-atual)] mr-2 font-oswald uppercase tracking-widest text-[11px] md:text-[12px] font-medium" style={{ color: 'var(--evento-cor-atual)' }}>Promoção:</strong> <span id="txtPromo">--</span></div>
+                        <div id="desafio-info-wrapper" style={{ display: 'none' }}><strong className="text-[var(--evento-cor-atual)] mr-2 font-oswald uppercase tracking-widest text-[11px] md:text-[12px] font-medium" style={{ color: 'var(--evento-cor-atual)' }}>DJ / INTERATIVO:</strong> <span id="txtDesafio">--</span></div>
+                        <div id="promo-info-wrapper" style={{ display: 'none' }}><strong className="text-[var(--evento-cor-atual)] mr-2 font-oswald uppercase tracking-widest text-[11px] md:text-[12px] font-medium" style={{ color: 'var(--evento-cor-atual)' }}>Promoção:</strong> <span id="txtPromo">--</span></div>
                     </div>
 
                     <div className="flex flex-col gap-3 mb-6 w-full relative z-30">

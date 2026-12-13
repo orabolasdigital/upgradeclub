@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash, FloppyDisk, Pencil, Copy, Eye, EyeSlash, ArrowsClockwise } from '@phosphor-icons/react';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { collection, getDocs, doc, setDoc, deleteDoc } from 'firebase/firestore';
 import { getOfficialPromotions } from '../../../utils/promocoes';
 

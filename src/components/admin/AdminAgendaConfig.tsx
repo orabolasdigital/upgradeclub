@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { collection, query, getDocs, doc, setDoc, deleteDoc } from 'firebase/firestore';
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { db, storage } from '../../lib/firebase';
+import { db, storage } from '../../lib/pdvDb';
 import { CaretLeft, Plus, Trash, PencilSimple, Image as ImageIcon, X, CalendarBlank, UploadSimple, CopySimple, ArrowsClockwise } from '@phosphor-icons/react';
 import { Tabs } from '../ui/Tabs';
 import { AdminEventDetailsConfig } from './AdminEventDetailsConfig';

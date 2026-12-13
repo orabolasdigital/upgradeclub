@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, MagnifyingGlass, User, WhatsappLogo, EnvelopeSimple, IdentificationCard, Ticket, Storefront, Globe, Star, Tag, Cake, Crown, Percent, Target, ArrowsLeftRight, CheckCircle, Warning, UserCheck } from '@phosphor-icons/react';
 import { collection, query, where, getDocs, getDoc, setDoc, doc, updateDoc, addDoc, arrayUnion, writeBatch } from 'firebase/firestore';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { ValidatedInput } from '../../../components/ValidatedInput';
 import { validateName, validateSobrenome, validatePhone, formatPhone, validateEmail, validateCPF, formatName, formatCPF } from '../../../lib/validations';
 import { arePhonesEquivalent, areCpfsEquivalent, areEmailsEquivalent, areNamesEquivalent, isAndersonProprietario, isStaffOrBlockedAdminContact, isVipVitalicio } from '../../../utils/crm';
@@ -2932,10 +2932,28 @@ export function PDVCrmSearchModal({ armario, onClose, onSuccess, eventoCaixa }: 
                             if (Array.isArray(p.eventosDisponiveis) && p.eventosDisponiveis.length > 0) {
                               avail = avail && p.eventosDisponiveis.some((ev: string) => eventTitle.includes(ev.toUpperCase()));
                             }
+                            if (p.horarioInicio && p.horarioFim) {
+                              const startH = parseInt(String(p.horarioInicio).split(':')[0], 10);
+                              const endH = parseInt(String(p.horarioFim).split(':')[0], 10);
+                              if (!Number.isNaN(startH) && !Number.isNaN(endH)) {
+                                avail = avail && currentHour >= startH && currentHour < endH;
+                              }
+                            }
 
                             const existing = promoCandidates.find(c => c.nome.toUpperCase() === pNameUpper);
                             if (existing) {
-                              if (p.status === 'Inativa') existing.isAvailable = false;
+                              if (p.status === 'Inativa') {
+                                existing.isAvailable = false;
+                              } else if (p.horarioInicio && p.horarioFim) {
+                                const startH = parseInt(String(p.horarioInicio).split(':')[0], 10);
+                                const endH = parseInt(String(p.horarioFim).split(':')[0], 10);
+                                if (!Number.isNaN(startH) && !Number.isNaN(endH)) {
+                                  existing.isAvailable = existing.isAvailable && currentHour >= startH && currentHour < endH;
+                                }
+                              }
+                              if (Array.isArray(p.diasDisponiveis) && p.diasDisponiveis.length > 0 && !p.diasDisponiveis.includes(todayName)) {
+                                existing.isAvailable = false;
+                              }
                               if (p.valor !== undefined && Number(p.valor) > 0) existing.valor = Number(p.valor);
                               if (p.descricao || p.observacoes) existing.desc = p.descricao || p.observacoes;
                             } else if (p.status === 'Ativa') {

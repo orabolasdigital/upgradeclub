@@ -111,8 +111,11 @@ export function Agenda() {
     // Fallback: Check if it's the old format (e.date === dStr)
     const oldMatch = (exactMatch || explicitDateMatch) ? null : filteredEvents.find(e => e.date === dStr);
 
-    // Fallback recorrente (semanal / mensal) também para meses além das datas explícitas em selectedDates
+    // Fallback recorrente (semanal / mensal) APENAS para eventos SEM selectedDates preenchido
     const recurrenceMatch = (exactMatch || explicitDateMatch || oldMatch) ? null : filteredEvents.find(e => {
+        if (Array.isArray(e.selectedDates) && e.selectedDates.length > 0) {
+            return false;
+        }
         if (e.frequencyType === 'mensal') {
             const weekArr = Array.isArray(e.weekOfMonth) ? e.weekOfMonth.map(String) : [String(e.weekOfMonth)];
             return String(e.dayOfWeek) === String(dayOfWeek) && weekArr.includes(String(weekOfMonth));

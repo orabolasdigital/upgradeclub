@@ -52,7 +52,7 @@ import {
   writeBatch,
   onSnapshot,
 } from "firebase/firestore";
-import { db } from "../../../lib/firebase";
+import { db } from "../../../lib/pdvDb";
 import { registrarAuditoria } from '../utils/auditoria';
 
 import { ValidatedInput } from '../../../components/ValidatedInput';
@@ -1431,7 +1431,7 @@ export function PDVConsumo({
           if (comanda && isVipVitalicio(comanda) && (Number(comanda.ingresso?.valor || 0) > 0 || comanda.ingresso?.tipo !== 'vip')) {
             try {
               const { doc: docFb, updateDoc: upDFb } = await import("firebase/firestore");
-              const { db: firestoreDb } = await import("../../../lib/firebase");
+              const { db: firestoreDb } = await import("../../../lib/pdvDb");
               await upDFb(docFb(firestoreDb, 'comandas', comanda.id), {
                 'ingresso.valor': 0,
                 'ingresso.tipo': 'vip',
@@ -1471,7 +1471,7 @@ export function PDVConsumo({
           if (!temDireitoVoucherConsuma && (Number(comanda?.creditoVoucher || 0) > 0 || Number(comanda?.voucherConsumacao || 0) > 0 || comanda?.codigoVoucherAplicado)) {
             try {
               const { updateDoc: upDFb, doc: docFb } = await import("firebase/firestore");
-              const { db: firestoreDb } = await import("../../../lib/firebase");
+              const { db: firestoreDb } = await import("../../../lib/pdvDb");
               console.log("[PDVConsumo] Expurgando voucher indevido da comanda:", comanda.id, "Motivo:", isPromoIngresso ? "Ingresso Promo" : "Cliente já cadastrado");
               await upDFb(docFb(firestoreDb, 'comandas', comanda.id), {
                 creditoVoucher: 0,
@@ -1511,7 +1511,7 @@ export function PDVConsumo({
           if (comanda && !isPromoIngresso && Number(comanda.creditoVoucher || 0) <= 0 && (comanda.ingresso?.codigoSite || isPrimeiroCadastroBalcao)) {
             try {
               const { collection: colFb, query: qFb, where: whFb, getDocs: getDFb, updateDoc: upDFb, doc: docFb } = await import("firebase/firestore");
-              const { db: firestoreDb } = await import("../../../lib/firebase");
+              const { db: firestoreDb } = await import("../../../lib/pdvDb");
               
               let aplicarVoucher = false;
               let valVoucher = 30;

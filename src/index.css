@@ -1837,3 +1837,39 @@ svg[viewBox="0 0 24 24"]:not(.lucide):not([fill="none"]):not(.recharts-surface):
 }
 
 
+
+
+/* ==========================================================================
+   DJ / INTERATIVO CUTOUT — TV FLICKER & SILHOUETTE-MASKED SCANLINES
+   ========================================================================== */
+@keyframes djTvFlicker {
+  0%, 100% { filter: contrast(1.03) brightness(1); opacity: 1; }
+  48% { filter: contrast(1.05) brightness(1.02); opacity: 0.99; }
+  50% { filter: contrast(1.12) brightness(1.06); opacity: 0.95; }
+  52% { filter: contrast(1.03) brightness(0.99); opacity: 1; }
+  88% { filter: contrast(1.04) brightness(1.01); opacity: 0.98; }
+  90% { filter: contrast(1.1) brightness(1.04); opacity: 0.96; }
+}
+
+.dj-tv-cutout {
+  animation: djTvFlicker 6.5s infinite;
+}
+
+.dj-tv-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+  pointer-events: none;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: bottom center;
+  mask-position: bottom center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}

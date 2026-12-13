@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { getDocs, query, collection, doc, getDoc, updateDoc, where, limit } from 'firebase/firestore';
-import { db } from '../../../../lib/firebase';
+import { db } from '../../../../lib/pdvDb';
 import { isAndersonProprietario } from '../../../../utils/crm';
 import { 
   TICKETS_MEDIOS_5_ANOS, 

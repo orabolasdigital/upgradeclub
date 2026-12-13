@@ -602,33 +602,46 @@ export function initHomeLogic() {
                   limitTimeStr = `${String(limitH).padStart(2,'0')}:${parts[1]}`;
               }
           }
+          const cleanEventTime = String(ev.time || '').replace(/23[:h]59/gi, '00h');
+          const cleanLimitTime = String(limitTimeStr || '').replace(/23[:h]59/gi, '00h');
           txtHor.innerHTML = `
-              ${ev.time}
-              ${limitTimeStr ? `<br><span class="text-gray-500 font-oswald text-[10px] md:text-[11px] uppercase tracking-wider font-normal mt-1 block leading-tight">ENTRADA PERMITIDA ATÉ AS ${limitTimeStr}</span>` : ''}
+              ${cleanEventTime}
+              ${cleanLimitTime ? `<br><span class="text-gray-500 font-oswald text-[10px] md:text-[11px] uppercase tracking-wider font-normal mt-1 block leading-tight">ENTRADA PERMITIDA ATÉ AS ${cleanLimitTime}</span>` : ''}
           `;
       }
       
       const pAdv = ev.priceAdvance || ev.rawEvent?.priceAdvance;
       const pDoor = ev.priceDoor || ev.rawEvent?.priceDoor;
-      const txtVS = document.getElementById('txtValorSite'); 
-      if(txtVS) {
-          const valAdv = pAdv ? Number(pAdv) : 50;
-          txtVS.innerHTML = `R$ ${valAdv.toFixed(2).replace('.', ',')} <span class="text-[11px] font-bold uppercase tracking-widest text-[#39b54a] ml-1.5 drop-shadow-[0_0_8px_rgba(57,181,74,0.4)]">ANTECIPADO</span>`;
-      }
       const txtVB = document.getElementById('txtValorBalcao'); 
       if(txtVB) {
           const valDoor = pDoor ? Number(pDoor) : 60;
-          txtVB.innerHTML = `R$ ${valDoor.toFixed(2).replace('.', ',')} <span class="text-[10px] uppercase tracking-widest text-gray-500 ml-1 font-normal">NO BALCÃO</span>`;
+          txtVB.innerHTML = `R$ ${valDoor.toFixed(2).replace('.', ',')} <span class="text-[11px] font-bold uppercase tracking-widest ml-1.5">NO BALCÃO</span>`;
+      }
+      const txtVS = document.getElementById('txtValorSite'); 
+      if(txtVS) {
+          const valAdv = pAdv ? Number(pAdv) : 50;
+          txtVS.innerHTML = `Antecipado R$ ${valAdv.toFixed(2).replace('.', ',')}`;
       }
 
-      const txtDest = document.getElementById('txtDestaque'); if(txtDest) txtDest.innerText = ev.highlight || '--';
-      const txtPub = document.getElementById('txtPublico'); if(txtPub) txtPub.innerText = ev.audience || '--';
+      const stripCrowdPeak = (text: string) =>
+          String(text || '')
+              .replace(/\b(pico|m[ée]dia)\s+de\s+\d+[\w\s+]*pessoas?\b/gi, '')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+
+      const txtDest = document.getElementById('txtDestaque'); if(txtDest) txtDest.innerText = stripCrowdPeak(ev.highlight || '') || '--';
+      const txtPub = document.getElementById('txtPublico'); if(txtPub) txtPub.innerText = stripCrowdPeak(ev.audience || '') || '--';
       
       const desafioWrap = document.getElementById('desafio-info-wrapper');
       const txtDesafio = document.getElementById('txtDesafio');
       const interativosInfo = getInterativosWindowForDay(targetDate.getDay());
       const scheduleLabel = ev.interativosSchedule || ev.rawEvent?.interativosSchedule || interativosInfo.label;
       const expectedCount = ev.interativosCount || ev.rawEvent?.interativosCount || interativosInfo.count;
+
+      const bannerDjTimeEl = document.getElementById('bannerDjTimeInline');
+      if (bannerDjTimeEl) {
+          bannerDjTimeEl.innerText = scheduleLabel ? ` • ${scheduleLabel}` : '';
+      }
 
       if (txtDesafio && desafioWrap) {
           if (scheduleLabel || bannerLinkedInterativos.length > 0) {
@@ -825,22 +838,23 @@ export function initHomeLogic() {
       let advanceLimit = 0;
       const cfg = w.HOME_CONFIG || {};
       
-      // Apenas uma linha com 4 eventos: próximos eventos mensais (Sexta, Sábado e Domingo)
+      // Carrossel de eventos: exibir EXCLUSIVAMENTE os próximos eventos de Sábado (6) e Domingo (0)
       const targetLimit = 4;
       while (carouselEvents.length < targetLimit && advanceLimit < 90) {
           const dow = checkDate.getDay();
-          // Sexta (5), Sábado (6) e Domingo (0)
-          if (dow === 5 || dow === 6 || dow === 0) {
+          // Apenas Sábado (6) e Domingo (0)
+          if (dow === 6 || dow === 0) {
               const ev = w.getEventForDate(checkDate.getDate(), checkDate.getMonth(), checkDate.getFullYear());
               if (ev) {
                   const freq = ev.rawEvent?.frequencyType?.toLowerCase() || '';
                   const infoF = (ev.rawEvent?.infoFrequencia || '').toLowerCase();
                   const isBimestral = freq === 'bimestral' || infoF.includes('bimestral');
                   const isMensal = freq === 'mensal' || infoF.includes('mensal') || (Array.isArray(ev.rawEvent?.selectedDates) && ev.rawEvent.selectedDates.length > 0);
+                  const isWeekendEligible = isMensal || isBimestral || freq === 'semanal' || freq === 'especial' || true;
 
-                  if ((isMensal || isBimestral) && !carouselEvents.find((existing: any) => existing.rawEventId === (ev.rawEvent?.id || ev.id))) {
-                      const cStartParts = String(ev.startTime || ev.rawEvent?.startTime || (dow === 5 || dow === 6 ? '21:00' : '16:00')).split(':');
-                      const cStartH = parseInt(cStartParts[0], 10) || (dow === 5 || dow === 6 ? 21 : 16);
+                  if (isWeekendEligible && !carouselEvents.find((existing: any) => existing.rawEventId === (ev.rawEvent?.id || ev.id))) {
+                      const cStartParts = String(ev.startTime || ev.rawEvent?.startTime || (dow === 6 ? '21:00' : '16:00')).split(':');
+                      const cStartH = parseInt(cStartParts[0], 10) || (dow === 6 ? 21 : 16);
                       const cStartM = parseInt(cStartParts[1], 10) || 0;
                       ev.dateISO = new Date(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate(), cStartH, cStartM, 0).toISOString();
                       const m = checkDate.getMonth(); const d = checkDate.getDate();
@@ -918,19 +932,24 @@ export function initHomeLogic() {
               w.RAW_EVENT_INTERATIVOS,
               w.RAW_INTERATIVOS
           );
+          const cardDateObj = new Date(event.dateISO);
+          const cardInterativosWin = getInterativosWindowForDay(cardDateObj.getDay());
+          const cardDjSchedule = event.interativosSchedule || event.rawEvent?.interativosSchedule || cardInterativosWin.label || '';
           const cardInterativosHtml = cardInterativos.length > 0
-              ? `<div class="absolute bottom-3 left-3 right-3 z-20 flex items-end justify-center gap-1.5 pointer-events-none">
-                  ${cardInterativos.slice(0, 4).map((p) => {
+              ? `<div class="absolute inset-x-0 top-0 bottom-[74px] md:bottom-[80px] z-20 flex items-end justify-center pointer-events-none overflow-hidden">
+                  <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-[72%] h-[58%] rounded-full blur-2xl opacity-35 pointer-events-none" style="background: radial-gradient(circle, ${escapeHtml(event.color || '#d10a0a')} 0%, rgba(28,26,143,0.4) 55%, transparent 80%);"></div>
+                  ${cardInterativos.slice(0, 2).map((p, idx) => {
                       const pImg = escapeHtml(getInterativoPhotoUrl(p));
                       const pName = escapeHtml(p.apelido || p.nome || '');
-                      const sz = cardInterativos.length <= 2 ? 'w-14 h-16' : 'w-12 h-14';
-                      return `<div class="relative ${sz} overflow-hidden bg-black border shadow-lg shrink-0" style="border-color: ${escapeHtml(event.color || '#d10a0a')}">
-                          <img src="${pImg}" alt="${pName}" onError="this.src='${BRAND_LOGOS.squareColor}'" class="w-full h-full object-cover object-top" />
-                          <div class="absolute inset-x-0 bottom-0 bg-black/80 px-1 py-0.5 text-center">
-                              <span class="block font-oswald text-[8px] uppercase tracking-wider text-white truncate leading-none">${pName}</span>
-                          </div>
+                      const layerClass = idx === 0
+                          ? 'z-20 h-[88%] max-w-[90%]'
+                          : 'z-10 h-[72%] max-w-[80%] opacity-70 -translate-y-[20%]';
+                      return `<div class="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-end justify-center ${layerClass}">
+                          <img src="${pImg}" alt="${pName}" onError="this.src='${BRAND_LOGOS.squareColor}'" class="h-full w-auto max-w-none object-contain object-bottom dj-tv-cutout" />
+                          <div class="absolute inset-0 dj-tv-scanlines" style="-webkit-mask-image: url('${pImg}'); mask-image: url('${pImg}');"></div>
                       </div>`;
                   }).join('')}
+                  <div class="absolute inset-x-0 bottom-0 h-[54%] z-[25] bg-gradient-to-t from-[#02040a] via-[#02040a]/75 to-transparent pointer-events-none"></div>
                 </div>`
               : '';
 
@@ -967,27 +986,30 @@ export function initHomeLogic() {
                           <span class="font-oswald text-[9px] md:text-[10px] uppercase tracking-wider text-center mb-1 text-[#d10a0a]">${freqStr}</span>
                           
                           ${(() => {
-                              const rawHashtags = event.rawEvent?.hashtags || event.hashtags;
-                              if (rawHashtags) {
-                                  let rawTags = String(rawHashtags).replace(/,/g, ' ');
-                                  const tags = rawTags.split(' ').map((h: any) => h.trim()).filter((h: any) => h);
-                                  if (tags.length > 0) {
-                                      let selectedTags: string[] = [];
-                                      let totalChars = 0;
-                                      for (const t of tags) {
-                                          const cleanT = t.startsWith('#') ? t : '#' + t;
-                                          if (selectedTags.length >= 4) break;
-                                          if (selectedTags.length >= 2 && (totalChars + cleanT.length) > 28) break;
-                                          selectedTags.push(cleanT);
-                                          totalChars += cleanT.length;
-                                      }
-
-                                      return `<div class="flex flex-nowrap items-center justify-center gap-1 md:gap-1.5 mt-3 mb-2 w-full overflow-hidden whitespace-nowrap px-1">
-                                          ${selectedTags.map((t: any) => `<span class="font-oswald text-[9px] md:text-[10px] px-1.5 md:px-2 py-0.5 uppercase tracking-wide border transition-opacity shrink-0 whitespace-nowrap inline-block" style="background: rgba(28, 26, 143, 0.28); color: #c8d2ec; border-color: rgba(209, 10, 10, 0.35);">${t}</span>`).join('')}
-                                      </div>`;
+                              const parts: string[] = [];
+                              if (cardInterativos.length > 0) {
+                                  const first = cardInterativos[0];
+                                  const social = getInterativoSocialDisplay(first);
+                                  const name = escapeHtml(first.apelido || first.nome || '');
+                                  if (name) parts.push(name);
+                                  if (social.handle) parts.push(escapeHtml(social.handle));
+                                  if (cardInterativos.length > 1) {
+                                      const second = cardInterativos[1];
+                                      const secondName = escapeHtml(second.apelido || second.nome || '');
+                                      if (secondName) parts.push(`+ ${secondName}`);
                                   }
+                              } else {
+                                  parts.push('DJ + Interativo');
                               }
-                              return '';
+                              if (cardDjSchedule) {
+                                  parts.push(escapeHtml(cardDjSchedule));
+                              }
+                              const pillText = parts.join(' • ');
+                              return `<div class="flex items-center justify-center mt-2 mb-1 w-full px-1">
+                                  <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-[6px] bg-[#02040a]/85 border border-white/15 font-oswald text-[9px] md:text-[10px] uppercase tracking-wider text-gray-200 max-w-full truncate">
+                                      ${pillText}
+                                  </span>
+                              </div>`;
                           })()}
                       </div>
                       <div class="mt-4 px-5 flex flex-col gap-2 relative z-30">
@@ -1013,7 +1035,7 @@ export function initHomeLogic() {
               const promoSexta = document.getElementById('promo-sexta');
               if (promoSexta) {
                   if (ev.title === 'Full Fisters') {
-                      promoSexta.innerHTML = `<div class="flex items-start gap-2"><i class="ph ph-star text-[#3b4cff] mt-0.5"></i><p class="font-barlow text-gray-300 text-xs leading-tight"><strong class="text-[#3b4cff] uppercase tracking-wider">Entrada Promocional:</strong><br>R$ 50 Grupo FIST RG</p></div>`;
+                      promoSexta.innerHTML = `<div class="flex items-start gap-2"><i class="ph ph-star text-[#3b4cff] mt-0.5"></i><p class="font-barlow text-gray-300 text-xs leading-tight"><strong class="text-[#3b4cff] uppercase tracking-wider">Entrada Promocional:</strong><br>R$ 50 Grupo FIST</p></div>`;
                   } else if (ev.title === 'All Leather') {
                       promoSexta.innerHTML = `<div class="flex items-start gap-2"><i class="ph ph-star text-[#3b4cff] mt-0.5"></i><p class="font-barlow text-gray-300 text-xs leading-tight"><strong class="text-[#3b4cff] uppercase tracking-wider">Entrada Promocional:</strong><br>VIP Dress Code Total Leather</p></div>`;
                   } else {
@@ -1024,7 +1046,7 @@ export function initHomeLogic() {
               const promoSabado = document.getElementById('promo-sabado');
               if (promoSabado) {
                   if (ev.title === 'Fisting Night') {
-                      promoSabado.innerHTML = `<div class="flex items-start gap-2"><i class="ph ph-star text-[#3b4cff] mt-0.5"></i><p class="font-barlow text-gray-300 text-xs leading-tight"><strong class="text-[#3b4cff] uppercase tracking-wider">Entrada Promocional:</strong><br>R$ 50 Grupo FIST RG</p></div>`;
+                      promoSabado.innerHTML = `<div class="flex items-start gap-2"><i class="ph ph-star text-[#3b4cff] mt-0.5"></i><p class="font-barlow text-gray-300 text-xs leading-tight"><strong class="text-[#3b4cff] uppercase tracking-wider">Entrada Promocional:</strong><br>R$ 50 Grupo FIST</p></div>`;
                   } else {
                       promoSabado.innerHTML = '';
                   }

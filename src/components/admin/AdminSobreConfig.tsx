@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db, storage } from '../../lib/firebase';
+import { db, storage } from '../../lib/pdvDb';
 import { ref as storageRef, uploadString, getDownloadURL } from 'firebase/storage';
 import { ImageInput } from './ImageInput';
 import { AdminHeader } from './ui/AdminHeader';

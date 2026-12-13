@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { doc, getDoc, getDocs, collection, query, where, limit } from 'firebase/firestore';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { WhatsappLogo, Desktop, Storefront, CalendarCheck, Smiley, Scissors, Money, ChartLineUp, EnvelopeSimple, MagnifyingGlass, CursorClick, Target } from '@phosphor-icons/react';
 

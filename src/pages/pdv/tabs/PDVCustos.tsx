@@ -7,7 +7,7 @@ import {
   doc,
   onSnapshot,
 } from "firebase/firestore";
-import { db } from "../../../lib/firebase";
+import { db } from "../../../lib/pdvDb";
 import { Trash, Plus, Warning } from "@phosphor-icons/react";
 import {
   CUSTOS_SEED_DATA,

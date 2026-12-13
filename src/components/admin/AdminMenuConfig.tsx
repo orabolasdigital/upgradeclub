@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { Button } from '../ui/Button';
 import { Plus, Trash, FloppyDisk, CaretUp, CaretDown } from '@phosphor-icons/react';

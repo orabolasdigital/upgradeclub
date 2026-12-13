@@ -35,7 +35,7 @@ import {
   writeBatch,
   onSnapshot,
 } from "firebase/firestore";
-import { db } from "../../../lib/firebase";
+import { db } from "../../../lib/pdvDb";
 import { isVipVitalicio } from '../../../utils/crm';
 
 import { generateFechamentoPDF, generateFechamentoHTML } from "../../../lib/fechamentoExport";

@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { PDVEspelhamento } from './tabs/PDVEspelhamento';
 import { MonitorPlay } from '@phosphor-icons/react';
 import { doc, onSnapshot } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 
 function ClockTime() {
   const [time, setTime] = useState(new Date());

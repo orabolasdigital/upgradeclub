@@ -3,7 +3,7 @@
  * com fallback transparente e automático para Firestore client em caso de falha de conexão/timeout
  */
 
-import { db } from "../lib/firebase";
+import { db } from "../lib/pdvDb";
 import { collection, doc, setDoc, deleteDoc, getDoc, getDocs } from "firebase/firestore";
 
 export interface AdminApiResponse {

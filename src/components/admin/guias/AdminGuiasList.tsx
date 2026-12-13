@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { collection, query, getDocs, doc, deleteDoc, setDoc } from 'firebase/firestore';
-import { db, auth } from '../../../lib/firebase';
+import { db, auth } from '../../../lib/pdvDb';
 import { Button } from '../../ui/Button';
 import { mergeWithOfficialGuides } from '../../../data/officialGuides';
 

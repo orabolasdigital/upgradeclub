@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { collection, query, getDocs, doc, setDoc, deleteDoc, orderBy, addDoc } from 'firebase/firestore';
 import { ref as storageRef, uploadString, getDownloadURL } from 'firebase/storage';
-import { db, storage } from '../../lib/firebase';
+import { db, storage } from '../../lib/pdvDb';
 import { CustomWysiwyg } from './CustomWysiwyg';
 import { Button } from '../ui/Button';
 import { Input, Textarea, Select } from '../ui/Input';

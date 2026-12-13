@@ -1,5 +1,5 @@
 import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db } from '../lib/pdvDb';
 import { DEFAULT_MENU_DATA } from '../data/defaultMenu';
 import { adminSave } from './adminApi';
 

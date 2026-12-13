@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db, storage } from '../../lib/firebase';
+import { db, storage } from '../../lib/pdvDb';
 import { ref as storageRef, uploadString, getDownloadURL } from 'firebase/storage';
 import { AdminFooterFields } from './AdminFooterFields';
 import { IconSelector } from './IconSelector';
@@ -113,7 +113,7 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
         { title: '[Upgrade Club] PIG & PISS', link: 'https://chat.whatsapp.com/Hc5bOpMLbjJ16pNXp1qlT1', icon: 'pig', desc: 'Apenas frequentadores e membros que residem em São Paulo. Grupo destinado para quem curte pig, piss, spit e fluidos corporais. Qualquer compartilhamento inadequado ou ofensa resulta em remoção e bloqueio imediato.' },
         { title: '[Upgrade Club] FIST CLUB', link: 'https://chat.whatsapp.com/L4L0YjackAr1kC3PX4xJmJ', icon: 'fist', desc: 'Apenas frequentadores e membros das noites de Fisting do clube. Grupo destinado para quem é praticante e frequentador de fist. Saiu por qualquer motivo, só entra fazendo cadastro presencialmente no evento de fisting' },
         { title: '[Upgrade Club] SCAT CLUB', link: 'https://chat.whatsapp.com/IWvYLyrrG7nAxCGauh0Rr6', icon: 'poop', desc: 'Apenas frequentadores e membros do evento Scat Raw do clube. Grupo destinado para quem é praticante de scat e praticas extremas. Saiu por qualquer motivo, só entra com o próximo voucher de compra do evento.' },
-        { title: '[Upgrade Club] BRASIL', link: 'https://upgradeclub.com.br/guias/gruposwhatsapprgbarclub', icon: 'whatsapp', desc: 'Lista de links de grupos de whatsapp do Brasil todo' }
+        { title: '[Upgrade Club] BRASIL', link: 'https://upgradeclub.com.br/guias/gruposwhatsappupgradeclub', icon: 'whatsapp', desc: 'Lista de links de grupos de whatsapp do Brasil todo' }
     ],
 
     // FEED DE BLOG / NA MÍDIA
@@ -277,7 +277,7 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
               { title: '[Upgrade Club] PIG & PISS', link: 'https://chat.whatsapp.com/Hc5bOpMLbjJ16pNXp1qlT1', icon: 'pig', desc: 'Apenas frequentadores e membros que residem em São Paulo. Grupo destinado para quem curte pig, piss, spit e fluidos corporais. Qualquer compartilhamento inadequado ou ofensa resulta em remoção e bloqueio imediato.' },
               { title: '[Upgrade Club] FIST CLUB', link: 'https://chat.whatsapp.com/L4L0YjackAr1kC3PX4xJmJ', icon: 'fist', desc: 'Apenas frequentadores e membros das noites de Fisting do clube. Grupo destinado para quem é praticante e frequentador de fist. Saiu por qualquer motivo, só entra fazendo cadastro presencialmente no evento de fisting' },
               { title: '[Upgrade Club] SCAT CLUB', link: 'https://chat.whatsapp.com/IWvYLyrrG7nAxCGauh0Rr6', icon: 'poop', desc: 'Apenas frequentadores e membros do evento Scat Raw do clube. Grupo destinado para quem é praticante de scat e praticas extremas. Saiu por qualquer motivo, só entra com o próximo voucher de compra do evento.' },
-              { title: '[Upgrade Club] BRASIL', link: 'https://upgradeclub.com.br/guias/gruposwhatsapprgbarclub', icon: 'whatsapp', desc: 'Lista de links de grupos de whatsapp do Brasil todo' }
+              { title: '[Upgrade Club] BRASIL', link: 'https://upgradeclub.com.br/guias/gruposwhatsappupgradeclub', icon: 'whatsapp', desc: 'Lista de links de grupos de whatsapp do Brasil todo' }
           ];
 
           let mergedCommunities = Array.isArray(data.communities) && data.communities.length > 0 ? [...data.communities] : [...fallbackCommunities];

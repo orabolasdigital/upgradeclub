@@ -4,7 +4,7 @@ import { AutomationsSettings } from './automations/AutomationsSettings';
 import { AutomationsFlowEditor } from './automations/AutomationsFlowEditor';
 import { Tabs } from '../ui/Tabs';
 import { AdminHeader } from './ui/AdminHeader';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { collection, getDocs, doc, setDoc, getDoc } from 'firebase/firestore';
 
 const TABS = [

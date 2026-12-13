@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Wallet, VideoCamera, Handshake, Star, Warning, LockKeyOpen, LockKey, CalendarBlank, MagnifyingGlass, ArrowLeft, ArrowRight, CheckCircle, FloppyDisk, DownloadSimple, Article, Phone, House, UsersThree, Clock, Plus, Trash, CreditCard, CurrencyDollar, UserPlus } from '@phosphor-icons/react';
 import { collection, query, getDocs, doc, setDoc, addDoc, where, limit, onSnapshot, writeBatch } from 'firebase/firestore';
-import { db } from '../../../lib/firebase';
+import { db } from '../../../lib/pdvDb';
 import { generateFechamentoPDF, generateFechamentoExcel } from '../../../lib/fechamentoExport';
 import { registrarAuditoria } from '../utils/auditoria';
 import { formatName, formatPhone } from '../../../utils/formValidation';
@@ -102,13 +102,7 @@ export const getEventTagForDate = (evt: any, dateStr: string): string => {
           evt.dateTags[mdNoPad] ||
           evt.dateTags[clean] || '';
   }
-  if (!tag && evt.editionTag) tag = String(evt.editionTag);
-  if (!tag && Array.isArray(evt.tags) && evt.tags.length > 0) tag = evt.tags.join(' ');
-  if (!tag && typeof evt.tags === 'string') tag = evt.tags;
-  if (!tag && (typeof window !== 'undefined' && (window as any)?.EDITION_TAGS)) {
-    tag = (window as any).EDITION_TAGS[mdNoPad] || (window as any).EDITION_TAGS[mdPadded] || '';
-  }
-  return (tag || '').trim();
+  return String(tag || '').replace(/#\S+/g, '').trim();
 };
 
 export const SUGGESTED_EVENT_TAGS: Record<string, string[]> = {

@@ -10,7 +10,7 @@ import {
   addDoc,
 } from "firebase/firestore";
 import { ref as storageRef, uploadString, getDownloadURL } from "firebase/storage";
-import { db, storage } from "../../../lib/firebase";
+import { db, storage } from "../../../lib/pdvDb";
 import { CustomWysiwyg } from "../CustomWysiwyg";
 import { AdminHeader } from "../ui/AdminHeader";
 import { mergeWithOfficialGuides } from "../../../data/officialGuides";

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { collection, getDocs, query } from 'firebase/firestore';
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { db, storage } from '../../lib/firebase';
+import { db, storage } from '../../lib/pdvDb';
 import { AdminHeader } from './ui/AdminHeader';
 import { Tabs } from '../ui/Tabs';
 import { adminSave, adminDelete } from '../../utils/adminApi';

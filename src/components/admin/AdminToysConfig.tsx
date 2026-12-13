@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { db } from '../../lib/firebase';
+import { db } from '../../lib/pdvDb';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { PDVProdutosConsolidado } from '../../pages/pdv/tabs/PDVProdutosConsolidado';
 import { AdminHeader } from './ui/AdminHeader';

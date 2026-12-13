@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { db } from "../lib/firebase";
+import { db } from "../lib/pdvDb";
 import {
   doc,
   getDoc,

@@ -1,6 +1,6 @@
 import { setDoc, doc } from 'firebase/firestore';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { auth, db, handleFirestoreError, OperationType } from '../../lib/pdvDb';
 import { adminSave } from '../../utils/adminApi';
 import {
   OFFICIAL_EVENTS,

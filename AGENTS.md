@@ -126,3 +126,11 @@ e solicitar a confirmação antes de prosseguir.
 * **JAMAIS** reintroduzir scripts, rotinas de boot ou código no backend (`server.ts`) ou frontend que forcem o fechamento, override ou reset automático do documento `admin_config/pdv_caixa_atual` durante a inicialização do servidor.
 * O estado do caixa (aberto/fechado, evento ativo, valor inicial e operador) no documento `admin_config/pdv_caixa_atual` é a fonte da verdade em tempo real compartilhada entre todos os computadores e deve ser alterado EXCLUSIVAMENTE pelas ações manuais do operador no painel do PDV.
 * Ao clonar ou atualizar código de repositórios/commits antigos, verificar e remover imediatamente qualquer trecho de código no servidor que force o reset do documento do caixa no boot.
+
+## 14. FLUXO OBRIGATÓRIO DE EXECUÇÃO, COMMIT E RELATÓRIO (REGRA GERAL)
+Em toda solicitação de correção, ajuste ou nova funcionalidade:
+1. **Analisar todo o projeto** — mapear riscos, dependências e interligações antes de alterar qualquer arquivo.
+2. **Apresentar resumo direto ao Cristiano** — explicar objetivamente o que vai acontecer ao aplicar a alteração e quais impactos existem.
+3. **Perguntar se deseja incluir mais alguma coisa** antes de executar.
+4. **Executar, commitar e subir no GitHub direto** — após a aprovação, aplicar as mudanças, validar (`lint`/`build`), criar o commit e fazer `git push` automaticamente sem precisar perguntar novamente se deve subir.
+5. **Gerar relatório final** — após o push, entregar o relatório completo de tudo que foi feito, incluindo hash do commit e arquivos alterados.

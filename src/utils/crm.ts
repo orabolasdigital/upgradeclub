@@ -1,4 +1,4 @@
-import { db } from '../lib/firebase';
+import { db } from '../lib/pdvDb';
 import { collection, query, getDocs, doc, setDoc, updateDoc, addDoc, serverTimestamp, where, limit } from 'firebase/firestore';
 import { isBlockedEmail, isBlockedPhone, isBlockedCPF, isBlockedName } from './formValidation';
 

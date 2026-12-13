@@ -81,6 +81,9 @@ export function Promocoes() {
               ...item,
               status: dbMatch.status || item.status,
               valor: dbMatch.valor !== undefined ? Number(dbMatch.valor) : item.valor,
+              diasDisponiveis: Array.isArray(dbMatch.diasDisponiveis) && dbMatch.diasDisponiveis.length > 0 ? dbMatch.diasDisponiveis : item.diasDisponiveis,
+              horarioInicio: dbMatch.horarioInicio !== undefined ? String(dbMatch.horarioInicio) : item.horarioInicio,
+              horarioFim: dbMatch.horarioFim !== undefined ? String(dbMatch.horarioFim) : item.horarioFim,
             };
           })
           .filter((item) => item.status !== 'Inativa');
