@@ -147,9 +147,9 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
       // Meta mensal oficial fixa para cada mês vigente (Jan 25k, Fev 30k, Mar 35k, Abr 35k, Mai 25k, Jun 25k, Jul 25k, Ago 35k, Set 25k, Out 30k, Nov 30k, Dez 25k)
       const mesAtualNum = now.getMonth() + 1;
       const metaMesObj = METAS_MENSAIS_SAZONAIS.find(m => m.mesNumero === mesAtualNum) || METAS_MENSAIS_SAZONAIS[9];
-      const metaFixaMesVigente = METAS_FIXAS_MENSAIS[mesAtualNum] ?? metaMesObj.metaFaturamento30;
+      const metaFixaMesVigente = METAS_FIXAS_MENSAIS[mesAtualNum] ?? metaMesObj?.metaFaturamento30 ?? 0;
       const metaMensal = metaFixaMesVigente;
-      const metaClientesMes = metaMesObj.metaClientes30;
+      const metaClientesMes = metaMesObj?.metaClientes30 ?? 0;
 
       // --- FETCH COMANDAS (HISTORY & CURRENT) ---
       const comandasSnap = await getDocs(query(collection(db, 'comandas'), where('horaEntrada', '>=', twelveMonthsAgo.toISOString()), limit(2000)));
@@ -873,11 +873,11 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
         : (eventoCaixa?.date ? new Date(eventoCaixa.date).getDay() : now.getDay());
 
       const metaCrescimentoDia = METAS_DIARIAS_CRESCIMENTO_30[eventDayNum] || METAS_DIARIAS_CRESCIMENTO_30[3];
-      const diaSemanaNome = metaCrescimentoDia.diaNome;
-      const faturamentoBaseDia = metaCrescimentoDia.faturamentoBase;
-      const publicoBaseDia = metaCrescimentoDia.publicoBase;
-      // Metas fixas oficiais já com +30% de crescimento: Quarta R$ 880, Quinta R$ 1000, Sexta R$ 1500, Sábado R$ 3000, Domingo R$ 1000
-      const metaDiaConsolidada = metaCrescimentoDia.metaFinanceira; 
+      const fallbackDayNames = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+      const diaSemanaNome = metaCrescimentoDia?.diaNome || fallbackDayNames[eventDayNum] || 'Hoje';
+      const faturamentoBaseDia = metaCrescimentoDia?.faturamentoBase ?? 0;
+      const publicoBaseDia = metaCrescimentoDia?.publicoBase ?? 0;
+      const metaDiaConsolidada = metaCrescimentoDia?.metaFinanceira ?? 0; 
 
       const metaFinanceiraHoje = metaDiaConsolidada;
 

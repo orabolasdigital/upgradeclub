@@ -167,6 +167,23 @@ export const MEDIAS_NOITE_2026 = {
   domingo: { ...ZERO_MEDIA_NOITE },
 };
 
+const makeZeroMetaDia = (diaNome: string, diaKey: string) => ({
+  diaNome,
+  diaKey,
+  tema: '-',
+  faturamentoBase: 0,
+  metaFinanceira: 0,
+  publicoBase: 0,
+  metaClientes: 0,
+  novos: 0,
+  membros: 0,
+  balcao: 0,
+  promo: 0,
+  vip: 0,
+  site: 0,
+  ticketMedioEsperado: 0,
+});
+
 export const METAS_DIARIAS_CRESCIMENTO_30: Record<
   number,
   {
@@ -185,7 +202,15 @@ export const METAS_DIARIAS_CRESCIMENTO_30: Record<
     site: number;
     ticketMedioEsperado: number;
   }
-> = {};
+> = {
+  0: makeZeroMetaDia('Domingo', 'domingo'),
+  1: makeZeroMetaDia('Segunda-feira', 'segunda'),
+  2: makeZeroMetaDia('Terça-feira', 'terca'),
+  3: makeZeroMetaDia('Quarta-feira', 'quarta'),
+  4: makeZeroMetaDia('Quinta-feira', 'quinta'),
+  5: makeZeroMetaDia('Sexta-feira', 'sexta'),
+  6: makeZeroMetaDia('Sábado', 'sabado'),
+};
 
 export interface MetaInteligenteResult {
   mesNumero: number;

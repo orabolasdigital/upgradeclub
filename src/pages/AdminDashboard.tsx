@@ -784,8 +784,8 @@ export function AdminDashboard() {
                     onClick={() => setAdminCategory(cat.id)}
                     className={`min-h-[42px] px-4 py-2 rounded-xl font-oswald text-xs uppercase tracking-wider transition-all select-none active:scale-95 cursor-pointer border ${
                       adminCategory === cat.id
-                        ? "bg-[#d10a0a] text-white border-[#d10a0a] font-bold shadow-[0_0_12px_rgba(209,10,10,0.4)]"
-                        : "bg-white/5 text-gray-400 hover:text-white border-white/10 hover:border-white/25"
+                        ? "bg-[#1c1a8f] text-white border-[#3b4cff] font-bold"
+                        : "bg-[#090c14] text-gray-400 hover:text-white border-[#3b4cff]/25 hover:border-[#3b4cff]/60"
                     }`}
                   >
                     {cat.label}
@@ -1154,12 +1154,12 @@ function AdminCard({
   const content = (
     <>
       <div
-        className={`${isLarge ? 'w-16 h-16 rounded-full' : 'w-12 h-12 rounded'} ${inactive ? 'bg-gray-800 text-gray-500' : 'bg-[#1c1a8f]/15 border border-[#3b4cff]/25 group-hover:border-[#d10a0a]/50'} flex items-center justify-center shrink-0 transition-colors`}
+        className={`${isLarge ? 'w-16 h-16 rounded-full' : 'w-12 h-12 rounded-lg'} ${inactive ? 'bg-gray-800 text-gray-500' : 'bg-[#1c1a8f]/20 border border-[#3b4cff]/30 group-hover:border-[#3b4cff]/70'} flex items-center justify-center shrink-0 transition-colors`}
       >
         <i className={`ph ph-${icon} ${isLarge ? 'text-3xl' : 'text-2xl'}`}></i>
       </div>
       <div className={isLarge ? "text-center" : ""}>
-        <h3 className={`font-oswald md:font-alfa font-bold uppercase tracking-tight transition-colors ${inactive ? 'text-gray-500' : 'text-[#3b4cff] group-hover:text-white'} ${isLarge ? 'text-lg md:text-xl mb-2' : 'text-lg mb-1'}`}>
+        <h3 className={`font-extrabold uppercase tracking-tight transition-colors ${inactive ? 'text-gray-500' : 'text-[#3b4cff] group-hover:text-white'} ${isLarge ? 'text-lg md:text-xl mb-2' : 'text-lg mb-1'}`}>
           {title}
         </h3>
         <p className={`font-barlow text-sm leading-tight ${inactive ? 'text-gray-600' : 'text-gray-400'}`}>
@@ -1169,10 +1169,10 @@ function AdminCard({
     </>
   );
 
-  const className = `rounded-xl border p-4 md:p-6 flex transition-all cursor-pointer group shadow-sm h-full select-none touch-manipulation active:scale-[0.98] ${
+  const className = `rounded-xl border p-4 md:p-6 flex transition-all cursor-pointer group h-full select-none touch-manipulation active:scale-[0.98] ${
     inactive
       ? "bg-gray-950/20 border-gray-900 opacity-40 grayscale pointer-events-auto"
-      : `bg-[#0A0A0A] border-white/5 hover:border-[#3b4cff]/60 hover:shadow-[0_0_15px_rgba(59,76,255,0.2)] hover:bg-[#1c1a8f]/10 hover:-translate-y-1`
+      : `bg-[#090c14] border-[#3b4cff]/25 hover:border-[#3b4cff]/70 hover:bg-[#0d1220] hover:-translate-y-0.5`
   } ${
     isLarge ? "flex-col items-center justify-center gap-4" : "items-start gap-4"
   }`;

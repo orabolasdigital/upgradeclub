@@ -771,11 +771,11 @@ export function PDVHistoricoMetricas({ theme = 'light' }: PDVHistoricoMetricasPr
                       <Ticket size={16} weight="bold" /> Balcão / Portaria
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#d10a0a] text-white">
-                      {(PARTICIPACAO_CANAIS_2026?.balcao?.percentual ?? 69.6).toFixed(1)}%
+                      {(PARTICIPACAO_CANAIS_2026?.balcao?.percentual ?? 0).toFixed(1)}%
                     </span>
                   </div>
                   <div className="font-oswald text-2xl font-bold text-[#d10a0a] mt-2">
-                    {(PARTICIPACAO_CANAIS_2026?.balcao?.total ?? 2301).toLocaleString('pt-BR')} <span className="text-xs text-gray-400 font-normal">entradas</span>
+                    {(PARTICIPACAO_CANAIS_2026?.balcao?.total ?? 0).toLocaleString('pt-BR')} <span className="text-xs text-gray-400 font-normal">entradas</span>
                   </div>
                   <p className="text-[11px] font-barlow text-gray-400 mt-1">
                     Entrada comum na portaria física. Continua sendo o maior canal da casa.
@@ -789,11 +789,11 @@ export function PDVHistoricoMetricas({ theme = 'light' }: PDVHistoricoMetricasPr
                       <Globe size={16} weight="bold" /> Site / Antecipado
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500 text-white">
-                      {(PARTICIPACAO_CANAIS_2026?.site?.percentual ?? 22.6).toFixed(1)}%
+                      {(PARTICIPACAO_CANAIS_2026?.site?.percentual ?? 0).toFixed(1)}%
                     </span>
                   </div>
                   <div className="font-oswald text-2xl font-bold text-blue-400 mt-2">
-                    {(PARTICIPACAO_CANAIS_2026?.site?.total ?? 747).toLocaleString('pt-BR')} <span className="text-xs text-gray-400 font-normal">entradas</span>
+                    {(PARTICIPACAO_CANAIS_2026?.site?.total ?? 0).toLocaleString('pt-BR')} <span className="text-xs text-gray-400 font-normal">entradas</span>
                   </div>
                   <p className="text-[11px] font-barlow text-blue-300/80 mt-1">
                     Alta de <strong>+638%</strong> vs 2022 (de 90 para 747 online em 2026).
@@ -807,11 +807,11 @@ export function PDVHistoricoMetricas({ theme = 'light' }: PDVHistoricoMetricasPr
                       <Crown size={16} weight="bold" /> VIP / Cortesia
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-400">
-                      {(PARTICIPACAO_CANAIS_2026?.vip?.percentual ?? 4.0).toFixed(1)}%
+                      {(PARTICIPACAO_CANAIS_2026?.vip?.percentual ?? 0).toFixed(1)}%
                     </span>
                   </div>
                   <div className="font-oswald text-2xl font-bold text-purple-400 mt-2">
-                    {(PARTICIPACAO_CANAIS_2026?.vip?.total ?? 133)} <span className="text-xs text-gray-400 font-normal">entradas</span>
+                    {(PARTICIPACAO_CANAIS_2026?.vip?.total ?? 0)} <span className="text-xs text-gray-400 font-normal">entradas</span>
                   </div>
                   <p className="text-[11px] font-barlow text-gray-400 mt-1">
                     Convidados, aniversariantes e cortesias estratégicas do clube.
@@ -825,11 +825,11 @@ export function PDVHistoricoMetricas({ theme = 'light' }: PDVHistoricoMetricasPr
                       <Tag size={16} weight="bold" /> Promocional / Lista
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">
-                      {(PARTICIPACAO_CANAIS_2026.promo?.percentual || PARTICIPACAO_CANAIS_2026.promocional?.percentual || 3.8).toFixed(1)}%
+                      {(PARTICIPACAO_CANAIS_2026?.promo?.percentual ?? PARTICIPACAO_CANAIS_2026?.promocional?.percentual ?? 0).toFixed(1)}%
                     </span>
                   </div>
                   <div className="font-oswald text-2xl font-bold text-amber-500 mt-2">
-                    {PARTICIPACAO_CANAIS_2026.promo?.total || PARTICIPACAO_CANAIS_2026.promocional?.total || 125} <span className="text-xs text-gray-400 font-normal">entradas</span>
+                    {PARTICIPACAO_CANAIS_2026?.promo?.total ?? PARTICIPACAO_CANAIS_2026?.promocional?.total ?? 0} <span className="text-xs text-gray-400 font-normal">entradas</span>
                   </div>
                   <p className="text-[11px] font-barlow text-gray-400 mt-1">
                     Listas com desconto e ações promocionais de portaria.

@@ -1360,26 +1360,60 @@ footer { width: 100%; padding: 50px 20px 30px; background: linear-gradient(180de
   font-size: 0.78rem !important;
 }
 
-/* Títulos display no Painel mantêm VarsityRegular (contorno + vazamento + preenchimento) em H1/H2/.font-alfa */
+/* Títulos no Painel de Controles: DM Sans ExtraBold (mais grossinhos e sóbrios) */
 .painel-controle h1,
 .painel-controle h2,
-.painel-controle .font-alfa {
-  font-family: var(--font-alfa, 'VarsityRegular', serif) !important;
-  font-weight: 400 !important;
-  font-synthesis: none !important;
+.painel-controle h3,
+.painel-controle h4,
+.painel-controle h5,
+.painel-controle h6,
+.painel-controle .font-alfa,
+.painel-controle [class*="md:font-alfa"] {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
+  font-weight: 800 !important;
+  font-synthesis: weight !important;
   -webkit-text-stroke: 0 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.02em !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: geometricPrecision;
 }
-.painel-controle h3:not(.font-alfa),
-.painel-controle h4:not(.font-alfa),
-.painel-controle h5:not(.font-alfa),
-.painel-controle h6:not(.font-alfa) {
-  font-family: Arial, 'DM Sans', Helvetica, sans-serif !important;
-  font-weight: 700 !important;
+
+/* Design System Sóbrio do Painel de Controles (Azul do sistema, SEM degradês em boxes/bordas/botões — apenas ícones mantêm degradê) */
+body:not(.pdv-light-mode) .painel-controle .neon-box,
+body:not(.pdv-light-mode) .painel-controle .neon-section,
+body:not(.pdv-light-mode) .painel-controle :is(div, section, article, aside, form):is([class~="border"], [class~="border-2"]):not([class~="border-transparent"]):not([class~="border-0"]):not([class~="border-none"]):not([class~="rounded-full"]):not([class*="bg-green"]):not([class*="bg-emerald"]):not([class*="bg-yellow"]):not([class*="bg-amber"]):not([class*="bg-red-500/"]):not([class*="bg-blue-500/"]):not([class*="bg-purple-"]):not([class*="bg-cyan-"]):not([class*="bg-pink-"]):not([class*="bg-gradient"]):not([style*="url("]):not(.no-neon):not(.rsw-editor) {
+  background-image: none !important;
+  background-color: #090c14 !important;
+  border-color: rgba(59, 76, 255, 0.24) !important;
+  box-shadow: none !important;
+}
+
+body:not(.pdv-light-mode) .painel-controle .neon-box:hover,
+body:not(.pdv-light-mode) .painel-controle .neon-section:hover,
+body:not(.pdv-light-mode) .painel-controle .group:hover {
+  border-color: rgba(59, 76, 255, 0.55) !important;
+}
+
+body:not(.pdv-light-mode) .painel-controle :is(button, a):is([class~="border"], [class~="border-2"]):not([class~="border-transparent"]):not([class~="border-0"]):not([class~="border-none"]):not([class~="rounded-full"]):not([class*="border-green"]):not([class*="border-emerald"]):not([class*="border-red"]):not(.no-neon) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body:not(.pdv-light-mode) .painel-controle :is(button, a):is([class~="border"], [class~="border-2"]):not([class~="border-transparent"]):not([class~="border-0"]):not([class~="border-none"]):not([class~="rounded-full"]):not([class*="border-green"]):not([class*="border-emerald"]):not([class*="border-red"]):not(.no-neon):hover {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Mantém exclusivamente os ícones do Painel de Controles com o degradê oficial */
+.painel-controle i.ph,
+.painel-controle i.ph-fill,
+.painel-controle i.ph-bold,
+.painel-controle i.ph-duotone {
+  background: var(--neon-border-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
 }
 
 /* MARQUEE CONTÍNUO LENTO (DIREITA PARA ESQUERDA) PARA NA MÍDIA */
