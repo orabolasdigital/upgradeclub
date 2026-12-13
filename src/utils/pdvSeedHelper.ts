@@ -1,14 +1,134 @@
 import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from '../lib/pdvDb';
 import { DEFAULT_MENU_DATA } from '../data/defaultMenu';
-import { adminSave } from './adminApi';
+import { adminGet, adminList, adminSave } from './adminApi';
 
 export const DEFAULT_ARMARIOS_CONFIG = [
   { nome: 'Fumante', quantidade: 10, icone: 'Wind', cor: '#164e63', valor: 0, regras: '' },
-  { nome: 'Armário', quantidade: 60, icone: 'LockKey', cor: '#1c1a8f', valor: 0, regras: '' },
-  { nome: 'Grande', quantidade: 20, icone: 'Backpack', cor: '#881337', valor: 0, regras: '' },
+  { nome: 'Armário', quantidade: 70, icone: 'LockKey', cor: '#1c1a8f', valor: 0, regras: '' },
+  { nome: 'Grande', quantidade: 10, icone: 'Backpack', cor: '#881337', valor: 0, regras: '' },
   { nome: 'Extra', quantidade: 10, icone: 'Package', cor: '#3b0764', valor: 0, regras: '' },
 ];
+
+export function resolveBarProductImage(name: string, _category?: string): string {
+  const n = String(name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (!n) return '';
+
+  // Cervejas
+  if (n.includes('budweiser') && n.includes('zero')) return '/products/cervejas_40_budweiser_zero.png';
+  if (n.includes('budweiser') && n.includes('long')) return '/products/cervejas_39_budweiser_long_neck.png';
+  if (n.includes('budweiser')) return '/products/cervejas_38_budweiser.png';
+  if (n.includes('heineken') && n.includes('zero')) return '/products/cervejas_44_heineken_zero.png';
+  if (n.includes('heineken') && n.includes('long')) return '/products/cervejas_42_heineken_long_neck.png';
+  if (n.includes('heineken')) return '/products/cervejas_41_heineken.png';
+  if (n.includes('stella') && n.includes('gold')) return '/products/cervejas_49_stella_artois_gold.png';
+  if (n.includes('stella')) return '/products/cervejas_47_stella_artois.png';
+  if (n.includes('skol') && n.includes('puro')) return '/products/cervejas_1007_skol_puro_malte.png';
+  if (n.includes('skol')) return '/products/cervejas_1060_skol.png';
+  if (n.includes('original')) return '/products/cervejas_45_original.png';
+  if (n.includes('brahma') && n.includes('puro')) return '/products/cervejas_1061_brahma_puro_malte.png';
+  if (n.includes('brahma')) return '/products/cervejas_1064_brahma.png';
+  if (n.includes('eisenbahn') && n.includes('long')) return '/products/cervejas_1063_eisenbahn_long_neck.png';
+  if (n.includes('eisenbahn')) return '/products/cervejas_1062_eisenbahn.png';
+  if (n.includes('corona')) return '/products/cervejas_20_corona.png';
+  if (n.includes('bohemia')) return '/products/cervejas_1069_bohemia.png';
+  if (n.includes('itaipava')) return '/products/cervejas_1065_itaipava.png';
+  if (n.includes('caracu')) return '/products/cervejas_1067_caracu.png';
+
+  // Refrigerantes
+  if (n.includes('coca') && n.includes('zero')) return '/products/refrigerantes_25_coca_cola_zero.png';
+  if (n.includes('coca')) return '/products/refrigerantes_24_coca_cola.png';
+  if (n.includes('fanta') && n.includes('uva')) return '/products/refrigerantes_27_fanta_uva.png';
+  if (n.includes('fanta')) return '/products/refrigerantes_26_fanta_laranja.png';
+  if (n.includes('guarana') && n.includes('zero')) return '/products/refrigerantes_1037_guarana_zero.png';
+  if (n.includes('guarana')) return '/products/refrigerantes_28_guarana.png';
+  if (n.includes('h2oh')) return '/products/refrigerantes_30_h2oh_limao.png';
+  if (n.includes('tonica') && n.includes('zero')) return '/products/refrigerantes_36_agua_tonica_zero.png';
+  if (n.includes('tonica')) return '/products/refrigerantes_35_agua_tonica.png';
+  if (n.includes('schweppes')) return '/products/refrigerantes_31_schweppes.png';
+  if (n.includes('sprite')) return '/products/refrigerantes_1040_sprite.png';
+  if (n.includes('soda') && n.includes('italiana')) return '/products/coqueteis_1047_soda_italiana.png';
+  if (n.includes('soda') && n.includes('zero')) return '/products/refrigerantes_1070_soda_zero.png';
+  if (n.includes('soda')) return '/products/soda.png';
+
+  // Drinks & Doses
+  if (n.includes('smirnoff ice')) return '/products/drinks_71_smirnoff_ice.png';
+  if (n.includes('catuaba')) return '/products/drinks_1012_catuaba.png';
+  if (n.includes('lambe')) return '/products/drinks_1013_lambe_lambe.png';
+  if (n.includes('xeque mate')) return '/products/drinks_74_xeque_mate.png';
+  if (n.includes('ousadia')) return '/products/drinks_69_ousadia.png';
+  if (n.includes('vinho')) return '/products/drinks_73_vinho.png';
+  if (n.includes('campari')) return '/products/doses_1016_campari.png';
+  if (n.includes('beefeater')) return '/products/doses_1021_gin_beefeater.png';
+  if (n.includes('tanqueray')) return '/products/doses_1022_gin_tanqueray.png';
+  if (n.includes('eternity')) return '/products/doses_1020_gin_eternity.png';
+  if (n.includes('vitoria regia')) return '/products/gin_vitoria_regia.png';
+  if (n.includes('gin')) return '/products/doses_1078_gin_nacional.png';
+  if (n.includes('absolut')) return '/products/doses_82_vodka_absolut.png';
+  if (n.includes('askov')) return '/products/doses_83_vodka_askov.png';
+  if (n.includes('smirnoff')) return '/products/doses_84_vodka_smirnoff.png';
+  if (n.includes('black label')) return '/products/doses_85_whisky_black_label.png';
+  if (n.includes('red label')) return '/products/doses_86_whisky_red_label.png';
+  if (n.includes('tequila') || n.includes('jose cuervo')) return '/products/doses_80_tequila_jose_cuervo.png';
+  if (n.includes('bacardi') || n.includes('rum')) return '/products/doses_1044_rum_bacardi.png';
+  if (n.includes('amarula')) return '/products/doses_1043_licor_amarula.png';
+  if (n.includes('licor') && n.includes('menta')) return '/products/licor_menta.png';
+  if (n.includes('velho barreiro')) return '/products/doses_1041_cachaca_velho_barreiro.png';
+  if (n.includes('sao francisco')) return '/products/doses_79_cachaca_sao_francisco.png';
+  if (n.includes('51') || n.includes('cachaca')) return '/products/doses_1042_cachaca_51.png';
+  if (n.includes('saque')) return '/products/doses_1072_saque.png';
+  if (n.includes('conhaque')) return '/products/doses_1077_conhaque.png';
+  if (n.includes('st remy') || n.includes('st. remy')) return '/products/doses_1079_st_remy.png';
+  if (n.includes('st raphael') || n.includes('st. raphael')) return '/products/doses_78_st_raphael.png';
+
+  // Coquetéis
+  if (n.includes('caipiroska')) return '/products/coqueteis_1049_caipiros_ka_vodka.png';
+  if (n.includes('caipirinha')) return '/products/coqueteis_61_caipirinha_pinga.png';
+  if (n.includes('aperol')) return '/products/coqueteis_1050_aperol_spritz.png';
+  if (n.includes('margarita')) return '/products/coqueteis_1083_margarita.png';
+  if (n.includes('cuba libre')) return '/products/coqueteis_70_cuba_libre.png';
+
+  // Energéticos
+  if (n.includes('red bull') && n.includes('zero')) return '/products/energeticos_16_red_bull_zero.png';
+  if (n.includes('red bull')) return '/products/energeticos_15_red_bull.png';
+  if (n.includes('monster')) return '/products/energeticos_20_monster_energy.png';
+  if (n.includes('gatorade')) return '/products/energeticos_13_gatorade.png';
+  if (n.includes('guaraviton')) return '/products/energeticos_14_guaraviton.png';
+  if (n.includes('fusion')) return '/products/energeticos_12_fusion.png';
+  if (n.includes('vibe')) return '/products/energeticos_1084_energetico_vibe.png';
+
+  // Sucos e Águas
+  if (n.includes('agua de coco') || n.includes('coco')) return '/products/sucos_e_aguas_22_agua_de_coco.png';
+  if (n.includes('agua com gas')) return '/products/sucos_e_aguas_1024_agua_com_gas.png';
+  if (n.includes('agua sem gas') || n.includes('agua')) return '/products/sucos_e_aguas_23_agua_sem_gas.png';
+  if (n.includes('laranja')) return '/products/sucos_e_aguas_17_suco_de_laranja.png';
+  if (n.includes('maracuja')) return '/products/sucos_e_aguas_18_suco_de_maracuja.png';
+  if (n.includes('uva')) return '/products/sucos_e_aguas_19_suco_de_uva.png';
+
+  // Serviços
+  if (n.includes('cafe')) return '/products/servicos_11_cafe_expresso.png';
+  if (n.includes('chinelo')) return '/products/servicos_88_chinelo.png';
+  if (n.includes('snack')) return '/products/servicos_91_snacks.png';
+  if (n.includes('toalha')) return '/products/servicos_92_toalha_banho.png';
+
+  // Toys
+  if (n.includes('chicote') || n.includes('flogger')) return '/products/toys_1051_chicotes_floggers.png';
+  if (n.includes('dildo') && n.includes('grande')) return '/products/toys_1053_dildos_g.png';
+  if (n.includes('dildo') || n.includes('plug')) return '/products/toys_1052_dildos_m.png';
+  if (n.includes('quepe') || n.includes('kepe')) return '/products/toys_1054_kepes_mask.png';
+  if (n.includes('colete')) return '/products/toys_1055_coletes_couro.png';
+  if (n.includes('harness') || n.includes('jock')) return '/products/toys_1056_harness_jocks.png';
+  if (n.includes('bota')) return '/products/toys_1057_botas.png';
+  if (n.includes('calca')) return '/products/toys_1058_calcas_couro.png';
+  if (n.includes('jaqueta')) return '/products/toys_1059_jaquetas_couro.png';
+  if (n.includes('luva')) return '/products/toys_1087_luvas_couro.png';
+
+  return '';
+}
 
 export const DEFAULT_PDV_CATEGORIES = [
   'Cervejas',
@@ -166,7 +286,7 @@ export function buildConsolidatedBarCatalog(): ConsolidatedBarCatalogItem[] {
         tributacao: categoria,
         ativo: true,
         status: 'ativo',
-        imagem: '',
+        imagem: resolveBarProductImage(item.name, categoria),
         hideFromPDV: false,
         showOnSite: true,
       });
@@ -192,7 +312,7 @@ export function buildConsolidatedBarCatalog(): ConsolidatedBarCatalogItem[] {
       tributacao: 'Toys',
       ativo: true,
       status: 'ativo',
-      imagem: '',
+      imagem: resolveBarProductImage(toy.nome, 'Toys'),
       hideFromPDV: false,
       showOnSite: true,
     });
@@ -249,7 +369,8 @@ let custosSeedDoneInSession = false;
 
 /**
  * Garante que a coleção `pdv_armarios` e `system_settings/pdv.armarios` tenham
- * exatamente os 100 armários padrão (10 Fumante, 60 Armário, 20 Grande, 10 Extra)
+ * exatamente os 100 armários padrão (10 Fumante, 70 Armário, 10 Grande, 10 Extra)
+ * usando Firebase Admin SDK (`adminGet`/`adminList`/`adminSave`) com fallback seguro,
  * sem apagar armários existentes e JAMAIS tocando em `admin_config/pdv_caixa_atual`.
  */
 export async function ensurePdvArmariosSeeded(): Promise<{ configsArm: any[]; armariosList: any[] }> {
@@ -257,27 +378,30 @@ export async function ensurePdvArmariosSeeded(): Promise<{ configsArm: any[]; ar
 
   armariosSeedPromise = (async () => {
     try {
-      const [confSnap, armSnap] = await Promise.all([
-        getDoc(doc(db, 'system_settings', 'pdv')),
-        getDocs(collection(db, 'pdv_armarios')),
+      const [pdvDataRaw, armListRaw] = await Promise.all([
+        adminGet('system_settings', 'pdv').catch(() => null),
+        adminList('pdv_armarios').catch(() => []),
       ]);
 
-      const pdvData = confSnap.exists() ? confSnap.data() : {};
+      const pdvData = pdvDataRaw || {};
       let configsArm: any[] = Array.isArray(pdvData.armarios) ? pdvData.armarios : [];
       let shouldSaveConfig = false;
 
-      if (configsArm.length === 0 || configsArm[0]?.nome === 'Armário Fumante') {
+      const totalConfigured = configsArm.reduce((acc, c) => acc + Number(c?.quantidade || 0), 0);
+      if (configsArm.length === 0 || configsArm[0]?.nome === 'Armário Fumante' || totalConfigured !== 100) {
         configsArm = DEFAULT_ARMARIOS_CONFIG;
         shouldSaveConfig = true;
       }
 
       const existingMap = new Map<string, any>();
-      armSnap.docs.forEach((d) => {
-        existingMap.set(d.id, { id: d.id, ...d.data() });
+      (armListRaw || []).forEach((d: any) => {
+        if (d && d.id && d.id !== '_init') {
+          existingMap.set(d.id, d);
+        }
       });
 
       const writes: Array<{ col: string; id: string; payload: any }> = [];
-      const needsLockerSeed = !armariosSeedDoneInSession && (existingMap.size === 0 || !pdvData.armariosSeededV1);
+      const needsLockerSeed = !armariosSeedDoneInSession && (existingMap.size < 100 || !pdvData.armariosSeededV2);
 
       if (shouldSaveConfig) {
         writes.push({ col: 'system_settings', id: 'pdv', payload: { armarios: configsArm } });
@@ -305,11 +429,11 @@ export async function ensurePdvArmariosSeeded(): Promise<{ configsArm: any[]; ar
             count++;
           }
         }
-        if (!pdvData.armariosSeededV1) {
+        if (!pdvData.armariosSeededV2) {
           writes.push({
             col: 'system_settings',
             id: 'pdv',
-            payload: { armarios: configsArm, armariosSeededV1: true },
+            payload: { armarios: configsArm, armariosSeededV1: true, armariosSeededV2: true },
           });
         }
       }

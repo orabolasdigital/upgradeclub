@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { getDocs, query, collection, doc, getDoc, updateDoc, where, limit } from 'firebase/firestore';
 import { db } from '../../../../lib/pdvDb';
+import { adminGet, adminList } from '../../../../utils/adminApi';
 import { isAndersonProprietario } from '../../../../utils/crm';
 import { 
   TICKETS_MEDIOS_5_ANOS, 
@@ -137,9 +138,18 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
       const todayStart = new Date(now);
       todayStart.setHours(0,0,0,0);
 
+      const fetchAdminSnap = async (colName: string) => {
+         try {
+            const items = await adminList(colName);
+            const clean = (items || []).filter((it: any) => it && it.id && it.id !== '_init');
+            return { docs: clean.map((it: any) => ({ id: it.id, data: () => it })) };
+         } catch {
+            return { docs: [] as Array<{ id: string; data: () => any }> };
+         }
+      };
+
       // --- CONFIG & ESTIMATES ---
-      const sysDoc = await getDoc(doc(db, 'system_settings', 'pdv'));
-      const settings = sysDoc.exists() ? sysDoc.data() : {};
+      const settings = (await adminGet('system_settings', 'pdv').catch(() => null)) || {};
       const estimativas = settings.estimativas || {};
       const dayOfWeek = now.getDay().toString();
       const currentEstimates = estimativas[dayOfWeek] || {};
@@ -152,7 +162,14 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
       const metaClientesMes = metaMesObj?.metaClientes30 ?? 0;
 
       // --- FETCH COMANDAS (HISTORY & CURRENT) ---
-      const comandasSnap = await getDocs(query(collection(db, 'comandas'), where('horaEntrada', '>=', twelveMonthsAgo.toISOString()), limit(2000)));
+      const twelveMonthsIso = twelveMonthsAgo.toISOString();
+      const comandasRawSnap = await fetchAdminSnap('comandas');
+      const comandasSnap = {
+         docs: comandasRawSnap.docs.filter((d) => {
+            const dt = d.data()?.horaEntrada;
+            return !dt || String(dt) >= twelveMonthsIso;
+         }),
+      };
       
       let histReceitaEntrada = 0;
       let histReceitaConsumo = 0;
@@ -197,10 +214,16 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
 
       const rawHourlyCounts: Record<number, number> = {};
 
-      const [crmSnap, allEventsSnap] = await Promise.all([
-        getDocs(query(collection(db, 'crm_contatos'), where('createdAt', '>=', twelveMonthsAgo.toISOString()), limit(2000))),
-        getDocs(query(collection(db, 'events'), limit(100)))
+      const [crmRawSnap, allEventsSnap] = await Promise.all([
+        fetchAdminSnap('crm_contatos'),
+        fetchAdminSnap('events')
       ]);
+      const crmSnap = {
+        docs: crmRawSnap.docs.filter((d) => {
+          const dt = d.data()?.createdAt;
+          return !dt || String(dt) >= twelveMonthsIso;
+        }),
+      };
       
       const eventsDict = allEventsSnap.docs.reduce((acc, d) => {
          const data = d.data();
@@ -545,9 +568,9 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
       const orderIds = new Set<string>();
 
       const [comprasSnap, ordersSnap, ordersStoreSnap] = await Promise.all([
-         getDocs(collection(db, 'compras')),
-         getDocs(collection(db, 'orders')),
-         getDocs(collection(db, 'orders_store')).catch(() => ({ docs: [] } as any))
+         fetchAdminSnap('compras'),
+         fetchAdminSnap('orders'),
+         fetchAdminSnap('orders_store')
       ]);
 
       const processTicket = (c: any, dId: string, isOrder: boolean) => {
@@ -778,7 +801,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
       reservasProdutos.sort((a, b) => new Date(b.data || 0).getTime() - new Date(a.data || 0).getTime());
 
       // --- FETCH ESTOQUE ---
-      const prodSnap = await getDocs(collection(db, 'pdv_produtos'));
+      const prodSnap = await fetchAdminSnap('pdv_produtos');
       const estoqueBaixo: any[] = [];
       prodSnap.docs.forEach(d => {
          const p = { id: d.id, ...d.data() } as any;
@@ -790,7 +813,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
       });
 
       // --- FETCH FECHAMENTOS (CAIXAS FECHADOS) ---
-      const fechamentosSnap = await getDocs(collection(db, 'caixas_fechados'));
+      const fechamentosSnap = await fetchAdminSnap('caixas_fechados');
       const fechamentosFull = fechamentosSnap.docs.map(d => ({ id: d.id, ...d.data() }) as any)
          .sort((a, b) => new Date(b.dataFechamento || b.dataAbertura || 0).getTime() - new Date(a.dataFechamento || a.dataAbertura || 0).getTime());
 

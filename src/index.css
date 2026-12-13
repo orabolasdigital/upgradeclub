@@ -1907,3 +1907,15 @@ svg[viewBox="0 0 24 24"]:not(.lucide):not([fill="none"]):not(.recharts-surface):
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
+
+
+/* Contraste branco garantido no ícone da categoria selecionada na aba Comanda do PDV */
+button.pdv-cat-btn-active svg,
+button.pdv-cat-btn-active svg path,
+button.pdv-cat-btn-active svg circle,
+button.pdv-cat-btn-active svg rect,
+button.pdv-cat-btn-active svg polygon,
+button.pdv-cat-btn-active svg polyline {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}

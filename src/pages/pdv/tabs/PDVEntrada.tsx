@@ -489,7 +489,7 @@ export function PDVEntrada({ setActiveTab, setActiveComandaId, eventoCaixa, caix
       ).sort((a: any, b: any) => parseInt(a.numero) - parseInt(b.numero));
 
       if (armariosDisponiveis.length > 0) {
-        const snapCompras = await getDocs(collection(db, 'compras'));
+        const snapCompras = await getDocs(collection(db, 'compras')).catch(() => ({ docs: [] } as any));
 
         for (const compDoc of snapCompras.docs) {
           if (armariosDisponiveis.length === 0) break;

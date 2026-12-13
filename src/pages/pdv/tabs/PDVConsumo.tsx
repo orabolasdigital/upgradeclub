@@ -39,6 +39,7 @@ import { CupSoda } from "lucide-react";
 import {
   DEFAULT_BAR_CONSOLIDATED_CATALOG,
   ensurePdvBarMenuSeeded,
+  resolveBarProductImage,
 } from "../../../utils/pdvSeedHelper";
 import {
   doc,
@@ -1734,7 +1735,7 @@ export function PDVConsumo({
               origin: data.sourceCollection || "pdv_produtos",
               description: data.descricao || data.description || "",
               embalagem: (data.embalagem || data.especificacao || "").replace(/Porção|Porcao/gi, "Unidade").replace(/^Caixinha$/i, "Caixinha 200ml"),
-              image: data.imagem || data.image || data.imagemPDV || "",
+              image: data.imagem || data.image || data.imagemPDV || data.imageUrl || resolveBarProductImage(prodName, data.categoria || data.category || ""),
               comboItems: data.comboItems || undefined,
               estoqueAtual: Number(data.estoqueAtual) || 0,
               estoqueMinimo: Number(data.estoqueMinimo) || 0,
@@ -2309,7 +2310,7 @@ export function PDVConsumo({
                 title={`Categoria: ${c}`}
                 className={`w-14 h-14 sm:w-16 sm:h-16 md:w-[70px] md:h-[70px] rounded-xl border flex flex-col items-center justify-center transition-all select-none cursor-pointer relative group ${
                   isSelected
-                    ? "bg-[#d10a0a] text-white border-[#d10a0a] shadow-lg shadow-[#d10a0a]/30 scale-105"
+                    ? "pdv-cat-btn-active bg-[#d10a0a] text-white border-[#d10a0a] shadow-lg shadow-[#d10a0a]/30 scale-105"
                     : isLight
                       ? "bg-white text-slate-800 border-[#d10a0a]/50 hover:bg-black hover:text-white shadow-sm"
                       : "bg-[#141414] text-gray-200 border-white/10 hover:border-[#d10a0a] hover:text-white hover:bg-white/5 shadow-sm"
@@ -2318,9 +2319,10 @@ export function PDVConsumo({
                 <CatIcon
                   size={32}
                   weight={isSelected ? "fill" : "bold"}
+                  data-icon-keep={isSelected ? "true" : undefined}
                   className={`transition-transform group-hover:scale-110 shrink-0 ${
                     isSelected
-                      ? "text-white"
+                      ? "text-white no-icon-grad"
                       : isLight
                         ? "text-slate-800 group-hover:text-white"
                         : "text-gray-200 group-hover:text-[#d10a0a]"
@@ -2539,7 +2541,9 @@ export function PDVConsumo({
                       <div className="flex items-center justify-between w-full mt-1 gap-1">
                         <div
                           style={{ fontFamily: "Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif" }}
-                          className="font-black text-[10.5px] sm:text-[11.5px] leading-tight tracking-tight text-[#d10a0a] shrink-0 text-left"
+                          className={`font-black text-[10.5px] sm:text-[11.5px] leading-tight tracking-tight shrink-0 text-left ${
+                            isLight ? "text-[#1d4ed8]" : "text-[#60a5fa]"
+                          }`}
                         >
                           R$ {(Number(p.price) || 0).toFixed(2).replace(".", ",")}
                         </div>
