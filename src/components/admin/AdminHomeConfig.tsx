@@ -70,8 +70,8 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
     radarClosedDays: OFFICIAL_RADAR_CLOSED_DAYS as Record<number, boolean>,
 
     // CARROSSEL DE EVENTOS
-    carouselTitle: 'PRÓXIMOS EVENTOS',
-    carouselSubtitle: 'GARANTA SEU INGRESSO ANTECIPADO',
+    carouselTitle: 'MADRUGADA UPGRADE',
+    carouselSubtitle: 'Sextas e sábados a Upgrade funciona a madrugada toda.',
     carouselCategory: 'todos',
 
     // GRID DE LINKS
@@ -188,8 +188,8 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
           if (!data.radarResting) {
               data.radarResting = { text: 'ABRIREMOS EM BREVE', icon: 'battery' };
           }
-          if (!data.carouselTitle) data.carouselTitle = 'PRÓXIMOS EVENTOS';
-          if (!data.carouselSubtitle) data.carouselSubtitle = 'GARANTA SEU INGRESSO ANTECIPADO';
+          if (!data.carouselTitle || data.carouselTitle === 'PRÓXIMOS EVENTOS' || data.carouselTitle === 'EVENTOS FETICHISTAS') data.carouselTitle = 'MADRUGADA UPGRADE';
+          if (!data.carouselSubtitle || data.carouselSubtitle === 'GARANTA SEU INGRESSO ANTECIPADO') data.carouselSubtitle = 'Sextas e sábados a Upgrade funciona a madrugada toda.';
           
           // Ensure all days exist and map any string keys from Firestore to numeric keys safely
           if (data.radarWeeklySchedule) {

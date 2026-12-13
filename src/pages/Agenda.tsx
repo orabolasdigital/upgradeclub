@@ -97,6 +97,11 @@ export function Agenda() {
         );
     }
     
+    // Recesso oficial de Fim de Ano: 24/12/2026 até 01/01/2027 sem eventos
+    if (dStr >= '2026-12-24' && dStr <= '2027-01-01') {
+        return null;
+    }
+
     // Priority 1: Data Específica (especial)
     const exactMatch = filteredEvents.find(e => e.frequencyType === 'especial' && e.specificDate === dStr);
     
@@ -351,6 +356,11 @@ export function Agenda() {
         )}
 
         <div className="absolute top-0 left-0 w-full p-2 z-10 flex flex-col gap-1 items-start">
+          {(dt.getDay() === 5 || dt.getDay() === 6) && (
+            <span className="bg-[#1c1a8f]/90 text-white border border-[#3b4cff]/70 text-[8px] md:text-[9px] px-1.5 py-0.5 uppercase font-oswald font-bold tracking-widest whitespace-nowrap rounded-[4px]">
+              MADRUGADA UP
+            </span>
+          )}
           {(() => {
             let activeTag = null;
             const pad = (n: number) => n.toString().padStart(2, '0');
@@ -492,8 +502,8 @@ export function Agenda() {
     }
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-    // Na versão desktop a semana começa na TERÇA-FEIRA (2): TER, QUA, QUI, SEX, SÁB, DOM, SEG
-    const leadingEmptyDays = (firstDay - 2 + 7) % 7;
+    // Semana começa no DOMINGO (0): DOM, SEG, TER, QUA, QUI, SEX, SÁB
+    const leadingEmptyDays = firstDay;
 
     const cells = [];
     for (let i = 0; i < leadingEmptyDays; i++) {
@@ -504,13 +514,13 @@ export function Agenda() {
     }
 
     const desktopWeekdays = [
+      { label: 'DOM', isOpen: true },
+      { label: 'SEG', isOpen: true },
       { label: 'TER', isOpen: false },
       { label: 'QUA', isOpen: false },
       { label: 'QUI', isOpen: false },
       { label: 'SEX', isOpen: true },
       { label: 'SÁB', isOpen: true },
-      { label: 'DOM', isOpen: true },
-      { label: 'SEG', isOpen: true },
     ];
 
     return (

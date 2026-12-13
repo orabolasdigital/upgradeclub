@@ -1070,7 +1070,22 @@ export function Home() {
         {/* PRÓXIMOS EVENTOS CAROUSEL FETCHED FROM JS */}
         <div className="w-full max-w-[1400px] mx-auto py-16 md:py-24 px-4 md:px-8 bg-black relative z-20" id="proximosEventos">
             <div className="text-center mb-10 md:mb-12">
-                <h2 className="font-alfa text-4xl md:text-5xl text-[#d10a0a] uppercase tracking-[0.04em] leading-none">{config?.carouselTitle || 'EVENTOS FETICHISTAS'}</h2>
+                <h2 className="font-alfa text-4xl md:text-5xl text-[#d10a0a] uppercase tracking-[0.04em] leading-none">
+                    {(() => {
+                        const rawTitle = String(config?.carouselTitle || '').trim();
+                        const legacyTitles = ['EVENTOS FETICHISTAS', 'PRÓXIMOS EVENTOS', 'PROXIMOS EVENTOS'];
+                        return !rawTitle || legacyTitles.includes(rawTitle.toUpperCase()) ? 'MADRUGADA UPGRADE' : rawTitle;
+                    })()}
+                </h2>
+                <p className="font-barlow text-gray-300 text-sm md:text-base mt-3 max-w-2xl mx-auto">
+                    {(() => {
+                        const rawSub = String(config?.carouselSubtitle || '').trim();
+                        const legacySubs = ['GARANTA SEU INGRESSO ANTECIPADO'];
+                        return !rawSub || legacySubs.includes(rawSub.toUpperCase())
+                            ? 'Sextas e sábados a Upgrade funciona a madrugada toda.'
+                            : rawSub;
+                    })()}
+                </p>
             </div>
 
             <div className="relative w-full">

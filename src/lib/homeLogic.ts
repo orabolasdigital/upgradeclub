@@ -52,6 +52,8 @@ export function initHomeLogic() {
 
   if (!w.getEventForDate) {
     w.getEventForDate = function(day: number, month: number, year: number) {
+      const dStrRecess = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      if (dStrRecess >= '2026-12-24' && dStrRecess <= '2027-01-01') return null; // Recesso de Fim de Ano
       const date = new Date(year, month, day, 12, 0, 0);
       const wd = date.getDay();
       if (wd === 2 || wd === 3 || wd === 4) return null; // Terça, Quarta e Quinta fechados
@@ -838,12 +840,12 @@ export function initHomeLogic() {
       let advanceLimit = 0;
       const cfg = w.HOME_CONFIG || {};
       
-      // Carrossel de eventos: exibir EXCLUSIVAMENTE os próximos eventos de Sábado (6) e Domingo (0)
+      // Carrossel de eventos (Madrugada Upgrade): exibir EXCLUSIVAMENTE os próximos eventos de Sexta (5) e Sábado (6)
       const targetLimit = 4;
       while (carouselEvents.length < targetLimit && advanceLimit < 90) {
           const dow = checkDate.getDay();
-          // Apenas Sábado (6) e Domingo (0)
-          if (dow === 6 || dow === 0) {
+          // Apenas Sexta (5) e Sábado (6)
+          if (dow === 5 || dow === 6) {
               const ev = w.getEventForDate(checkDate.getDate(), checkDate.getMonth(), checkDate.getFullYear());
               if (ev) {
                   const freq = ev.rawEvent?.frequencyType?.toLowerCase() || '';
@@ -853,8 +855,8 @@ export function initHomeLogic() {
                   const isWeekendEligible = isMensal || isBimestral || freq === 'semanal' || freq === 'especial' || true;
 
                   if (isWeekendEligible && !carouselEvents.find((existing: any) => existing.rawEventId === (ev.rawEvent?.id || ev.id))) {
-                      const cStartParts = String(ev.startTime || ev.rawEvent?.startTime || (dow === 6 ? '21:00' : '16:00')).split(':');
-                      const cStartH = parseInt(cStartParts[0], 10) || (dow === 6 ? 21 : 16);
+                      const cStartParts = String(ev.startTime || ev.rawEvent?.startTime || '21:00').split(':');
+                      const cStartH = parseInt(cStartParts[0], 10) || 21;
                       const cStartM = parseInt(cStartParts[1], 10) || 0;
                       ev.dateISO = new Date(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate(), cStartH, cStartM, 0).toISOString();
                       const m = checkDate.getMonth(); const d = checkDate.getDate();
