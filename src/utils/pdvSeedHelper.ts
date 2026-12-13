@@ -378,6 +378,28 @@ export async function ensurePdvArmariosSeeded(): Promise<{ configsArm: any[]; ar
 
   armariosSeedPromise = (async () => {
     try {
+      // 1. Caminho rápido e atômico via Firebase Admin SDK (1 única chamada, grava todos os 100 armários em batch)
+      try {
+        const res = await fetch('/api/admin/pdv-seed-armarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.success && Array.isArray(data.armariosList) && data.armariosList.length > 0) {
+            armariosSeedDoneInSession = true;
+            return {
+              configsArm: Array.isArray(data.configsArm) && data.configsArm.length > 0 ? data.configsArm : DEFAULT_ARMARIOS_CONFIG,
+              armariosList: data.armariosList,
+            };
+          }
+        }
+      } catch (apiErr) {
+        console.warn('[PDV Seed] Fallback após tentativa /api/admin/pdv-seed-armarios:', apiErr);
+      }
+
+      // 2. Fallback via adminGet / adminList + seed local garantido
       const [pdvDataRaw, armListRaw] = await Promise.all([
         adminGet('system_settings', 'pdv').catch(() => null),
         adminList('pdv_armarios').catch(() => []),

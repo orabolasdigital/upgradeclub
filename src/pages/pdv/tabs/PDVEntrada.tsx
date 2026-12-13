@@ -697,11 +697,15 @@ export function PDVEntrada({ setActiveTab, setActiveComandaId, eventoCaixa, caix
   useEffect(() => {
     fetchArmarios(false);
 
-    // Listener em tempo real sem piscar a tela
+    // Listener em tempo real sem piscar a tela (nunca zera a grade caso venha vazio antes do seed)
     const unsub = onSnapshot(collection(db, 'pdv_armarios'), (snap) => {
-      const liveData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      liveData.sort((a: any, b: any) => parseInt(a.numero) - parseInt(b.numero));
-      setArmarios(liveData);
+      const liveData = snap.docs
+        .filter((d) => d.id !== '_init')
+        .map(d => ({ id: d.id, ...d.data() }));
+      if (liveData.length > 0) {
+        liveData.sort((a: any, b: any) => parseInt(a.numero) - parseInt(b.numero));
+        setArmarios(liveData);
+      }
       setLoading(false);
     }, (err) => {
       console.error("Erro no listener de armários:", err);

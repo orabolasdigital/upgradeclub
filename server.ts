@@ -3059,6 +3059,115 @@ app.post("/api/admin/list", async (req, res) => {
   }
 });
 
+app.post("/api/admin/pdv-seed-armarios", async (req, res) => {
+  try {
+    const admin = await getFirebaseAdmin();
+    const db = await getFirestoreDB(admin);
+
+    const defaultConfig = [
+      { nome: "Fumante", quantidade: 10, icone: "Wind", cor: "#164e63", valor: 0, regras: "" },
+      { nome: "Armário", quantidade: 70, icone: "LockKey", cor: "#1c1a8f", valor: 0, regras: "" },
+      { nome: "Grande", quantidade: 10, icone: "Backpack", cor: "#881337", valor: 0, regras: "" },
+      { nome: "Extra", quantidade: 10, icone: "Package", cor: "#3b0764", valor: 0, regras: "" },
+    ];
+
+    const [confSnap, armSnap] = await Promise.all([
+      db.collection("system_settings").doc("pdv").get(),
+      db.collection("pdv_armarios").get(),
+    ]);
+
+    const pdvData = confSnap.exists ? confSnap.data() || {} : {};
+    let configsArm: any[] = Array.isArray(pdvData.armarios) ? pdvData.armarios : [];
+    const totalConfigured = configsArm.reduce((acc: number, c: any) => acc + Number(c?.quantidade || 0), 0);
+
+    let shouldSaveConfig = false;
+    if (configsArm.length === 0 || configsArm[0]?.nome === "Armário Fumante" || totalConfigured !== 100 || !pdvData.armariosSeededV2) {
+      configsArm = defaultConfig;
+      shouldSaveConfig = true;
+    }
+
+    const existingMap = new Map<string, any>();
+    armSnap.forEach((d: any) => {
+      if (d.id !== "_init") {
+        existingMap.set(d.id, { id: d.id, ...d.data() });
+      }
+    });
+
+    const batch = db.batch ? db.batch() : null;
+    let pendingWrites = 0;
+
+    let count = 1;
+    for (const conf of configsArm) {
+      const qtd = Number(conf.quantidade || 0);
+      for (let i = 0; i < qtd; i++) {
+        const numStr = String(count).padStart(3, "0");
+        const existing = existingMap.get(numStr);
+        if (!existing) {
+          const lockerPayload = {
+            numero: numStr,
+            categoria: conf.nome,
+            icone: conf.icone || "",
+            cor: conf.cor || "#1c1a8f",
+            status: "livre",
+            clienteNome: "",
+            comandaAtualId: "",
+          };
+          if (batch) {
+            batch.set(db.collection("pdv_armarios").doc(numStr), lockerPayload, { merge: true });
+          } else {
+            await db.collection("pdv_armarios").doc(numStr).set(lockerPayload, { merge: true });
+          }
+          existingMap.set(numStr, { id: numStr, ...lockerPayload });
+          pendingWrites++;
+        } else if (existing.status === "livre" && existing.categoria !== conf.nome && !pdvData.armariosSeededV2) {
+          const updatedPayload = {
+            ...existing,
+            categoria: conf.nome,
+            icone: conf.icone || existing.icone || "",
+            cor: conf.cor || existing.cor || "#1c1a8f",
+          };
+          if (batch) {
+            batch.set(db.collection("pdv_armarios").doc(numStr), updatedPayload, { merge: true });
+          } else {
+            await db.collection("pdv_armarios").doc(numStr).set(updatedPayload, { merge: true });
+          }
+          existingMap.set(numStr, { id: numStr, ...updatedPayload });
+          pendingWrites++;
+        }
+        count++;
+      }
+    }
+
+    if (shouldSaveConfig) {
+      const cfgPayload = { armarios: configsArm, armariosSeededV1: true, armariosSeededV2: true };
+      if (batch) {
+        batch.set(db.collection("system_settings").doc("pdv"), cfgPayload, { merge: true });
+      } else {
+        await db.collection("system_settings").doc("pdv").set(cfgPayload, { merge: true });
+      }
+      pendingWrites++;
+    }
+
+    if (batch && pendingWrites > 0) {
+      await batch.commit();
+    }
+
+    const armariosList = Array.from(existingMap.values()).sort(
+      (a: any, b: any) => parseInt(a.numero || a.id, 10) - parseInt(b.numero || b.id, 10)
+    );
+
+    return res.json({
+      success: true,
+      seeded: pendingWrites,
+      configsArm,
+      armariosList,
+    });
+  } catch (e: any) {
+    console.error("[PDV ARMARIOS SEED ERROR]", e);
+    return res.status(500).json({ success: false, error: e?.message || String(e) });
+  }
+});
+
 app.post("/api/admin/list-collections", async (req, res) => {
   try {
     const { adminUsername, adminPassword } = req.body;

@@ -13,8 +13,8 @@ export interface AdminApiResponse {
 }
 
 export async function adminGet(collectionName: string, docId: string): Promise<any> {
-  const adminUsername = sessionStorage.getItem("adminUsername") || "";
-  const adminPassword = sessionStorage.getItem("adminPassword") || "";
+  const adminUsername = sessionStorage.getItem("adminUsername") || localStorage.getItem("adminUsername") || "";
+  const adminPassword = sessionStorage.getItem("adminPassword") || localStorage.getItem("adminPassword") || "";
   try {
     const res = await fetch("/api/admin/get", {
       method: "POST",
@@ -36,8 +36,8 @@ export async function adminGet(collectionName: string, docId: string): Promise<a
 }
 
 export async function adminList(collectionName: string): Promise<any[]> {
-  const adminUsername = sessionStorage.getItem("adminUsername") || "";
-  const adminPassword = sessionStorage.getItem("adminPassword") || "";
+  const adminUsername = sessionStorage.getItem("adminUsername") || localStorage.getItem("adminUsername") || "";
+  const adminPassword = sessionStorage.getItem("adminPassword") || localStorage.getItem("adminPassword") || "";
   try {
     const res = await fetch("/api/admin/list", {
       method: "POST",
