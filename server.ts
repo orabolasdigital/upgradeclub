@@ -2843,28 +2843,6 @@ const OFFICIAL_ADMIN_ACCOUNTS = [
     defaultRoute: "/painel",
     pdvFlow: "default",
   },
-  {
-    id: "recepcao",
-    name: "Recepção",
-    email: "Recepção",
-    aliases: ["recepcao"],
-    hash: "1c3ae5382d9c463da74914d715ff1bdee926784de699a0a9e391403e5a1f7201",
-    role: "custom",
-    accessLevels: ["operacoes"],
-    defaultRoute: "/pdv",
-    pdvFlow: "recepcao",
-  },
-  {
-    id: "barman",
-    name: "Barman",
-    email: "Barman",
-    aliases: ["barman"],
-    hash: "d7fa96b0923a796d06f7c732d3cc3a8b6579b9e4c921748fd3d93ded5e673aff",
-    role: "custom",
-    accessLevels: ["operacoes"],
-    defaultRoute: "/pdv",
-    pdvFlow: "barman",
-  },
 ];
 
 const isBlockedLegacyAdmin = (value?: string) => {
@@ -2873,7 +2851,9 @@ const isBlockedLegacyAdmin = (value?: string) => {
     norm.includes("anderson") ||
     norm.includes("marcelo") ||
     norm.includes("freela") ||
-    norm.includes("frila")
+    norm.includes("frila") ||
+    norm.includes("recepcao") ||
+    norm.includes("barman")
   );
 };
 

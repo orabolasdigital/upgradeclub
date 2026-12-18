@@ -54,26 +54,26 @@ export function AdminAcessosConfig({ onBack }: { onBack: () => void }) {
 
       let fetched = await adminList('admin_users');
 
-      // Remove qualquer resquício de Anderson, Marcelo ou Freela da base e da lista exibida
-      const legacyDocs = fetched.filter((u: any) => {
-        const n = normalizeName(u.name || u.email || u.id);
-        return n.includes('anderson') || n.includes('marcelo') || n.includes('freela') || n.includes('frila');
-      });
+      // Remove qualquer resquício de contas removidas (Anderson, Marcelo, Freela, Recepção e Barman)
+      const isRemovedAccount = (n: string) =>
+        n.includes('anderson') ||
+        n.includes('marcelo') ||
+        n.includes('freela') ||
+        n.includes('frila') ||
+        n.includes('recepcao') ||
+        n.includes('barman');
+
+      const legacyDocs = fetched.filter((u: any) => isRemovedAccount(normalizeName(u.name || u.email || u.id)));
       for (const leg of legacyDocs) {
         if (leg.id) {
           await adminDelete('admin_users', leg.id).catch(() => {});
         }
       }
 
-      fetched = fetched.filter((u: any) => {
-        const n = normalizeName(u.name || u.email || u.id);
-        return !n.includes('anderson') && !n.includes('marcelo') && !n.includes('freela') && !n.includes('frila');
-      });
+      fetched = fetched.filter((u: any) => !isRemovedAccount(normalizeName(u.name || u.email || u.id)));
 
       let hasSuporte = false;
       let hasRodrigo = false;
-      let hasRecepcao = false;
-      let hasBarman = false;
 
       for (const u of fetched) {
         const n = normalizeName(u.name || u.email);
@@ -82,12 +82,6 @@ export function AdminAcessosConfig({ onBack }: { onBack: () => void }) {
         }
         if (n.includes('rodrigo')) {
           hasRodrigo = true;
-        }
-        if (n.includes('recepcao')) {
-          hasRecepcao = true;
-        }
-        if (n.includes('barman')) {
-          hasBarman = true;
         }
       }
 
@@ -129,43 +123,7 @@ export function AdminAcessosConfig({ onBack }: { onBack: () => void }) {
         } as any);
       }
 
-      if (!hasRecepcao) {
-        const payload = {
-          name: 'Recepção',
-          email: 'Recepção',
-          password: '1c3ae5382d9c463da74914d715ff1bdee926784de699a0a9e391403e5a1f7201',
-          role: 'custom',
-          accessLevels: ['operacoes'],
-          defaultRoute: '/pdv',
-          pdvFlow: 'recepcao',
-          createdAt: new Date().toISOString()
-        };
-        const docRef = await adminSave('admin_users', 'recepcao', payload);
-        fetched.push({
-          id: docRef.success && docRef.id ? docRef.id : 'recepcao',
-          ...payload
-        } as any);
-      }
-
-      if (!hasBarman) {
-        const payload = {
-          name: 'Barman',
-          email: 'Barman',
-          password: 'd7fa96b0923a796d06f7c732d3cc3a8b6579b9e4c921748fd3d93ded5e673aff',
-          role: 'custom',
-          accessLevels: ['operacoes'],
-          defaultRoute: '/pdv',
-          pdvFlow: 'barman',
-          createdAt: new Date().toISOString()
-        };
-        const docRef = await adminSave('admin_users', 'barman', payload);
-        fetched.push({
-          id: docRef.success && docRef.id ? docRef.id : 'barman',
-          ...payload
-        } as any);
-      }
-
-      const orderMap: Record<string, number> = { suporte: 0, rodrigo: 1, recepcao: 2, barman: 3 };
+      const orderMap: Record<string, number> = { suporte: 0, rodrigo: 1 };
       fetched.sort((a: any, b: any) => {
         const aKey = normalizeName(a.name || a.id);
         const bKey = normalizeName(b.name || b.id);

@@ -293,13 +293,11 @@ const resolvePdvFlowForUser = (username?: string | null, userObj?: any): "recepc
 
 export const DEFAULT_PUBLIC_USERS = [
   { id: "suporte", name: "SUPORTE", email: "orabolasdigital", defaultRoute: "/painel", pdvFlow: "default" },
-  { id: "rodrigo", name: "Rodrigo", email: "Rodrigo", defaultRoute: "/painel", pdvFlow: "default" },
-  { id: "recepcao", name: "Recepção", email: "Recepção", defaultRoute: "/pdv", pdvFlow: "recepcao" },
-  { id: "barman", name: "Barman", email: "Barman", defaultRoute: "/pdv", pdvFlow: "barman" }
+  { id: "rodrigo", name: "Rodrigo", email: "Rodrigo", defaultRoute: "/painel", pdvFlow: "default" }
 ];
 
 const getInitialPublicUsers = (): any[] => {
-  // Garante sempre exatamente os 4 usuários oficiais sem resquícios em cache local
+  // Garante sempre exatamente os 2 usuários oficiais (SUPORTE e Rodrigo) sem resquícios em cache local
   try {
     localStorage.setItem("upgrade_admin_public_users", JSON.stringify(DEFAULT_PUBLIC_USERS));
   } catch {
@@ -360,14 +358,14 @@ export function AdminDashboard() {
 
     sessionStorage.setItem("adminDemoReadOnly", "true");
     const startedKey = "adminDemoStartedAt";
-    let startedAt = Number(sessionStorage.getItem(startedKey) || 0);
-    if (!startedAt || Number.isNaN(startedAt)) {
-      startedAt = Date.now();
-      sessionStorage.setItem(startedKey, String(startedAt));
+    const initialStored = Number(sessionStorage.getItem(startedKey) || 0);
+    if (!initialStored || Number.isNaN(initialStored)) {
+      sessionStorage.setItem(startedKey, String(Date.now()));
     }
 
     const tick = () => {
-      const elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
+      const currentStartedAt = Number(sessionStorage.getItem(startedKey) || Date.now());
+      const elapsedSec = Math.floor((Date.now() - currentStartedAt) / 1000);
       const remaining = Math.max(0, DEMO_DURATION_SECONDS - elapsedSec);
       setDemoSecondsLeft(remaining);
       if (remaining <= 0) {
@@ -500,21 +498,23 @@ export function AdminDashboard() {
     };
   };
 
+  const handleExtendDemo = () => {
+    const now = Date.now();
+    sessionStorage.setItem("adminDemoStartedAt", String(now));
+    setDemoSecondsLeft(DEMO_DURATION_SECONDS);
+    setDemoExpired(false);
+    setDelayedUpgradePopup(null);
+  };
+
   const completeAdminLogin = (cleanUser: string, cleanPass: string, userObj?: any) => {
-    const pdvFlow = resolvePdvFlowForUser(cleanUser, userObj);
     setIsAuthenticated(true);
     if (userObj) setCurrentAdminUser(userObj);
     sessionStorage.setItem("adminAuth", "true");
     sessionStorage.setItem("adminUsername", userObj?.email || cleanUser);
     sessionStorage.setItem("adminDisplayName", userObj?.name || cleanUser);
     sessionStorage.setItem("adminPassword", cleanPass);
-    sessionStorage.setItem("adminPdvFlow", pdvFlow);
+    sessionStorage.setItem("adminPdvFlow", "default");
     window.dispatchEvent(new Event("adminAuthChange"));
-
-    // Recepção e Barman entram diretamente no Balcão PDV com seus fluxos dedicados
-    if (pdvFlow === "recepcao" || pdvFlow === "barman") {
-      navigate("/pdv", { replace: true });
-    }
   };
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
@@ -528,7 +528,9 @@ export function AdminDashboard() {
       lowerUser.includes("anderson") ||
       lowerUser.includes("marcelo") ||
       lowerUser.includes("freela") ||
-      lowerUser.includes("frila")
+      lowerUser.includes("frila") ||
+      lowerUser.includes("recepcao") ||
+      lowerUser.includes("barman")
     ) {
       setLoginError("Credenciais inválidas.");
       return;
@@ -698,16 +700,16 @@ export function AdminDashboard() {
 
   const isSuporte = isSuporteUser;
 
-  const isModuleUnlocked = (modKey: CommercialModuleKey) => {
-    if (isSuporte) return true;
-    return Boolean(modules?.[modKey]);
+  // Para qualquer login fora do Suporte (ex: Rodrigo), todos os boxes e grupos ficam com cadeado indicando acesso restrito/degustação
+  const isModuleUnlocked = (_modKey: CommercialModuleKey) => {
+    return isSuporte;
   };
 
   const checkAccess = (tab: string | null) => {
     if (!tab) return true;
     if (isSuporte) return true;
-    // Em modo degustação (5 minutos), logins fora do Suporte podem visualizar os módulos em modo somente leitura até o tempo acabar
-    return !demoExpired;
+    // Em modo degustação (5 minutos renováveis), logins fora do Suporte podem explorar os módulos em modo somente leitura
+    return true;
   };
 
   const currentAccess = checkAccess(activeTab);
@@ -720,30 +722,6 @@ export function AdminDashboard() {
   return (
     <div className="min-h-screen bg-[var(--theme-bg-primary,#000000)] text-[var(--theme-text-primary,#ffffff)] pt-24 pb-24 painel-controle">
       <div className={`w-full mx-auto ${activeTab === 'bar' || activeTab === 'relatorios' || activeTab === 'pdv' ? 'max-w-[98vw] px-2 md:px-4' : 'max-w-[1400px] px-4 md:px-8'}`}>
-        {/* Barra de Degustação (5 min, somente leitura) para logins fora do Suporte */}
-        {!isSuporte && (
-          <div className="mb-6 p-3.5 rounded-xl border border-[#3b4cff]/40 bg-[#0d1224] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-gray-200">
-              <i className="ph-fill ph-clock-countdown text-lg"></i>
-              <span>
-                <strong className="text-white uppercase">Modo Degustação (Somente Leitura):</strong>{" "}
-                você pode explorar o painel sem gravar alterações. Tempo restante:{" "}
-                <strong className="text-[#60a5fa] font-mono text-sm">
-                  {demoMinutesStr}:{demoSecondsStr}
-                </strong>
-              </span>
-            </div>
-            <a
-              href={supportWhatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-black font-bold text-xs uppercase tracking-wider shrink-0 transition-colors"
-            >
-              Contratar no WhatsApp
-            </a>
-          </div>
-        )}
-
         {demoBlockedNotice && (
           <div className="mb-4 p-3 rounded-lg border border-amber-500/50 bg-amber-950/60 text-amber-200 text-xs sm:text-sm flex items-center justify-between gap-3">
             <span>{demoBlockedNotice}</span>
@@ -1743,16 +1721,48 @@ export function AdminDashboard() {
         </div>
       )}
 
-      {/* Popup de Contratação após 5 minutos de degustação para logins fora do Suporte */}
+      {/* Tag flutuante discreta de Modo Degustação (Somente Leitura) posicionada ao lado do botão de cookie */}
+      {!isSuporte && (
+        <div
+          className="fixed bottom-4 left-16 z-40 max-w-[calc(100vw-5rem)] rounded-full border border-[#3b4cff]/50 bg-[#090c14]/95 backdrop-blur-md px-3.5 py-2 shadow-lg flex items-center gap-2.5 text-[11px] text-gray-200"
+          title="Modo Degustação (Somente Leitura)"
+        >
+          <i className="ph-fill ph-lock-simple text-[#3b4cff] text-sm shrink-0"></i>
+          <span className="truncate font-oswald uppercase tracking-wider text-white">
+            Modo Degustação <span className="hidden sm:inline text-gray-400">(Somente Leitura)</span>
+          </span>
+          <span className="font-mono font-bold text-[#60a5fa] shrink-0">
+            {demoMinutesStr}:{demoSecondsStr}
+          </span>
+          <a
+            href={supportWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2.5 py-1 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-black font-extrabold text-[10px] uppercase tracking-wider shrink-0 transition-colors"
+          >
+            Contratar
+          </a>
+        </div>
+      )}
+
+      {/* Popup de Contratação após 5 minutos de degustação (fechável para renovar por mais 5 minutos) */}
       {!isSuporte && demoExpired && (
         <div className="fixed inset-0 z-[1000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-2xl border border-[#3b4cff]/50 bg-[#090c14] p-8 text-center space-y-5">
+          <div className="max-w-md w-full rounded-2xl border border-[#3b4cff]/50 bg-[#090c14] p-8 text-center space-y-5 relative">
+            <button
+              type="button"
+              onClick={handleExtendDemo}
+              aria-label="Fechar e continuar por mais 5 minutos"
+              className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border border-white/15 bg-black/50 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer"
+            >
+              <i className="ph ph-x text-base"></i>
+            </button>
             <div className="w-16 h-16 mx-auto rounded-full bg-[#1c1a8f]/25 border border-[#3b4cff]/50 flex items-center justify-center">
               <i className="ph-fill ph-lock-simple text-3xl"></i>
             </div>
             <h2 className="text-2xl text-white uppercase">Tempo de Degustação Encerrado</h2>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Seu período demonstrativo de <strong>5 minutos</strong> terminou. Para liberar o acesso completo com gravação de dados e ativar os módulos do painel, fale agora com o nosso Suporte pelo WhatsApp.
+              Seu período demonstrativo de <strong>5 minutos</strong> chegou ao fim. Para liberar o acesso completo com gravação de dados e ativar os módulos do painel, fale com o Suporte no WhatsApp ou feche para continuar explorando por mais 5 minutos.
             </p>
             <div className="flex flex-col gap-3 pt-2">
               <a
@@ -1762,12 +1772,19 @@ export function AdminDashboard() {
                 className="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-black font-extrabold text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
               >
                 <i className="ph-fill ph-whatsapp-logo text-lg"></i>
-                Falar com o Suporte no WhatsApp
+                Contratar no WhatsApp do Suporte
               </a>
               <button
                 type="button"
+                onClick={handleExtendDemo}
+                className="w-full py-2.5 px-4 rounded-xl border border-[#3b4cff]/40 bg-[#1c1a8f]/15 hover:bg-[#1c1a8f]/30 text-white text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+              >
+                Fechar e continuar por mais 5 minutos
+              </button>
+              <button
+                type="button"
                 onClick={handleLogout}
-                className="w-full py-2.5 px-4 rounded-xl border border-white/15 text-gray-400 hover:text-white text-xs uppercase tracking-wider cursor-pointer"
+                className="w-full py-2 px-4 text-gray-500 hover:text-gray-300 text-[11px] uppercase tracking-wider cursor-pointer"
               >
                 Sair do Painel
               </button>
@@ -1806,8 +1823,8 @@ function AdminCard({
     <>
       {locked && (
         <span
-          className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#1c1a8f]/25 border border-[#3b4cff]/45 flex items-center justify-center z-10"
-          title="Módulo não contratado (disponível em modo degustação)"
+          className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#1c1a8f]/30 border border-[#3b4cff]/55 text-white flex items-center justify-center z-10"
+          title="Acesso restrito (modo degustação somente leitura)"
         >
           <i className="ph-fill ph-lock-simple text-sm"></i>
         </span>
