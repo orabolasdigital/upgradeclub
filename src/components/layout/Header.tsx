@@ -120,7 +120,7 @@ export function Header() {
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <UserCircle size={22} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                <UserCircle size={22} weight="duotone" style={{ fill: '#3b4cff' }} />
               )}
               <span className="font-oswald text-base tracking-wide text-white">{firstName}</span>
             </Link>
@@ -132,7 +132,7 @@ export function Header() {
               }} 
               className="text-xs font-oswald text-gray-400 hover:text-[#d10a0a] uppercase transition-colors px-3 py-2 flex items-center gap-2 min-h-[40px]"
             >
-              <SignOut size={16} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+              <SignOut size={16} weight="duotone" style={{ fill: '#3b4cff' }} />
               <span>Sair da Conta</span>
             </button>
           </div>
@@ -153,7 +153,7 @@ export function Header() {
                 referrerPolicy="no-referrer"
               />
             ) : (
-              <UserCircle size={19} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+              <UserCircle size={19} weight="duotone" style={{ fill: '#3b4cff' }} />
             )}
             <span>{firstName}</span>
           </Link>
@@ -166,7 +166,7 @@ export function Header() {
             className="text-xs font-oswald text-gray-400 hover:text-[#d10a0a] uppercase transition-colors px-1.5 py-1 flex items-center gap-1"
             title="Sair da Conta"
           >
-            <SignOut size={15} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+            <SignOut size={15} weight="duotone" style={{ fill: '#3b4cff' }} />
             <span>Sair</span>
           </button>
         </div>
@@ -183,7 +183,7 @@ export function Header() {
         } 
         onClick={isMobile ? toggleMenu : undefined}
       >
-        <UserCircle size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+        <UserCircle size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
         <span className="font-oswald font-bold tracking-wider uppercase text-xs text-white">Membros</span>
       </Link>
     );
@@ -195,13 +195,12 @@ export function Header() {
 
   return (
     <>
-      {/* Definição de gradiente azul -> vermelho compartilhado pelos ícones do cabeçalho */}
+      {/* Cor azul padrão (#3b4cff) compartilhada pelos ícones do cabeçalho */}
       <svg width="0" height="0" className="absolute pointer-events-none opacity-0" aria-hidden="true">
         <defs>
           <linearGradient id="rg-header-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4f66ff" />
-            <stop offset="55%" stopColor="#b02260" />
-            <stop offset="100%" stopColor="#e61919" />
+            <stop offset="0%" stopColor="#3b4cff" />
+            <stop offset="100%" stopColor="#3b4cff" />
           </linearGradient>
         </defs>
       </svg>
@@ -214,49 +213,49 @@ export function Header() {
           <nav className="rg-nav-desktop">
               {(!visibility || visibility.Sobre) && (
                 <Link to="/sobre" className={`nav-item ${isRouteActive('/sobre') ? 'active' : ''}`}>
-                    <Compass size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Compass size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Sobre</span>
                 </Link>
               )}
               {(!visibility || visibility.Galeria) && (
                 <Link to="/galeria" className={`nav-item ${isRouteActive('/galeria') ? 'active' : ''}`}>
-                    <Images size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Images size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Galeria</span>
                 </Link>
               )}
               {(!visibility || visibility.Agenda) && (
                 <Link to="/agenda" className={`nav-item ${isRouteActive('/agenda') ? 'active' : ''}`}>
-                    <CalendarCheck size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <CalendarCheck size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Agenda</span>
                 </Link>
               )}
               {(!visibility || visibility.Locacao) && (
                 <Link to="/locacao" className={`nav-item ${isRouteActive('/locacao') ? 'active' : ''}`}>
-                    <Key size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Key size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Locação</span>
                 </Link>
               )}
               {(!visibility || visibility.Guias) && (
                 <Link to="/guias" className={`nav-item ${isRouteActive('/guias') ? 'active' : ''}`}>
-                    <BookOpenText size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <BookOpenText size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Guias</span>
                 </Link>
               )}
               {(!visibility || visibility.Regras) && (
                 <Link to="/regras" className={`nav-item ${isRouteActive('/regras') ? 'active' : ''}`}>
-                    <ShieldCheck size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <ShieldCheck size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Regras</span>
                 </Link>
               )}
               {(!visibility || visibility.Loja) && (
                 <Link to="/loja" className={`nav-item ${isRouteActive('/loja') ? 'active' : ''}`}>
-                    <ShoppingBagOpen size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <ShoppingBagOpen size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span>Loja</span>
                 </Link>
               )}
               {(!visibility || visibility.Promocoes !== false) && (
                 <Link to="/promocoes" className={`nav-item ${isRouteActive('/promocoes') ? 'active' : ''}`}>
-                    <Ticket size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Ticket size={17} weight="duotone" style={{ fill: '#3b4cff' }} />
                     <span className="text-white">Promoções</span>
                 </Link>
               )}
@@ -273,7 +272,7 @@ export function Header() {
                       title="Painel de Controle" 
                       aria-label="Painel de Controle"
                     >
-                      <Gear size={19} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="!w-[19px] !h-[19px]" />
+                      <Gear size={19} weight="duotone" style={{ fill: '#3b4cff' }} className="!w-[19px] !h-[19px]" />
                     </a>
                   ) : (
                     <Link 
@@ -282,7 +281,7 @@ export function Header() {
                       title="Painel de Controle" 
                       aria-label="Painel de Controle"
                     >
-                      <Gear size={19} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="!w-[19px] !h-[19px]" />
+                      <Gear size={19} weight="duotone" style={{ fill: '#3b4cff' }} className="!w-[19px] !h-[19px]" />
                     </Link>
                   )}
               </div>
@@ -309,61 +308,61 @@ export function Header() {
               
               {(!visibility || visibility.Sobre) && (
                 <Link to="/sobre" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Compass size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Compass size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Sobre o Clube</span>
                 </Link>
               )}
               {(!visibility || visibility.Galeria) && (
                 <Link to="/galeria" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Images size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Images size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Galeria</span>
                 </Link>
               )}
               {(!visibility || visibility.Agenda) && (
                 <Link to="/agenda" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <CalendarCheck size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <CalendarCheck size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Agenda de Festas</span>
                 </Link>
               )}
               {(!visibility || visibility.Locacao) && (
                 <Link to="/locacao" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Key size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Key size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Locação</span>
                 </Link>
               )}
               {(!visibility || visibility.Massagem) && (
                 <Link to="/massagem" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <HandHeart size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <HandHeart size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Massagem</span>
                 </Link>
               )}
               {(!visibility || visibility.Guias) && (
                 <Link to="/guias" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <BookOpenText size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <BookOpenText size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Guias &amp; Blog</span>
                 </Link>
               )}
               {(!visibility || visibility.Regras) && (
                 <Link to="/regras" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <ShieldCheck size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <ShieldCheck size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Regras da Casa</span>
                 </Link>
               )}
               {(!visibility || visibility.Cardapio) && (
                 <Link to="/cardapio" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Martini size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Martini size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Cardápio do Bar</span>
                 </Link>
               )}
               {(!visibility || visibility.Loja) && (
                 <Link to="/loja" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <ShoppingBagOpen size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <ShoppingBagOpen size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span>Loja Oficial</span>
                 </Link>
               )}
               {(!visibility || visibility.Promocoes !== false) && (
                 <Link to="/promocoes" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Ticket size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Ticket size={20} weight="duotone" style={{ fill: '#3b4cff' }} className="shrink-0" />
                     <span className="text-white font-bold">Promoções Vigentes</span>
                 </Link>
               )}

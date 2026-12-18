@@ -149,17 +149,6 @@ export function Rules() {
          noindex={config?.seoNoindex || false}
          ogDescription={config.ogDescription}
       />
-      {/* Gradiente azul -> vermelho para os ícones da página de regras */}
-      <svg width="0" height="0" className="absolute pointer-events-none opacity-0" aria-hidden="true">
-        <defs>
-          <linearGradient id="rg-rules-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4f66ff" />
-            <stop offset="55%" stopColor="#b02260" />
-            <stop offset="100%" stopColor="#e61919" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       <section className="rules-primary-font w-full max-w-7xl mx-auto px-4 lg:px-8 py-10 md:py-20 flex flex-col gap-8">
          <PromoBannerRenderer page="regras" position="top" />
         
@@ -175,7 +164,7 @@ export function Rules() {
               >
                   <div className="flex flex-row items-center gap-3.5 border-b border-white/10 pb-5 w-full justify-start">
                       <div className="flex items-center justify-center shrink-0">
-                        <IconComponent className="w-7 h-7 md:w-9 md:h-9" weight="duotone" style={{ fill: 'url(#rg-rules-icon-grad)' }} />
+                        <IconComponent className="w-7 h-7 md:w-9 md:h-9" weight="duotone" style={{ fill: '#3b4cff' }} />
                       </div>
                       <h2 className="font-alfa font-normal text-xl md:text-2xl text-white uppercase leading-snug tracking-wide">
                           {block.title}

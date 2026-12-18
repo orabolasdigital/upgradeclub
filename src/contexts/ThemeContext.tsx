@@ -115,7 +115,7 @@ export const DEFAULT_THEME: ThemeConfig = {
 export const UPGRADE_CLUB_OFFICIAL_PRESET = {
   id: 'upgrade_club_varsity_oficial',
   name: 'Upgrade Club (Layout Oficial Atual)',
-  description: 'Varsity Regular com contorno diagonal Azul Royal (#1c1a8f -> #3b4cff) e Vermelho Carmesim (#d10a0a), boxes escuros #02040a, Arial/DM Sans negrito e ícones degradê.',
+  description: 'Varsity Regular com contorno diagonal Azul Royal (#1c1a8f -> #3b4cff) e Vermelho Carmesim (#d10a0a), boxes escuros #02040a, Arial/DM Sans negrito e ícones em azul padrão (#3b4cff).',
   theme: DEFAULT_THEME,
 };
 

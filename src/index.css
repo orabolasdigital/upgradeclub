@@ -660,10 +660,10 @@ input, textarea { -webkit-user-select: auto; user-select: auto; }
 .rg-nav-desktop { display: flex; gap: 20px; align-items: center; }
 .nav-item { position: relative; display: flex; align-items: center; gap: 7px; text-decoration: none; color: #dbe3f8; text-transform: uppercase; font-weight: 600; font-size: var(--font-size-menu); letter-spacing: var(--letter-spacing); transition: var(--transition); opacity: 0.9; cursor: pointer; white-space: nowrap; }
 .rg-nav-desktop .nav-item:not(.neon-btn-outline) { padding: 6px 0; }
-.nav-item svg { width: 17px; height: 17px; transition: var(--transition); flex-shrink: 0; fill: url(#rg-header-icon-grad); }
-.nav-item .nav-icon-idle { fill: url(#rg-header-icon-grad); }
+.nav-item svg { width: 17px; height: 17px; transition: var(--transition); flex-shrink: 0; fill: var(--neon-blue-bright, #3b4cff); }
+.nav-item .nav-icon-idle { fill: var(--neon-blue-bright, #3b4cff); }
 .nav-item:hover, .nav-item.active { color: #ffffff; opacity: 1; }
-.nav-item:hover svg, .nav-item.active svg { transform: translateY(-1px); fill: url(#rg-header-icon-grad) !important; }
+.nav-item:hover svg, .nav-item.active svg { transform: translateY(-1px); fill: var(--neon-blue-bright, #3b4cff) !important; }
 .rg-nav-desktop .nav-item:not(.neon-btn-outline)::after {
     content: "";
     position: absolute;
@@ -1404,16 +1404,22 @@ body:not(.pdv-light-mode) .painel-controle :is(button, a):is([class~="border"], 
   box-shadow: none !important;
 }
 
-/* Mantém exclusivamente os ícones do Painel de Controles com o degradê oficial */
-.painel-controle i.ph,
-.painel-controle i.ph-fill,
-.painel-controle i.ph-bold,
-.painel-controle i.ph-duotone {
-  background: var(--neon-border-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
+/* Mantém todos os ícones do Painel de Controles na cor azul padrão do sistema */
+.painel-controle i.ph:not(.no-icon-grad),
+.painel-controle i.ph-fill:not(.no-icon-grad),
+.painel-controle i.ph-bold:not(.no-icon-grad),
+.painel-controle i.ph-duotone:not(.no-icon-grad) {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--neon-blue-bright, #3b4cff) !important;
+  -webkit-text-fill-color: var(--neon-blue-bright, #3b4cff) !important;
+}
+
+.painel-controle a[class*="bg-[#25D366]"] i,
+.painel-controle button[class*="bg-[#25D366]"] i {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
 }
 
 /* MARQUEE CONTÍNUO LENTO (DIREITA PARA ESQUERDA) PARA NA MÍDIA */
@@ -1816,16 +1822,16 @@ body:not(.pdv-light-mode) .painel-controle :is(button, a):is([class~="border"], 
   letter-spacing: 0.04em !important;
 }
 
-/* DEGRADÊ GLOBAL AZUL -> VERMELHO PARA TODOS OS ÍCONES DO SITE E PAINEL DE CONTROLE */
+/* COR ÚNICA AZUL PADRÃO (#3b4cff) PARA TODOS OS ÍCONES DO SITE E PAINEL DE CONTROLE */
 i[class^="ph-"],
 i[class*=" ph-"],
 i.ph {
   display: inline-block;
-  background: linear-gradient(135deg, #4f66ff 0%, #9b1240 52%, #e61919 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: var(--neon-blue-bright, #3b4cff) !important;
+  color: var(--neon-blue-bright, #3b4cff) !important;
 }
 
 .grid-link-box:hover i[class^="ph-"],
@@ -1840,7 +1846,7 @@ i.ph {
 }
 
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) {
-  fill: url(#rg-global-icon-grad-256) !important;
+  fill: var(--neon-blue-bright, #3b4cff) !important;
 }
 
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) path,
@@ -1848,7 +1854,7 @@ svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-i
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) rect,
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polygon,
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polyline {
-  fill: url(#rg-global-icon-grad-256) !important;
+  fill: var(--neon-blue-bright, #3b4cff) !important;
 }
 
 svg.lucide:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) path,
@@ -1863,11 +1869,11 @@ svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):
 svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polygon,
 svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polyline,
 svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) line {
-  stroke: url(#rg-global-icon-grad-24) !important;
+  stroke: var(--neon-blue-bright, #3b4cff) !important;
 }
 
 svg[viewBox="0 0 24 24"]:not(.lucide):not([fill="none"]):not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) {
-  fill: url(#rg-global-icon-grad-24) !important;
+  fill: var(--neon-blue-bright, #3b4cff) !important;
 }
 
 

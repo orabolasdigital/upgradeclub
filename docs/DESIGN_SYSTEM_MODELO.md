@@ -118,7 +118,7 @@ Este documento reúne **todos os tokens, regras tipográficas, superfícies, gra
 ## 6. Ícones, Navegação e Layout
 
 - **Biblioteca de Ícones:** Phosphor Icons (`@phosphor-icons/react` e classes `ph` / `ph-fill`).
-- **Ícones do Cabeçalho:** `17px × 17px` preenchidos com gradiente SVG `url(#rg-header-icon-grad)` (Azul `#3b4cff` → Vermelho `#d10a0a`).
+- **Cor Padrão dos Ícones:** Azul padrão único do sistema (`#3b4cff` / `var(--neon-blue-bright)`) em todas as páginas do site, cabeçalho e Painel de Controles (sem degradê).
 - **Cabeçalho Fixo (`.rg-header`):** Altura `84px` no desktop (`padding: 0 40px`, `gap: 4vw`) e `72px` no mobile (`padding: 0 20px`), com `backdrop-filter: blur(14px)` ao rolar.
 - **Menu Mobile (`.rg-nav-mobile`):** Gaveta lateral direita (`85vw`, `max-width: 340px`), fundo `linear-gradient(180deg, #03060e 0%, #000000 100%)`, borda esquerda `1.5px solid #1c1a8f`.
 - **Container Padrão:** `max-w-[1400px] mx-auto px-4 md:px-8` (e `max-w-[98vw]` para telas densas como Bar, Relatórios e PDV).
