@@ -3903,17 +3903,21 @@ app.get("/api/public/checkout-config", async (req, res) => {
     const admin = await getFirebaseAdmin();
     const db = await getFirestoreDB(admin);
     const config = await getMPConfigAsync(db);
-    let commercialModules = {
+    let commercialModules: any = {
       presenca: { active: true, price: 2500, status: "ativo" },
       operacoes: { active: true, price: 3000, status: "ativo" },
       retencao: { active: true, price: 2500, status: "ativo" },
-      expansao: { active: true, price: 2000, status: "ativo" }
+      expansao: { active: true, price: 2000, status: "ativo" },
+      personalizacao: { active: false, price: 1500, status: "inativo" }
     };
 
     try {
       const modulesDoc = await db.collection("settings").doc("commercial_modules").get();
       if (modulesDoc.exists) {
-        commercialModules = modulesDoc.data();
+        commercialModules = {
+          ...commercialModules,
+          ...(modulesDoc.data() || {})
+        };
       } else {
         await db.collection("settings").doc("commercial_modules").set(commercialModules);
       }
@@ -3941,12 +3945,14 @@ app.get("/api/public/checkout-config", async (req, res) => {
         operacoes: true,
         retencao: true,
         expansao: true,
+        personalizacao: false,
       },
       commercialModules: {
         presenca: { active: true, price: 2500, status: "ativo" },
         operacoes: { active: true, price: 3000, status: "ativo" },
         retencao: { active: true, price: 2500, status: "ativo" },
         expansao: { active: true, price: 2000, status: "ativo" },
+        personalizacao: { active: false, price: 1500, status: "inativo" },
       },
     });
   }

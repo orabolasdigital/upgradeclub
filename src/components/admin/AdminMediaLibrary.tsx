@@ -17,9 +17,13 @@ interface DriveLinkItem {
 const OTHER_PROJECT_PATTERNS = [
   "rgbarclub",
   "rg-bar-club",
+  "rg_bar_club",
   "sohoclub",
   "soho-club",
   "wixstatic.com/media/02c8e0_c9",
+  "/images/rg-",
+  "/images/combo-rg",
+  "/products/rg-",
 ];
 
 function isOtherProjectUrl(url: string): boolean {
@@ -29,21 +33,42 @@ function isOtherProjectUrl(url: string): boolean {
 
 function detectMediaType(url: string): "image" | "video" | "media" {
   const lower = String(url || "").toLowerCase();
-  if (/\.(mp4|webm|mov|m3u8)(\?|$)/.test(lower) || lower.includes("youtube.com") || lower.includes("youtu.be") || lower.includes("vimeo.com")) {
+  if (
+    /\.(mp4|webm|mov|m3u8)(\?|$)/.test(lower) ||
+    lower.includes("youtube.com") ||
+    lower.includes("youtu.be") ||
+    lower.includes("vimeo.com") ||
+    lower.includes("/videos/")
+  ) {
     return "video";
   }
-  if (/\.(png|jpe?g|webp|gif|svg|avif)(\?|$)/.test(lower) || lower.includes("/products/") || lower.includes("/images/") || lower.includes("firebasestorage") || lower.includes("unsplash.com") || lower.includes("wixstatic.com/media")) {
+  if (
+    /\.(png|jpe?g|webp|gif|svg|avif)(\?|$)/.test(lower) ||
+    lower.includes("/products/") ||
+    lower.includes("/images/") ||
+    lower.includes("/drive/") ||
+    lower.includes("/djs/") ||
+    lower.includes("firebasestorage") ||
+    lower.includes("unsplash.com") ||
+    lower.includes("wixstatic.com/media")
+  ) {
     return "image";
   }
   return "media";
 }
 
 function extractUrlsFromObject(obj: any, found: Set<string>, depth = 0) {
-  if (!obj || depth > 4) return;
+  if (!obj || depth > 6) return;
   if (typeof obj === "string") {
     const s = obj.trim();
     if (
-      (s.startsWith("http://") || s.startsWith("https://") || s.startsWith("/images/") || s.startsWith("/products/") || s.startsWith("/djs/")) &&
+      (s.startsWith("http://") ||
+        s.startsWith("https://") ||
+        s.startsWith("/images/") ||
+        s.startsWith("/products/") ||
+        s.startsWith("/djs/") ||
+        s.startsWith("/drive/") ||
+        s.startsWith("/videos/")) &&
       (detectMediaType(s) === "image" || detectMediaType(s) === "video")
     ) {
       found.add(s);
@@ -74,17 +99,25 @@ export function AdminMediaLibrary({ onBack }: { onBack?: () => void }) {
   const [search, setSearch] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [confirmCleanup, setConfirmCleanup] = useState(false);
 
   const loadAllMediaLinks = async () => {
     setLoading(true);
     try {
       const scanCollections = [
-        { col: "events", label: "Eventos" },
-        { col: "interativos", label: "Interativos/DJs" },
-        { col: "pdv_produtos", label: "Produtos Bar/PDV" },
+        { col: "events", label: "Eventos / Agenda" },
+        { col: "interativos", label: "Interativos e DJs" },
+        { col: "pdv_produtos", label: "Bar / PDV" },
+        { col: "bar_items", label: "Cardápio Bar" },
         { col: "gallery", label: "Galeria" },
+        { col: "guides", label: "Guias" },
+        { col: "loja", label: "Loja Oficial" },
+        { col: "promocoes", label: "Promoções" },
         { col: "page_banners", label: "Banners" },
-        { col: "admin_config", label: "Configurações" },
+        { col: "settings", label: "Páginas / Configurações" },
+        { col: "site-content", label: "Conteúdos do Site" },
+        { col: "clipping", label: "Clipping" },
+        { col: "admin_config", label: "Configurações Admin" },
       ];
 
       const [driveDocs, ...scannedResults] = await Promise.all([
@@ -204,12 +237,12 @@ export function AdminMediaLibrary({ onBack }: { onBack?: () => void }) {
       setFeedback({ type: "err", text: "Este link está em uso direto em um módulo do projeto; remova-o primeiro no módulo correspondente." });
       return;
     }
-    if (!window.confirm(`Remover o link "${item.name}" do Drive?`)) return;
     const res = await adminDelete("drive_files", item.id);
     if (!res.success) {
       setFeedback({ type: "err", text: res.error || "Não foi possível excluir o link." });
     } else {
       setItems((prev) => prev.filter((i) => i.id !== item.id));
+      setFeedback({ type: "ok", text: `Link "${item.name}" removido do Drive.` });
     }
   };
 
@@ -221,15 +254,14 @@ export function AdminMediaLibrary({ onBack }: { onBack?: () => void }) {
   const handleCleanupUnusedAndLegacy = async () => {
     if (removableItems.length === 0) {
       setFeedback({ type: "ok", text: "Nenhum link sem uso ou de outro projeto encontrado no Drive." });
+      setConfirmCleanup(false);
       return;
     }
-    if (
-      !window.confirm(
-        `Limpar ${removableItems.length} link(s) do Drive que não estão em uso ou pertencem a outros projetos?`
-      )
-    ) {
+    if (!confirmCleanup) {
+      setConfirmCleanup(true);
       return;
     }
+    setConfirmCleanup(false);
     setCleaning(true);
     setFeedback(null);
     let removed = 0;
@@ -295,16 +327,33 @@ export function AdminMediaLibrary({ onBack }: { onBack?: () => void }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleCleanupUnusedAndLegacy}
-          disabled={cleaning || loading}
-          className="px-4 py-2.5 rounded-lg border border-amber-500/40 bg-amber-950/30 text-amber-300 hover:bg-amber-900/40 text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
-        >
-          {cleaning
-            ? "Limpando..."
-            : `Limpar Sem Uso / Outros Projetos (${removableItems.length})`}
-        </button>
+        <div className="flex items-center gap-2">
+          {confirmCleanup && (
+            <button
+              type="button"
+              onClick={() => setConfirmCleanup(false)}
+              className="px-3 py-2.5 rounded-lg border border-white/15 text-gray-300 hover:text-white text-xs uppercase tracking-wider cursor-pointer"
+            >
+              Cancelar
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleCleanupUnusedAndLegacy}
+            disabled={cleaning || loading}
+            className={`px-4 py-2.5 rounded-lg border text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50 ${
+              confirmCleanup
+                ? "border-red-500 bg-[#d10a0a] text-white"
+                : "border-amber-500/40 bg-amber-950/30 text-amber-300 hover:bg-amber-900/40"
+            }`}
+          >
+            {cleaning
+              ? "Limpando..."
+              : confirmCleanup
+                ? `Confirmar limpeza de ${removableItems.length} link(s)`
+                : `Limpar Sem Uso / Outros Projetos (${removableItems.length})`}
+          </button>
+        </div>
       </div>
 
       {feedback && (

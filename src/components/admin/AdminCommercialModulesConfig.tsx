@@ -15,6 +15,7 @@ interface CommercialModules {
   operacoes: ModuleConfig;
   retencao: ModuleConfig;
   expansao: ModuleConfig;
+  personalizacao: ModuleConfig;
 }
 
 const DEFAULT_MODULES: CommercialModules = {
@@ -49,6 +50,14 @@ const DEFAULT_MODULES: CommercialModules = {
     activatedBy: 'SUPORTE',
     status: 'ativo',
     notes: 'Módulo de expansão do negócio habilitado'
+  },
+  personalizacao: {
+    active: false,
+    price: 1500,
+    activationDate: new Date().toISOString().split('T')[0],
+    activatedBy: 'SUPORTE',
+    status: 'inativo',
+    notes: 'Módulo de personalização e design system'
   }
 };
 
@@ -56,7 +65,8 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
   const [modules, setModules] = useState<CommercialModules>(DEFAULT_MODULES);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [selectedModule, setSelectedModule] = useState<'presenca' | 'operacoes' | 'retencao' | 'expansao'>('presenca');
+  const [selectedModule, setSelectedModule] = useState<keyof CommercialModules>('presenca');
+  const [statusMessage, setStatusMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   const adminUsername = sessionStorage.getItem("adminUsername");
 
@@ -69,7 +79,10 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
       const res = await fetch('/api/public/checkout-config');
       const data = await res.json();
       if (data.commercialModules) {
-        setModules(data.commercialModules);
+        setModules({
+          ...DEFAULT_MODULES,
+          ...data.commercialModules
+        });
       }
     } catch (e) {
       console.error("Erro ao carregar os módulos comerciais:", e);
@@ -80,7 +93,14 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
 
   const handleSave = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (sessionStorage.getItem("adminDemoReadOnly") === "true") {
+      window.dispatchEvent(new CustomEvent("admin-demo-blocked", {
+        detail: { message: "Modo Degustação (somente leitura): apenas o Suporte pode alterar módulos comerciais." }
+      }));
+      return;
+    }
     setSaving(true);
+    setStatusMessage(null);
     try {
       const res = await fetch('/api/admin/config/commercial-modules', {
         method: 'POST',
@@ -92,20 +112,20 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
       });
 
       if (res.ok) {
-        alert("Configuração dos módulos comerciais salva com sucesso!");
-        window.location.reload(); // Recarregar para atualizar todo o painel com as novas regras de acesso
+        setStatusMessage({ type: 'ok', text: 'Configuração dos módulos comerciais salva com sucesso!' });
+        setTimeout(() => window.location.reload(), 800);
       } else {
-        alert("Erro ao salvar módulos comerciais. Verifique suas permissões.");
+        setStatusMessage({ type: 'err', text: 'Erro ao salvar módulos comerciais. Verifique suas permissões.' });
       }
     } catch (e) {
       console.error(e);
-      alert("Erro de comunicação com o servidor.");
+      setStatusMessage({ type: 'err', text: 'Erro de comunicação com o servidor.' });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleFieldChange = (moduleKey: 'presenca' | 'operacoes' | 'retencao' | 'expansao', field: keyof ModuleConfig, value: any) => {
+  const handleFieldChange = (moduleKey: keyof CommercialModules, field: keyof ModuleConfig, value: any) => {
     setModules(prev => ({
       ...prev,
       [moduleKey]: {
@@ -117,20 +137,21 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-12 text-[#d10a0a] font-oswald text-lg uppercase animate-pulse">
+      <div className="flex items-center justify-center p-12 text-[#3b4cff] font-oswald text-lg uppercase animate-pulse">
         Carregando módulos comerciais...
       </div>
     );
   }
 
-  const moduleNames = {
+  const moduleNames: Record<keyof CommercialModules, { label: string; defaultPrice: number; color: string }> = {
     presenca: { label: 'Presença', defaultPrice: 2500, color: '#d10a0a' },
-    operacoes: { label: 'Operações', defaultPrice: 3000, color: '#3b82f6' },
+    operacoes: { label: 'Operações', defaultPrice: 3000, color: '#3b4cff' },
     retencao: { label: 'Retenção', defaultPrice: 2500, color: '#10b981' },
-    expansao: { label: 'Expansão', defaultPrice: 2000, color: '#a855f7' }
+    expansao: { label: 'Expansão', defaultPrice: 2000, color: '#a855f7' },
+    personalizacao: { label: 'Personalização', defaultPrice: 1500, color: '#3b4cff' }
   };
 
-  const totalValue = Object.values(modules).reduce((acc, curr) => acc + (curr.active ? Number(curr.price) : 0), 0);
+  const totalValue = Object.values(modules).reduce((acc, curr) => acc + (curr?.active ? Number(curr.price || 0) : 0), 0);
 
   return (
     <div className="w-full relative">
@@ -141,6 +162,12 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
           onSave={handleSave} 
           saving={saving} 
         />
+      )}
+
+      {statusMessage && (
+        <div className={`mb-4 p-3 rounded-lg border text-sm ${statusMessage.type === 'ok' ? 'border-emerald-500/40 bg-emerald-950/40 text-emerald-200' : 'border-red-500/40 bg-red-950/40 text-red-200'}`}>
+          {statusMessage.text}
+        </div>
       )}
 
       <div className={`grid grid-cols-1 lg:grid-cols-3 gap-8 ${embedded ? '' : 'mt-6'}`}>
@@ -159,8 +186,8 @@ export function AdminCommercialModulesConfig({ onBack, embedded = false }: { onB
                 </span>
               </div>
               <div className="flex justify-between text-xs text-gray-500">
-                <span>Potencial Total (4 Módulos):</span>
-                <span>R$ 10.000,00</span>
+                <span>Potencial Total (5 Módulos):</span>
+                <span>R$ 11.500,00</span>
               </div>
             </div>
           </div>

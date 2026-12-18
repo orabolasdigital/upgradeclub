@@ -1,8 +1,101 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../lib/pdvDb';
-import { doc, setDoc, collection, getDocs, addDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { useThemeConfig, DEFAULT_THEME, UPGRADE_CLUB_OFFICIAL_PRESET, ThemeConfig } from '../../contexts/ThemeContext';
-import { adminSave } from '../../utils/adminApi';
+import { adminDelete, adminSave, isAdminDemoReadOnly } from '../../utils/adminApi';
+
+const DESIGN_SYSTEM_EXPORT_JSON = {
+  id: UPGRADE_CLUB_OFFICIAL_PRESET.id,
+  name: UPGRADE_CLUB_OFFICIAL_PRESET.name,
+  version: '2.0',
+  description: UPGRADE_CLUB_OFFICIAL_PRESET.description,
+  theme: DEFAULT_THEME,
+  tokens: {
+    brand: {
+      primaryCrimson: '#d10a0a',
+      primaryCrimsonHover: '#b00808',
+      accentCrimson: '#e61919',
+      royalBlue: '#1c1a8f',
+      brightBlue: '#3b4cff',
+      magentaMid: '#9b1240',
+    },
+    surfaces: {
+      pageBg: '#000000',
+      boxBg: '#02040a',
+      adminCardBg: '#090c14',
+      adminCardHover: '#0d1220',
+      textPrimary: '#ffffff',
+      textSecondary: '#c8d2ec',
+      lines: 'rgba(59, 76, 255, 0.35)',
+    },
+    gradients: {
+      border: 'linear-gradient(135deg, #1c1a8f 0%, #3b4cff 30%, #9b1240 64%, #d10a0a 84%, #e61919 100%)',
+      fill: 'linear-gradient(135deg, #1c1a8f 0%, #d10a0a 100%)',
+      surface: 'linear-gradient(160deg, #03060e 0%, #000000 100%)',
+      header: 'linear-gradient(95deg, #070b1d 0%, #0b0b16 52%, #1a070c 100%)',
+      event: 'linear-gradient(135deg, #d10a0a 0%, #9b1240 38%, #3b4cff 78%, #1c1a8f 100%)',
+    },
+    typography: {
+      display: "'VarsityRegular', serif (400, uppercase, tracking 0.04em)",
+      heading: 'Arial, "DM Sans", Helvetica, sans-serif (700)',
+      body: 'Arial, "DM Sans", Helvetica, sans-serif (400)',
+    },
+    radius: {
+      box: '14px',
+      button: '10px',
+      adminCard: '12px',
+    },
+    icons: '@phosphor-icons/react',
+  },
+};
+
+function buildDesignSystemMarkdownReport(activeTheme: ThemeConfig): string {
+  const payload = {
+    ...DESIGN_SYSTEM_EXPORT_JSON,
+    theme: activeTheme,
+  };
+  return [
+    '# Relatório Completo do Design System — Upgrade Club',
+    '',
+    'Modelo oficial pronto para importação em outros projetos React + Tailwind CSS v4 + Vite.',
+    '',
+    '## 1. Paleta Oficial',
+    `- Primária (Vermelho Carmesim): ${activeTheme.colors.primary}`,
+    `- Secundária (Azul Royal): ${activeTheme.colors.secondary}`,
+    `- Destaque Azul Títulos: #3b4cff`,
+    `- Fundo Principal: ${activeTheme.colors.backgroundPrimary}`,
+    `- Fundo Secundário / Boxes: ${activeTheme.colors.backgroundSecondary}`,
+    `- Cards Painel Admin: #090c14 (Hover: #0d1220)`,
+    `- Texto Principal: ${activeTheme.colors.textPrimary}`,
+    `- Texto Secundário: ${activeTheme.colors.textSecondary}`,
+    `- Linhas e Divisórias: ${activeTheme.colors.lines}`,
+    `- CTA WhatsApp: #25D366`,
+    '',
+    '## 2. Gradientes Oficiais',
+    '- Borda Diagonal (1.5px): linear-gradient(135deg, #1c1a8f 0%, #3b4cff 30%, #9b1240 64%, #d10a0a 84%, #e61919 100%)',
+    '- Preenchimento Hover: linear-gradient(135deg, #1c1a8f 0%, #d10a0a 100%)',
+    '- Superfície Box: linear-gradient(160deg, #03060e 0%, #000000 100%)',
+    '- Header / Footer: linear-gradient(95deg, #070b1d 0%, #0b0b16 52%, #1a070c 100%)',
+    '',
+    '## 3. Tipografia',
+    `- H1 / H2 (Display): ${activeTheme.fonts.h1.family} (weight ${activeTheme.fonts.h1.weight}, uppercase, tracking 0.04em)`,
+    `- H3 / Títulos UI: ${activeTheme.fonts.h3.family} (weight ${activeTheme.fonts.h3.weight})`,
+    `- Corpo: ${activeTheme.fonts.body.family} (weight ${activeTheme.fonts.body.weight})`,
+    '',
+    '## 4. Botões e Superfícies',
+    `- Botão Primário Sólido: radius ${activeTheme.buttons.primary.radius}, bg ${activeTheme.buttons.primary.bg}, hover ${activeTheme.buttons.primary.hoverBg}, texto ${activeTheme.buttons.primary.text}`,
+    `- Botão Secundário Vazado: radius ${activeTheme.buttons.secondary.radius}, borda ${activeTheme.buttons.secondary.outlineThickness} degradê diagonal, texto ${activeTheme.buttons.secondary.text}`,
+    `- Boxes e Modais: radius ${activeTheme.boxes?.radius || '14px'}, preenchimento ${activeTheme.boxes?.fillColor || '#02040a'}, borda ${activeTheme.boxes?.borderThickness || '1.5px'} degradê, sem sombra`,
+    `- Ícones: @phosphor-icons/react (${activeTheme.icons?.style || 'outline'})`,
+    `- Painéis: modo ${activeTheme.panels?.theme || 'dark'}`,
+    '',
+    '## 5. JSON Importável do Design System',
+    '```json',
+    JSON.stringify(payload, null, 2),
+    '```',
+    '',
+  ].join('\n');
+}
 
 export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () => void, activeTabId?: string }) {
   const { theme: currentTheme } = useThemeConfig();
@@ -10,11 +103,12 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
   const [theme, setTheme] = useState<ThemeConfig>(currentTheme || DEFAULT_THEME);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [presets, setPresets] = useState<{id: string, name: string, theme: any}[]>([]);
-  const [newPresetName, setNewPresetName] = useState('');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [copiedJson, setCopiedJson] = useState(false);
 
   useEffect(() => {
-    const loadPresets = async () => {
+    const syncOfficialPresetOnly = async () => {
+      if (isAdminDemoReadOnly()) return;
       try {
         const officialDocData = {
           name: UPGRADE_CLUB_OFFICIAL_PRESET.name,
@@ -23,44 +117,50 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
           updatedAt: new Date().toISOString(),
         };
 
-        const officialEntry = {
-          id: UPGRADE_CLUB_OFFICIAL_PRESET.id,
-          ...officialDocData,
-        };
         try {
           await setDoc(doc(db, 'layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id), officialDocData, { merge: true });
         } catch {
           await adminSave('layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id, officialDocData);
         }
 
-        // Mantém exclusivamente o Design System oficial atual do sistema
-        setPresets([officialEntry]);
+        // Remove quaisquer outros Design Systems / presets antigos da coleção layout_presets
+        const snap = await getDocs(collection(db, 'layout_presets')).catch(() => null);
+        if (snap) {
+          for (const d of snap.docs) {
+            if (d.id !== UPGRADE_CLUB_OFFICIAL_PRESET.id) {
+              try {
+                await deleteDoc(doc(db, 'layout_presets', d.id));
+              } catch {
+                await adminDelete('layout_presets', d.id).catch(() => {});
+              }
+            }
+          }
+        }
       } catch (e) {
-        console.error("Erro ao carregar presets", e);
+        console.error("Erro ao sincronizar Design System oficial:", e);
       }
     };
-    loadPresets();
+    syncOfficialPresetOnly();
   }, []);
 
-  const handleSavePreset = async () => {
-    if (!newPresetName.trim()) return alert("Digite um nome para o layout");
-    try {
-      const presetData = { name: newPresetName.trim(), theme, updatedAt: new Date().toISOString() };
-      const slug = `preset_${Date.now()}`;
-      try {
-        const docRef = await addDoc(collection(db, 'layout_presets'), presetData);
-        setPresets([...presets, { id: docRef.id, ...presetData }]);
-      } catch {
-        const res = await adminSave('layout_presets', slug, presetData);
-        if (!res.success) throw new Error(res.error || 'Falha ao salvar preset');
-        setPresets([...presets, { id: slug, ...presetData }]);
-      }
-      setNewPresetName('');
-      alert("Layout salvo com sucesso no Banco de Layouts!");
-    } catch (e) {
-      console.error(e);
-      alert("Erro ao salvar layout.");
-    }
+  const handleCopyDesignSystemJson = () => {
+    const payload = JSON.stringify({ ...DESIGN_SYSTEM_EXPORT_JSON, theme }, null, 2);
+    navigator.clipboard.writeText(payload).catch(() => {});
+    setCopiedJson(true);
+    setTimeout(() => setCopiedJson(false), 2200);
+  };
+
+  const handleDownloadDesignSystemReport = () => {
+    const md = buildDesignSystemMarkdownReport(theme);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'UPGRADE_CLUB_DESIGN_SYSTEM_MODELO.md';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   useEffect(() => {
@@ -76,8 +176,15 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
   }, [currentTheme]);
 
   const handleSave = async () => {
+    if (isAdminDemoReadOnly()) {
+      window.dispatchEvent(new CustomEvent('admin-demo-blocked', {
+        detail: { message: 'Modo Degustação (somente leitura): contrate com o Suporte para salvar alterações de personalização.' }
+      }));
+      return;
+    }
     setSaving(true);
     setSuccess(false);
+    setErrorMsg(null);
     try {
       try {
         await setDoc(doc(db, 'settings', 'layout_config'), theme);
@@ -87,9 +194,9 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
       }
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert('Erro ao salvar as configurações.');
+      setErrorMsg(e?.message || 'Erro ao salvar as configurações.');
     } finally {
       setSaving(false);
     }
@@ -564,52 +671,114 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
         )}
 
         {activeTab === 'preset' && (
-          <div className="space-y-6">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 border-b border-white/10 pb-6">
+          <div className="space-y-8">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-white/10 pb-6 gap-4">
               <div>
-                <h4 className="font-oswald text-2xl text-white uppercase tracking-widest mb-2">Banco de Layouts</h4>
-                <p className="text-gray-400 text-sm">Escolha uma pré-definição de layout salva ou um dos temas originais.</p>
+                <h4 className="font-oswald text-2xl text-white uppercase tracking-widest mb-2">
+                  Design System Oficial Atual
+                </h4>
+                <p className="text-gray-400 text-sm">
+                  Todos os outros Design Systems legados foram removidos. Apenas o modelo oficial atual do Upgrade Club está ativo e pronto para exportação.
+                </p>
               </div>
-              <div className="mt-4 md:mt-0 flex items-center gap-2">
-                <input 
-                  type="text" 
-                  value={newPresetName}
-                  onChange={(e) => setNewPresetName(e.target.value)}
-                  placeholder="Nome do novo layout..." 
-                  className="bg-black/50 border border-white/10 p-2 text-white font-barlow text-sm"
-                />
-                <button 
-                  onClick={handleSavePreset}
-                  className="bg-[#d10a0a] text-white font-oswald uppercase tracking-widest px-4 py-2 hover:bg-[#b00808] transition-colors"
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyDesignSystemJson}
+                  className="px-4 py-2.5 rounded-lg border border-[#3b4cff]/50 bg-[#1c1a8f]/25 hover:bg-[#1c1a8f]/45 text-white font-oswald text-xs uppercase tracking-widest transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
-                  Salvar Atual
+                  <i className={`ph ${copiedJson ? 'ph-check' : 'ph-copy'} text-base`}></i>
+                  {copiedJson ? 'JSON Copiado!' : 'Copiar JSON do Modelo'}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadDesignSystemReport}
+                  className="px-4 py-2.5 rounded-lg bg-[#d10a0a] hover:bg-[#b00808] text-white font-oswald text-xs uppercase tracking-widest transition-colors cursor-pointer inline-flex items-center gap-2"
+                >
+                  <i className="ph ph-download-simple text-base"></i>
+                  Baixar Relatório (.md)
                 </button>
               </div>
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {/* Layout Oficial Atual Upgrade Club (único Design System ativo no sistema) */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  theme.preset === UPGRADE_CLUB_OFFICIAL_PRESET.theme.preset || theme.preset === UPGRADE_CLUB_OFFICIAL_PRESET.id
-                    ? 'border-[#3b4cff] bg-[#1c1a8f]/20'
-                    : 'border-white/10 hover:border-white/30 bg-black/30'
-                }`}
+
+            {errorMsg && (
+              <div className="p-3 rounded-lg border border-red-500/40 bg-red-950/50 text-red-200 text-xs">
+                {errorMsg}
+              </div>
+            )}
+
+            {/* Card Único do Design System Oficial */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div
+                className="border border-[#3b4cff] bg-[#1c1a8f]/15 rounded-xl p-6 cursor-pointer transition-all"
                 onClick={() => setTheme(UPGRADE_CLUB_OFFICIAL_PRESET.theme)}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <h5 className="text-white font-oswald font-bold tracking-widest uppercase">
-                    {UPGRADE_CLUB_OFFICIAL_PRESET.name}
-                  </h5>
-                  {(theme.preset === UPGRADE_CLUB_OFFICIAL_PRESET.theme.preset || theme.preset === UPGRADE_CLUB_OFFICIAL_PRESET.id) && (
-                    <i className="ph-fill ph-check-circle"></i>
-                  )}
+                  <span className="text-[10px] font-oswald uppercase tracking-widest px-2.5 py-1 rounded bg-[#1c1a8f] text-white">
+                    Único Design System Ativo
+                  </span>
+                  <i className="ph-fill ph-check-circle text-xl text-[#3b4cff]"></i>
                 </div>
-                <p className="text-gray-400 text-xs mb-4">{UPGRADE_CLUB_OFFICIAL_PRESET.description}</p>
-                <div className="flex gap-2">
-                  <div className="w-8 h-8 bg-[#02040a] border border-white/20 rounded"></div>
-                  <div className="w-8 h-8 bg-[#1c1a8f] rounded"></div>
-                  <div className="w-8 h-8 bg-[#d10a0a] rounded"></div>
+                <h5 className="text-white font-oswald font-bold text-lg tracking-widest uppercase mb-2">
+                  {UPGRADE_CLUB_OFFICIAL_PRESET.name}
+                </h5>
+                <p className="text-gray-300 text-xs leading-relaxed mb-5">
+                  {UPGRADE_CLUB_OFFICIAL_PRESET.description}
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1.5 text-[11px] text-gray-300 font-mono">
+                    <span className="w-6 h-6 rounded bg-[#000000] border border-white/20 inline-block"></span>
+                    #000000
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-gray-300 font-mono">
+                    <span className="w-6 h-6 rounded bg-[#02040a] border border-white/20 inline-block"></span>
+                    #02040a
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-gray-300 font-mono">
+                    <span className="w-6 h-6 rounded bg-[#1c1a8f] inline-block"></span>
+                    #1c1a8f
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-gray-300 font-mono">
+                    <span className="w-6 h-6 rounded bg-[#3b4cff] inline-block"></span>
+                    #3b4cff
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-gray-300 font-mono">
+                    <span className="w-6 h-6 rounded bg-[#d10a0a] inline-block"></span>
+                    #d10a0a
+                  </div>
+                </div>
+              </div>
+
+              {/* Resumo Estrutural do Relatório para Importação */}
+              <div className="border border-white/10 bg-black/40 rounded-xl p-6 space-y-3 text-xs text-gray-300">
+                <h5 className="text-white font-oswald font-bold text-sm uppercase tracking-widest border-b border-white/10 pb-2">
+                  Resumo dos Tokens Exportáveis
+                </h5>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <span className="text-gray-500 uppercase text-[10px] block">Tipografia Display (H1/H2)</span>
+                    <span className="text-white font-semibold">VarsityRegular (400, uppercase)</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 uppercase text-[10px] block">Tipografia UI / Corpo</span>
+                    <span className="text-white font-semibold">Arial / DM Sans (400–800)</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 uppercase text-[10px] block">Boxes e Modais</span>
+                    <span className="text-white font-semibold">Radius 14px • Borda 1.5px degradê • Sem sombra</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 uppercase text-[10px] block">Botões Primário / Vazado</span>
+                    <span className="text-white font-semibold">Radius 10px • #d10a0a sólido / Neon outline</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 uppercase text-[10px] block">Biblioteca de Ícones</span>
+                    <span className="text-white font-semibold">Phosphor Icons (@phosphor-icons/react)</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-500 uppercase text-[10px] block">Relatório Completo no Repo</span>
+                    <span className="text-[#3b4cff] font-mono">docs/DESIGN_SYSTEM_MODELO.md</span>
+                  </div>
                 </div>
               </div>
             </div>

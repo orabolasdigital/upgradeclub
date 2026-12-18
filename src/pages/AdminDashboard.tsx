@@ -219,44 +219,58 @@ import { AdminAcessosConfig } from "../components/admin/AdminAcessosConfig";
 import { AdminPageVisibility } from "../components/admin/AdminPageVisibility";
 import { AdminCommercialModulesConfig } from "../components/admin/AdminCommercialModulesConfig";
 
-const ITEM_MODULES: Record<string, { module: 'presenca' | 'operacoes' | 'retencao' | 'expansao'; label: string }> = {
+type CommercialModuleKey = 'presenca' | 'operacoes' | 'retencao' | 'expansao' | 'personalizacao';
+
+const DELAYED_UPGRADE_POPUP_MS = 5000; // 5 segundos explorando qualquer guia antes de exibir o popup de contratação
+
+const ITEM_MODULES: Record<string, { module: CommercialModuleKey; label: string; title: string }> = {
   // Presença
-  // Presença
-  homeConfig: { module: 'presenca', label: 'Presença' },
-  sobreConfig: { module: 'presenca', label: 'Presença' },
-  galleryConfig: { module: 'presenca', label: 'Presença' },
-  guidesConfig: { module: 'presenca', label: 'Presença' },
-  rules: { module: 'presenca', label: 'Presença' },
-  membersConfig: { module: 'presenca', label: 'Presença' },
-  compras: { module: 'presenca', label: 'Presença' },
-  termos: { module: 'presenca', label: 'Presença' },
-  exibicao: { module: 'presenca', label: 'Presença' },
-  eventDetailsConfig: { module: 'presenca', label: 'Presença' },
-  mercadopago: { module: 'presenca', label: 'Presença' },
-  trackingConfig: { module: 'presenca', label: 'Presença' },
-  media: { module: 'presenca', label: 'Presença' },
+  homeConfig: { module: 'presenca', label: 'Presença', title: 'Início' },
+  sobreConfig: { module: 'presenca', label: 'Presença', title: 'Sobre' },
+  galleryConfig: { module: 'presenca', label: 'Presença', title: 'Galeria' },
+  guidesConfig: { module: 'presenca', label: 'Presença', title: 'Guias' },
+  rules: { module: 'presenca', label: 'Presença', title: 'Regras' },
+  membersConfig: { module: 'presenca', label: 'Presença', title: 'Promoções' },
+  compras: { module: 'presenca', label: 'Presença', title: 'Política' },
+  termos: { module: 'presenca', label: 'Presença', title: 'Privacidade' },
+  exibicao: { module: 'presenca', label: 'Presença', title: 'Exibição' },
+  eventDetailsConfig: { module: 'presenca', label: 'Presença', title: 'Detalhes do Evento' },
+  mercadopago: { module: 'presenca', label: 'Presença', title: 'Pagamento' },
+  trackingConfig: { module: 'presenca', label: 'Presença', title: 'Vinculações' },
+  media: { module: 'presenca', label: 'Presença', title: 'Drive' },
 
   // Operações
-  pdv: { module: 'operacoes', label: 'Operações' },
-  events: { module: 'operacoes', label: 'Operações' },
-  bar: { module: 'operacoes', label: 'Operações' },
-  tributacaoConfig: { module: 'operacoes', label: 'Operações' },
-  acessos: { module: 'operacoes', label: 'Operações' },
+  pdv: { module: 'operacoes', label: 'Operações', title: 'Balcão PDV' },
+  events: { module: 'operacoes', label: 'Operações', title: 'Eventos' },
+  bar: { module: 'operacoes', label: 'Operações', title: 'Bar' },
+  tributacaoConfig: { module: 'operacoes', label: 'Operações', title: 'Tributação' },
+  acessos: { module: 'operacoes', label: 'Operações', title: 'Acessos' },
 
   // Retenção
-  relatorios: { module: 'retencao', label: 'Retenção' },
-  crm: { module: 'retencao', label: 'Retenção' },
-  voucherConfig: { module: 'retencao', label: 'Retenção' },
-  emailConfig: { module: 'retencao', label: 'Retenção' },
-  pageBanners: { module: 'retencao', label: 'Retenção' },
+  relatorios: { module: 'retencao', label: 'Retenção', title: 'Relatórios' },
+  crm: { module: 'retencao', label: 'Retenção', title: 'Cadastros' },
+  voucherConfig: { module: 'retencao', label: 'Retenção', title: 'Mensagens' },
+  emailConfig: { module: 'retencao', label: 'Retenção', title: 'Automações' },
+  pageBanners: { module: 'retencao', label: 'Retenção', title: 'Banners' },
 
   // Expansão
-  interativosConfig: { module: 'expansao', label: 'Expansão' },
-  barbeariaConfig: { module: 'expansao', label: 'Expansão' },
-  massageConfig: { module: 'expansao', label: 'Expansão' },
-  locationConfig: { module: 'expansao', label: 'Expansão' },
-  produtos: { module: 'expansao', label: 'Expansão' },
-  shippingConfig: { module: 'expansao', label: 'Expansão' },
+  interativosConfig: { module: 'expansao', label: 'Expansão', title: 'Interativos e DJs' },
+  barbeariaConfig: { module: 'expansao', label: 'Expansão', title: 'Barbearia' },
+  massageConfig: { module: 'expansao', label: 'Expansão', title: 'Massagem' },
+  locationConfig: { module: 'expansao', label: 'Expansão', title: 'Locações' },
+  produtos: { module: 'expansao', label: 'Expansão', title: 'Loja' },
+  shippingConfig: { module: 'expansao', label: 'Expansão', title: 'Frete' },
+
+  // Personalização
+  layout_colors: { module: 'personalizacao', label: 'Personalização', title: 'Paleta de Cores' },
+  layout_fonts: { module: 'personalizacao', label: 'Personalização', title: 'Fontes e Títulos' },
+  layout_buttons: { module: 'personalizacao', label: 'Personalização', title: 'Estilo de Botões' },
+  layout_icons: { module: 'personalizacao', label: 'Personalização', title: 'Estilo de Ícones' },
+  layout_boxes: { module: 'personalizacao', label: 'Personalização', title: 'Estilo de Boxes' },
+  layout_bg: { module: 'personalizacao', label: 'Personalização', title: 'Estilo de Fundo' },
+  layout_anim: { module: 'personalizacao', label: 'Personalização', title: 'Estilo de Animações' },
+  layout_panels: { module: 'personalizacao', label: 'Personalização', title: 'Layout Painéis' },
+  layout_preset: { module: 'personalizacao', label: 'Personalização', title: 'Banco de Layouts' },
 };
 
 
@@ -309,11 +323,12 @@ export function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [adminCategory, setAdminCategory] = useState<string>("todos");
-  const [modules, setModules] = useState<any>({
+  const [modules, setModules] = useState<Record<CommercialModuleKey, boolean>>({
     presenca: true,
     operacoes: true,
     retencao: true,
-    expansao: true
+    expansao: true,
+    personalizacao: false,
   });
   const [commercialModules, setCommercialModules] = useState<any>(null);
 
@@ -323,6 +338,8 @@ export function AdminDashboard() {
   const [demoSecondsLeft, setDemoSecondsLeft] = useState<number>(DEMO_DURATION_SECONDS);
   const [demoExpired, setDemoExpired] = useState<boolean>(false);
   const [demoBlockedNotice, setDemoBlockedNotice] = useState<string | null>(null);
+  const [delayedUpgradePopup, setDelayedUpgradePopup] = useState<{ title: string; moduleLabel: string } | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
 
   const isSuporteUser =
     currentAdminUser?.name?.toUpperCase() === "SUPORTE" ||
@@ -376,6 +393,24 @@ export function AdminDashboard() {
       window.removeEventListener("admin-demo-blocked", onBlocked);
     };
   }, [isAuthenticated, isSuporteUser]);
+
+  // Popup de contratação após 5 segundos explorando qualquer guia (sem bloquear o clique inicial)
+  useEffect(() => {
+    setDelayedUpgradePopup(null);
+    if (!isAuthenticated || isSuporteUser || demoExpired || !activeTab) {
+      return;
+    }
+
+    const itemInfo = ITEM_MODULES[activeTab];
+    const timer = window.setTimeout(() => {
+      setDelayedUpgradePopup({
+        title: itemInfo?.title || "Recurso do Painel",
+        moduleLabel: itemInfo?.label || "Módulo Comercial",
+      });
+    }, DELAYED_UPGRADE_POPUP_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeTab, isAuthenticated, isSuporteUser, demoExpired]);
 
   useEffect(() => {
     document.title = "Painel de Controle | Upgrade Club";
@@ -437,10 +472,9 @@ export function AdminDashboard() {
       .then(res => res.json())
       .then(data => {
         if (data && data.modules) {
-          setModules((prev: any) => ({
+          setModules((prev) => ({
             ...prev,
             ...data.modules,
-            operacoes: true, // Operações e PDV são pilares ativos do clube
           }));
         }
         if (data && data.commercialModules) {
@@ -453,31 +487,15 @@ export function AdminDashboard() {
 
   const handleCardClick = (tab: string, bypassRedirect?: boolean) => {
     return () => {
-      // Balcão PDV é ferramenta operacional prioritária do clube: acesso direto garantido a todos os usuários
+      // Balcão PDV é ferramenta operacional prioritária do clube: acesso direto garantido
       if (tab === "pdv" || bypassRedirect) {
         navigate("/pdv");
         return;
       }
 
-      const itemConfig = ITEM_MODULES[tab];
-      if (itemConfig && !isSuporte && currentAdminUser?.role !== 'admin') {
-        const moduleKey = itemConfig.module;
-        const isModuleActive = modules?.[moduleKey];
-        
-        if (isModuleActive === false) {
-          alert(`Este recurso pertence ao módulo ${itemConfig.label} e ainda não está habilitado para este cliente.\nEntre em contato com o suporte para ativar este módulo.`);
-          return;
-        }
-      }
-
-      // Restrição específica para PAGAMENTO (mercadopago)
-      if (tab === "mercadopago") {
-        if (currentAdminUser?.name?.toUpperCase() !== "SUPORTE" && currentAdminUser?.role !== "suporte") {
-          alert("Apenas o suporte pode alterar as credenciais e configurações de pagamento.");
-          return;
-        }
-      }
-
+      // Libera acesso imediato à guia sem pop-up inicial; para logins fora do Suporte,
+      // a navegação é somente leitura e o pop-up de contratação aparece após 5 segundos explorando a guia.
+      setDelayedUpgradePopup(null);
       setActiveTab(tab);
     };
   };
@@ -501,6 +519,7 @@ export function AdminDashboard() {
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoginError(null);
     const cleanUser = (username || "").trim();
     const cleanPass = (password || "").trim();
     const lowerUser = normalizeAdminKey(cleanUser);
@@ -511,7 +530,7 @@ export function AdminDashboard() {
       lowerUser.includes("freela") ||
       lowerUser.includes("frila")
     ) {
-      alert("Credenciais inválidas");
+      setLoginError("Credenciais inválidas.");
       return;
     }
 
@@ -528,7 +547,7 @@ export function AdminDashboard() {
         return;
       }
       if (res.status === 403) {
-        alert("Credenciais inválidas");
+        setLoginError("Credenciais inválidas.");
         return;
       }
     } catch (apiErr) {
@@ -562,11 +581,13 @@ export function AdminDashboard() {
       console.error("Erro na validação via Firestore:", fsErr);
     }
 
-    alert("Credenciais inválidas");
+    setLoginError("Credenciais inválidas. Verifique usuário e senha.");
   };
 
   const handleLogout = () => {
     setIsAuthenticated(false);
+    setActiveTab(null);
+    setDelayedUpgradePopup(null);
     sessionStorage.removeItem("adminAuth");
     sessionStorage.removeItem("adminUsername");
     sessionStorage.removeItem("adminDisplayName");
@@ -654,6 +675,11 @@ export function AdminDashboard() {
                 </button>
               </div>
             </div>
+            {loginError && (
+              <div className="p-3 rounded-lg border border-red-500/40 bg-red-950/50 text-red-200 text-xs text-center">
+                {loginError}
+              </div>
+            )}
             <button
               type="submit"
               className="w-full bg-[#d10a0a] text-white font-oswald font-bold uppercase tracking-widest py-4 mt-2 hover:bg-[#b00808] transition-colors cursor-pointer"
@@ -672,7 +698,7 @@ export function AdminDashboard() {
 
   const isSuporte = isSuporteUser;
 
-  const isModuleUnlocked = (modKey: "presenca" | "operacoes" | "retencao" | "expansao") => {
+  const isModuleUnlocked = (modKey: CommercialModuleKey) => {
     if (isSuporte) return true;
     return Boolean(modules?.[modKey]);
   };
@@ -741,22 +767,38 @@ export function AdminDashboard() {
                 { key: "operacoes", label: "Operações" },
                 { key: "retencao", label: "Retenção" },
                 { key: "expansao", label: "Expansão" },
+                { key: "personalizacao", label: "Personalização" },
               ] as const).map((mod) => {
                 const unlocked = isModuleUnlocked(mod.key);
+                const isSelectedCombo = !activeTab && adminCategory === mod.key;
                 return (
-                  <span
+                  <button
+                    type="button"
                     key={mod.key}
-                    className={`inline-flex items-center gap-1.5 text-[10px] uppercase font-oswald tracking-widest px-2.5 py-1 rounded border ${
-                      unlocked
-                        ? 'border-[#3b4cff] bg-[#1c1a8f]/20 text-white'
-                        : 'border-gray-800 bg-gray-900/40 text-gray-500 opacity-70'
+                    onClick={() => {
+                      setActiveTab(null);
+                      setAdminCategory((prev) => (prev === mod.key ? "todos" : mod.key));
+                    }}
+                    title={
+                      isSuporte
+                        ? `Filtrar combo ${mod.label}`
+                        : unlocked
+                          ? `${mod.label} contratado — clique para ver os módulos deste combo`
+                          : `${mod.label} não contratado (modo degustação) — clique para ver os módulos deste combo`
+                    }
+                    className={`inline-flex items-center gap-1.5 text-[10px] uppercase font-oswald tracking-widest px-2.5 py-1 rounded border transition-all cursor-pointer ${
+                      isSelectedCombo
+                        ? 'border-[#3b4cff] bg-[#1c1a8f] text-white font-bold'
+                        : unlocked
+                          ? 'border-[#3b4cff] bg-[#1c1a8f]/20 text-white hover:bg-[#1c1a8f]/35'
+                          : 'border-gray-800 bg-gray-900/40 text-gray-400 hover:border-[#3b4cff]/50 hover:text-white'
                     }`}
                   >
                     {!isSuporte && (
                       <i className={`ph-fill ${unlocked ? 'ph-lock-simple-open' : 'ph-lock-simple'} text-xs`}></i>
                     )}
                     {mod.label}
-                  </span>
+                  </button>
                 );
               })}
             </div>
@@ -799,9 +841,15 @@ export function AdminDashboard() {
               <button onClick={() => setActiveTab(null)} className="btn-admin-secondary">
                 RETORNAR
               </button>
-              <button onClick={() => alert('Entre em contato com o suporte para assinar este módulo.')} className="bg-[#d10a0a] text-white font-oswald uppercase tracking-widest font-bold px-8 py-3 hover:bg-[#b00808] transition-colors">
-                Fazer Upgrade do Projeto
-              </button>
+              <a
+                href={supportWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] text-black font-oswald uppercase tracking-widest font-bold px-8 py-3 rounded-lg hover:bg-[#1ebe5d] transition-colors inline-flex items-center gap-2"
+              >
+                <i className="ph-fill ph-whatsapp-logo text-lg"></i>
+                Falar com o Suporte no WhatsApp
+              </a>
             </div>
           </div>
         ) : activeTab === "mercadopago" ? (
@@ -896,37 +944,402 @@ export function AdminDashboard() {
           />
         ) : (
           <div className="space-y-12">
-            {/* CHIPS DE NAVEGAÇÃO RÁPIDA (EXATAMENTE OS MÓDULOS CONTRATADOS) */}
+            {/* CHIPS DE COMBOS COMERCIAIS */}
             <div className="shrink-0 custom-scrollbar overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0">
               <div className="flex gap-2 min-w-max">
-                {[
+                {([
                   { id: "todos", label: "TODOS OS MÓDULOS" },
                   { id: "presenca", label: "PRESENÇA" },
                   { id: "operacoes", label: "OPERAÇÕES" },
                   { id: "retencao", label: "RETENÇÃO" },
                   { id: "expansao", label: "EXPANSÃO" },
-                  ...(isSuporte ? [{ id: "personalizacao", label: "PERSONALIZAÇÃO" }] : [])
-                ].map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setAdminCategory(cat.id)}
-                    className={`min-h-[42px] px-4 py-2 rounded-xl font-oswald text-xs uppercase tracking-wider transition-all select-none active:scale-95 cursor-pointer border ${
-                      adminCategory === cat.id
-                        ? "bg-[#1c1a8f] text-white border-[#3b4cff] font-bold"
-                        : "bg-[#090c14] text-gray-400 hover:text-white border-[#3b4cff]/25 hover:border-[#3b4cff]/60"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
+                  { id: "personalizacao", label: "PERSONALIZAÇÃO" },
+                ] as const).map((cat) => {
+                  const lockedChip = cat.id !== "todos" && !isModuleUnlocked(cat.id);
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => setAdminCategory(cat.id)}
+                      className={`min-h-[42px] px-4 py-2 rounded-xl font-oswald text-xs uppercase tracking-wider transition-all select-none active:scale-95 cursor-pointer border inline-flex items-center gap-2 ${
+                        adminCategory === cat.id
+                          ? "bg-[#1c1a8f] text-white border-[#3b4cff] font-bold"
+                          : "bg-[#090c14] text-gray-400 hover:text-white border-[#3b4cff]/25 hover:border-[#3b4cff]/60"
+                      }`}
+                    >
+                      {!isSuporte && cat.id !== "todos" && (
+                        <i className={`ph-fill ${lockedChip ? "ph-lock-simple" : "ph-lock-simple-open"} text-xs`}></i>
+                      )}
+                      {cat.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* PRESENÇA: todos os módulos de página, Pagamento, Vinculações e Drive */}
-            {(adminCategory === "todos" || adminCategory === "presenca") && (
+            {/* VISUALIZAÇÃO PADRÃO DO PAINEL (MANTÉM OS GRUPOS E BOXES ORIGINAIS) */}
+            {adminCategory === "todos" && (
+              <div className="space-y-12">
+                {/* 1. OPERAÇÕES: Balcão PDV, Relatórios e Cadastros */}
+                <div>
+                  <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
+                    Operações
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <AdminCard
+                      onClick={handleCardClick("pdv", true)}
+                      title="BALCÃO PDV"
+                      icon="monitor"
+                      color="#3b4cff"
+                      description="Controle de entrada, comandas, armários, bar e fechamentos."
+                      variant="large"
+                      locked={!isModuleUnlocked("operacoes")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("relatorios")}
+                      title="RELATÓRIOS"
+                      icon="chart-line-up"
+                      color="#3b4cff"
+                      description="Visualizações detalhadas cruzando transações e dados consolidados."
+                      variant="large"
+                      locked={!isModuleUnlocked("retencao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("crm")}
+                      title="CADASTROS"
+                      icon="users"
+                      color="#3b4cff"
+                      description="Visualizar e gerenciar cadastros, tags e histórico."
+                      variant="large"
+                      locked={!isModuleUnlocked("retencao")}
+                    />
+                  </div>
+                </div>
+
+                {/* 2. SERVIÇOS E CATÁLOGO */}
+                <div>
+                  <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
+                    Serviços e Catálogo
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AdminCard
+                      onClick={handleCardClick("events")}
+                      title="EVENTOS"
+                      icon="calendar-blank"
+                      color="#3b4cff"
+                      description="Gerencie a programação do clube."
+                      locked={!isModuleUnlocked("operacoes")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("bar")}
+                      title="BAR"
+                      icon="brandy"
+                      color="#3b4cff"
+                      description="Gerencie as opções de vendas do Bar."
+                      locked={!isModuleUnlocked("operacoes")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("produtos")}
+                      title="LOJA"
+                      icon="package"
+                      color="#3b4cff"
+                      description="Gerencie opções da Loja Oficial."
+                      locked={!isModuleUnlocked("expansao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("interativosConfig")}
+                      title="INTERATIVOS E DJS"
+                      icon="users-three"
+                      color="#3b4cff"
+                      description="Casting de interativos/DJs e vinculação aos eventos."
+                      locked={!isModuleUnlocked("expansao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("barbeariaConfig")}
+                      title="BARBEARIA"
+                      icon="scissors"
+                      color="#3b4cff"
+                      description="Profissional, serviços, valores, horários e agendamento."
+                      locked={!isModuleUnlocked("expansao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("massageConfig")}
+                      title="MASSAGEM"
+                      icon="hand-heart"
+                      color="#3b4cff"
+                      description="Profissional, sessões, valores, horários e agendamento."
+                      locked={!isModuleUnlocked("expansao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("locationConfig")}
+                      title="LOCAÇÕES"
+                      icon="map-pin"
+                      color="#3b4cff"
+                      description="Configuração de reservas, parcerias e gravação."
+                      locked={!isModuleUnlocked("expansao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("shippingConfig")}
+                      title="FRETE"
+                      icon="truck"
+                      color="#3b4cff"
+                      description="Configure Correios e Entrega no local."
+                      locked={!isModuleUnlocked("expansao")}
+                    />
+                  </div>
+                </div>
+
+                {/* 3. FLUXOS E CONFIGURAÇÕES */}
+                <div>
+                  <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
+                    Fluxos e Configurações
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AdminCard
+                      onClick={handleCardClick("voucherConfig")}
+                      title="MENSAGENS"
+                      icon="chats-circle"
+                      color="#3b4cff"
+                      description="WhatsApp, Voucher, Tags e Número Central."
+                      locked={!isModuleUnlocked("retencao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("emailConfig")}
+                      title="AUTOMAÇÕES"
+                      icon="envelope"
+                      color="#3b4cff"
+                      description="Edite fluxos de automações e e-mails."
+                      locked={!isModuleUnlocked("retencao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("pageBanners")}
+                      title="BANNERS"
+                      icon="flag"
+                      color="#3b4cff"
+                      description="Configure banners no topo/final das páginas."
+                      locked={!isModuleUnlocked("retencao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("mercadopago")}
+                      title="PAGAMENTO"
+                      icon="credit-card"
+                      color="#3b4cff"
+                      description="Configurar chaves do Mercado Pago e Taxas."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("trackingConfig")}
+                      title="VINCULAÇÕES"
+                      icon="trend-up"
+                      color="#3b4cff"
+                      description="Google Analytics, Meta, TikTok e Catálogos XML."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("media")}
+                      title="DRIVE"
+                      icon="hard-drives"
+                      color="#3b4cff"
+                      description="Central de links de imagens, vídeos e limpeza de mídias sem uso."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("tributacaoConfig")}
+                      title="TRIBUTAÇÃO"
+                      icon="receipt"
+                      color="#3b4cff"
+                      description="Regras fiscais e exibição para todas categorias."
+                      locked={!isModuleUnlocked("operacoes")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("acessos")}
+                      title="ACESSOS"
+                      icon="users-three"
+                      color="#3b4cff"
+                      description="Gerenciar logins, senhas e níveis de permissão."
+                      locked={!isModuleUnlocked("operacoes")}
+                    />
+                    {isSuporte && (
+                      <AdminCard
+                        onClick={handleCardClick("comercial")}
+                        title="MÓDULOS COMERCIAIS"
+                        icon="lock-key-open"
+                        color="#3b4cff"
+                        description="Liberar ou bloquear combos contratados do painel."
+                      />
+                    )}
+                  </div>
+                </div>
+
+                {/* 4. PÁGINAS DO SITE */}
+                <div>
+                  <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
+                    Páginas do Site
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AdminCard
+                      onClick={handleCardClick("homeConfig")}
+                      title="INÍCIO"
+                      icon="house"
+                      color="#3b4cff"
+                      description="Textos, avisos (eleições/manutenção/fechado) e tela inicial."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("sobreConfig")}
+                      title="SOBRE"
+                      icon="info"
+                      color="#3b4cff"
+                      description="SEO, Imagens e Textos da página sobre."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("galleryConfig")}
+                      title="GALERIA"
+                      icon="images"
+                      color="#3b4cff"
+                      description="Gerencie Categorias, Fotos e Mídias."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("guidesConfig")}
+                      title="GUIAS"
+                      icon="article"
+                      color="#3b4cff"
+                      description="Publique e edite conteúdos do blog."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("rules")}
+                      title="REGRAS"
+                      icon="shield-check"
+                      color="#3b4cff"
+                      description="Adicione ou remova regras do clube."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("membersConfig")}
+                      title="PROMOÇÕES"
+                      icon="tag"
+                      color="#3b4cff"
+                      description="Configurar promoções vigentes, benefícios, vouchers e tags."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("compras")}
+                      title="POLÍTICA"
+                      icon="ticket"
+                      color="#3b4cff"
+                      description="Configurar textos da página de compras e reservas."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("termos")}
+                      title="PRIVACIDADE"
+                      icon="file-text"
+                      color="#3b4cff"
+                      description="Alterar e corrigir os textos legais."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("exibicao")}
+                      title="EXIBIÇÃO"
+                      icon="eye"
+                      color="#3b4cff"
+                      description="Ligar ou desligar o acesso público às páginas."
+                      locked={!isModuleUnlocked("presenca")}
+                    />
+                  </div>
+                </div>
+
+                {/* 5. PERSONALIZAÇÃO */}
+                <div className="mb-16">
+                  <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2 flex items-center gap-3">
+                    <i className="ph ph-paint-brush"></i>
+                    Personalização
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AdminCard
+                      onClick={handleCardClick("layout_colors")}
+                      title="PALETA DE CORES"
+                      icon="palette"
+                      color="#3b4cff"
+                      description="Configurar paleta de cores primárias e secundárias."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_fonts")}
+                      title="FONTES E TÍTULOS"
+                      icon="text-aa"
+                      color="#3b4cff"
+                      description="Configurar estilo das fontes do sistema."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_buttons")}
+                      title="ESTILO DE BOTÕES"
+                      icon="rectangle"
+                      color="#3b4cff"
+                      description="Configurar formato e estilo dos botões."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_icons")}
+                      title="ESTILO DE ÍCONES"
+                      icon="star"
+                      color="#3b4cff"
+                      description="Configurar estilo dos ícones."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_boxes")}
+                      title="ESTILO DE BOXES"
+                      icon="bounding-box"
+                      color="#3b4cff"
+                      description="Configurar caixas de textos e cartões."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_bg")}
+                      title="ESTILO DE FUNDO"
+                      icon="image-square"
+                      color="#3b4cff"
+                      description="Configurar fundo de tela."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_anim")}
+                      title="ESTILO DE ANIMAÇÕES"
+                      icon="film-strip"
+                      color="#3b4cff"
+                      description="Configurar transições e animações."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_panels")}
+                      title="LAYOUT PAINÉIS"
+                      icon="layout"
+                      color="#3b4cff"
+                      description="Configurar visual dos painéis de controle e cliente."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                    <AdminCard
+                      onClick={handleCardClick("layout_preset")}
+                      title="BANCO DE LAYOUTS"
+                      icon="swatches"
+                      color="#3b4cff"
+                      description="Design System oficial atual e relatório para exportação."
+                      locked={!isModuleUnlocked("personalizacao")}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* VISUALIZAÇÃO POR COMBO: PRESENÇA */}
+            {adminCategory === "presenca" && (
             <div>
               <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
-                Presença
+                Combo Presença
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <AdminCard
@@ -1029,11 +1442,11 @@ export function AdminDashboard() {
             </div>
             )}
 
-            {/* OPERAÇÕES: Balcão PDV, Eventos, Bar, Tributação e Acessos */}
-            {(adminCategory === "todos" || adminCategory === "operacoes") && (
-            <div className="mt-12">
+            {/* VISUALIZAÇÃO POR COMBO: OPERAÇÕES */}
+            {adminCategory === "operacoes" && (
+            <div>
               <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
-                Operações
+                Combo Operações
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <AdminCard
@@ -1083,11 +1496,11 @@ export function AdminDashboard() {
             </div>
             )}
 
-            {/* RETENÇÃO: Relatórios, Cadastros, Mensagens, Automações e Banners */}
-            {(adminCategory === "todos" || adminCategory === "retencao") && (
-            <div className="mt-12">
+            {/* VISUALIZAÇÃO POR COMBO: RETENÇÃO */}
+            {adminCategory === "retencao" && (
+            <div>
               <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
-                Retenção
+                Combo Retenção
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <AdminCard
@@ -1134,11 +1547,11 @@ export function AdminDashboard() {
             </div>
             )}
 
-            {/* EXPANSÃO: Interativos e DJs, Barbearia, Massagem, Locações, Loja e Frete */}
-            {(adminCategory === "todos" || adminCategory === "expansao") && (
-            <div className="mt-12">
+            {/* VISUALIZAÇÃO POR COMBO: EXPANSÃO */}
+            {adminCategory === "expansao" && (
+            <div>
               <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2">
-                Expansão
+                Combo Expansão
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <AdminCard
@@ -1193,12 +1606,12 @@ export function AdminDashboard() {
             </div>
             )}
 
-
-            {isSuporte && (adminCategory === "todos" || adminCategory === "personalizacao") && (
+            {/* VISUALIZAÇÃO POR COMBO: PERSONALIZAÇÃO */}
+            {adminCategory === "personalizacao" && (
               <div className="mb-16">
-                <h2 className="font-oswald text-2xl text-white uppercase tracking-widest mb-6 flex items-center gap-3 font-bold">
+                <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl text-white uppercase mb-6 border-b border-white/10 pb-2 flex items-center gap-3">
                   <i className="ph ph-paint-brush"></i>
-                  Personalização
+                  Combo Personalização
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   <AdminCard
@@ -1207,6 +1620,7 @@ export function AdminDashboard() {
                     icon="palette"
                     color="#3b4cff"
                     description="Configurar paleta de cores primárias e secundárias."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_fonts")}
@@ -1214,6 +1628,7 @@ export function AdminDashboard() {
                     icon="text-aa"
                     color="#3b4cff"
                     description="Configurar estilo das fontes do sistema."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_buttons")}
@@ -1221,6 +1636,7 @@ export function AdminDashboard() {
                     icon="rectangle"
                     color="#3b4cff"
                     description="Configurar formato e estilo dos botões."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_icons")}
@@ -1228,6 +1644,7 @@ export function AdminDashboard() {
                     icon="star"
                     color="#3b4cff"
                     description="Configurar estilo dos ícones."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_boxes")}
@@ -1235,6 +1652,7 @@ export function AdminDashboard() {
                     icon="bounding-box"
                     color="#3b4cff"
                     description="Configurar caixas de textos e cartões."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_bg")}
@@ -1242,6 +1660,7 @@ export function AdminDashboard() {
                     icon="image-square"
                     color="#3b4cff"
                     description="Configurar fundo de tela."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_anim")}
@@ -1249,6 +1668,7 @@ export function AdminDashboard() {
                     icon="film-strip"
                     color="#3b4cff"
                     description="Configurar transições e animações."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_panels")}
@@ -1256,13 +1676,15 @@ export function AdminDashboard() {
                     icon="layout"
                     color="#3b4cff"
                     description="Configurar visual dos painéis de controle e cliente."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_preset")}
                     title="BANCO DE LAYOUTS"
                     icon="swatches"
                     color="#3b4cff"
-                    description="Pré-definições de layout salvas."
+                    description="Design System oficial atual e relatório para exportação."
+                    locked={!isModuleUnlocked("personalizacao")}
                   />
                 </div>
               </div>
@@ -1270,6 +1692,57 @@ export function AdminDashboard() {
           </div>
         )}
       </div>
+
+      {/* Popup de Contratação após 5 segundos navegando em qualquer guia (logins fora do Suporte) */}
+      {!isSuporte && !demoExpired && delayedUpgradePopup && (
+        <div className="fixed inset-0 z-[999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-2xl border border-[#3b4cff]/50 bg-[#090c14] p-7 text-center space-y-5 relative">
+            <button
+              type="button"
+              onClick={() => setDelayedUpgradePopup(null)}
+              aria-label="Fechar"
+              className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border border-white/15 bg-black/50 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer"
+            >
+              <i className="ph ph-x text-base"></i>
+            </button>
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#1c1a8f]/25 border border-[#3b4cff]/50 flex items-center justify-center">
+              <i className="ph-fill ph-lock-simple text-2xl"></i>
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-[11px] uppercase tracking-widest text-[#3b4cff] font-oswald">
+                Combo {delayedUpgradePopup.moduleLabel} • Modo Degustação
+              </p>
+              <h2 className="text-xl text-white uppercase">
+                Ative o módulo {delayedUpgradePopup.title}
+              </h2>
+            </div>
+            <p className="text-sm text-gray-300 leading-relaxed">
+              Você está explorando este recurso em <strong>modo demonstrativo (somente leitura)</strong>. Para liberar gravação completa e ativar este combo no seu painel, fale com o Suporte no WhatsApp.
+            </p>
+            <div className="flex flex-col gap-2.5 pt-1">
+              <a
+                href={`https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  `Olá! Estou testando o módulo ${delayedUpgradePopup.title} (Combo ${delayedUpgradePopup.moduleLabel}) no Painel de Controles e gostaria de contratar para liberar o acesso completo.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-black font-extrabold text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+              >
+                <i className="ph-fill ph-whatsapp-logo text-lg"></i>
+                Contratar no WhatsApp do Suporte
+              </a>
+              <button
+                type="button"
+                onClick={() => setDelayedUpgradePopup(null)}
+                className="w-full py-2.5 px-4 rounded-xl border border-white/15 text-gray-300 hover:text-white text-xs uppercase tracking-wider cursor-pointer"
+              >
+                Continuar Explorando ({demoMinutesStr}:{demoSecondsStr})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Popup de Contratação após 5 minutos de degustação para logins fora do Suporte */}
       {!isSuporte && demoExpired && (
         <div className="fixed inset-0 z-[1000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
