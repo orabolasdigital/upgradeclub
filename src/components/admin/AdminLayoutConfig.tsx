@@ -23,39 +23,18 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
           updatedAt: new Date().toISOString(),
         };
 
-        const querySnapshot = await getDocs(collection(db, 'layout_presets'));
-        const loadedPresets: {id: string, name: string, theme: any}[] = [];
-        let hasOfficialInDb = false;
-
-        querySnapshot.forEach((docSnap) => {
-          if (docSnap.id === UPGRADE_CLUB_OFFICIAL_PRESET.id) {
-            hasOfficialInDb = true;
-          }
-          if (docSnap.id !== 'orange-black-straight-line' && docSnap.data()?.theme?.preset !== 'orange-black-straight-line') {
-            loadedPresets.push({ id: docSnap.id, ...(docSnap.data() as any) });
-          }
-        });
-
-        // Garante que todo o layout oficial construido esteja gravado no banco de layouts
-        if (!hasOfficialInDb) {
-          try {
-            await setDoc(doc(db, 'layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id), officialDocData, { merge: true });
-          } catch {
-            await adminSave('layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id, officialDocData);
-          }
-          loadedPresets.unshift({
-            id: UPGRADE_CLUB_OFFICIAL_PRESET.id,
-            ...officialDocData,
-          });
-        } else {
-          try {
-            await setDoc(doc(db, 'layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id), officialDocData, { merge: true });
-          } catch {
-            await adminSave('layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id, officialDocData);
-          }
+        const officialEntry = {
+          id: UPGRADE_CLUB_OFFICIAL_PRESET.id,
+          ...officialDocData,
+        };
+        try {
+          await setDoc(doc(db, 'layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id), officialDocData, { merge: true });
+        } catch {
+          await adminSave('layout_presets', UPGRADE_CLUB_OFFICIAL_PRESET.id, officialDocData);
         }
 
-        setPresets(loadedPresets);
+        // Mantém exclusivamente o Design System oficial atual do sistema
+        setPresets([officialEntry]);
       } catch (e) {
         console.error("Erro ao carregar presets", e);
       }
@@ -609,7 +588,7 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {/* Layout Oficial Atual Upgrade Club (sempre gravado no banco de layouts e selecionado por padrão) */}
+              {/* Layout Oficial Atual Upgrade Club (único Design System ativo no sistema) */}
               <div 
                 className={`border rounded-lg p-4 cursor-pointer transition-all ${
                   theme.preset === UPGRADE_CLUB_OFFICIAL_PRESET.theme.preset || theme.preset === UPGRADE_CLUB_OFFICIAL_PRESET.id
@@ -633,150 +612,6 @@ export default function AdminLayoutConfig({ onBack, activeTabId }: { onBack: () 
                   <div className="w-8 h-8 bg-[#d10a0a] rounded"></div>
                 </div>
               </div>
-              
-              {/* The Mans */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${theme.preset === 'the-mans' ? 'border-[#3b4cff] bg-[#1c1a8f]/15' : 'border-white/10 hover:border-white/30 bg-black/30'}`}
-                onClick={() => setTheme({
-                  ...theme, 
-                  preset: 'the-mans', 
-                  colors: {
-                    primary: '#d4af37',
-                    secondary: '#8c6239',
-                    backgroundPrimary: '#0f0f0e',
-                    backgroundSecondary: '#181816',
-                    textPrimary: '#f4f4f0',
-                    textSecondary: '#a09c95',
-                    lines: '#2c2824'
-                  },
-                  panels: { theme: 'dark' },
-                  fonts: {
-                    h1: { family: 'Playfair Display, serif', weight: '700', style: 'normal' },
-                    h2: { family: 'Playfair Display, serif', weight: '600', style: 'normal' },
-                    h3: { family: 'Playfair Display, serif', weight: '500', style: 'normal' },
-                    body: { family: 'Inter, sans-serif', weight: '400', style: 'normal' }
-                  },
-                  buttons: {
-                    primary: { shape: 'rounded', radius: '6px', fill: 'solid', outlineThickness: '0px', outlineColor: '#d4af37', border: 'none', bg: '#d4af37', text: '#000000', hoverBg: '#f4f4f0', hoverText: '#000000' },
-                    secondary: { shape: 'rounded', radius: '6px', fill: 'solid', outlineThickness: '1px', outlineColor: '#d4af37', border: '1px solid #d4af37', bg: 'transparent', text: '#d4af37', hoverBg: '#d4af37', hoverText: '#000000' }
-                  },
-                  background: { type: 'dark', value: '#0f0f0e' }
-                })}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <h5 className="text-white font-oswald font-bold tracking-widest uppercase">The Mans</h5>
-                  {theme.preset === 'the-mans' && <i className="ph-fill ph-check-circle"></i>}
-                </div>
-                <p className="text-gray-400 text-xs mb-4">Masculino, sóbrio e sofisticado</p>
-                <div className="flex gap-2">
-                  <div className="w-8 h-8 bg-[#0f0f0e] border border-white/20"></div>
-                  <div className="w-8 h-8 bg-[#d4af37]"></div>
-                  <div className="w-8 h-8 bg-[#8c6239]"></div>
-                </div>
-              </div>
-
-              {/* Champion Blue Red */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${theme.preset === 'champion-blue-red' ? 'border-[#3b4cff] bg-[#1c1a8f]/15' : 'border-white/10 hover:border-white/30 bg-black/30'}`}
-                onClick={() => setTheme({
-                  ...theme, 
-                  preset: 'champion-blue-red', 
-                  colors: {
-                    primary: '#0052cc',
-                    secondary: '#ff003c',
-                    backgroundPrimary: '#0a0f1d',
-                    backgroundSecondary: '#111827',
-                    textPrimary: '#ffffff',
-                    textSecondary: '#9ca3af',
-                    lines: '#1f2937'
-                  },
-                  panels: { theme: 'dark' },
-                  fonts: {
-                    h1: { family: 'Oswald, sans-serif', weight: '700', style: 'normal' },
-                    h2: { family: 'Oswald, sans-serif', weight: '600', style: 'normal' },
-                    h3: { family: 'Oswald, sans-serif', weight: '500', style: 'normal' },
-                    body: { family: 'Inter, sans-serif', weight: '400', style: 'normal' }
-                  },
-                  buttons: {
-                    primary: { shape: 'pill', radius: '9999px', fill: 'solid', outlineThickness: '0px', outlineColor: '#0052cc', border: 'none', bg: '#0052cc', text: '#ffffff', hoverBg: '#ff003c', hoverText: '#ffffff' },
-                    secondary: { shape: 'pill', radius: '9999px', fill: 'solid', outlineThickness: '1px', outlineColor: '#0052cc', border: '1px solid #0052cc', bg: 'transparent', text: '#0052cc', hoverBg: '#0052cc', hoverText: '#ffffff' }
-                  },
-                  background: { type: 'dark', value: '#0a0f1d' }
-                })}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <h5 className="text-white font-oswald font-bold tracking-widest uppercase">Champion Blue Red</h5>
-                  {theme.preset === 'champion-blue-red' && <i className="ph-fill ph-check-circle"></i>}
-                </div>
-                <p className="text-gray-400 text-xs mb-4">Esportivo, dinâmico e de alto impacto</p>
-                <div className="flex gap-2">
-                  <div className="w-8 h-8 bg-[#0a0f1d] border border-white/20"></div>
-                  <div className="w-8 h-8 bg-[#0052cc]"></div>
-                  <div className="w-8 h-8 bg-[#ff003c]"></div>
-                </div>
-              </div>
-              
-              {/* Rhinos Green Gold */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${theme.preset === 'rhinos-green-gold' ? 'border-[#3b4cff] bg-[#1c1a8f]/15' : 'border-white/10 hover:border-white/30 bg-black/30'}`}
-                onClick={() => setTheme({
-                  ...theme, 
-                  preset: 'rhinos-green-gold', 
-                  colors: {
-                    primary: '#c5a059',
-                    secondary: '#1b4332',
-                    backgroundPrimary: '#081c15',
-                    backgroundSecondary: '#0f2b20',
-                    textPrimary: '#f4f9f4',
-                    textSecondary: '#74c69d',
-                    lines: '#1b4332'
-                  },
-                  panels: { theme: 'dark' },
-                  fonts: {
-                    h1: { family: 'Space Grotesk, sans-serif', weight: '700', style: 'normal' },
-                    h2: { family: 'Space Grotesk, sans-serif', weight: '600', style: 'normal' },
-                    h3: { family: 'Space Grotesk, sans-serif', weight: '500', style: 'normal' },
-                    body: { family: 'Inter, sans-serif', weight: '400', style: 'normal' }
-                  },
-                  buttons: {
-                    primary: { shape: 'rounded', radius: '8px', fill: 'solid', outlineThickness: '0px', outlineColor: '#c5a059', border: 'none', bg: '#c5a059', text: '#081c15', hoverBg: '#1b4332', hoverText: '#f4f9f4' },
-                    secondary: { shape: 'rounded', radius: '8px', fill: 'solid', outlineThickness: '1px', outlineColor: '#c5a059', border: '1px solid #c5a059', bg: 'transparent', text: '#c5a059', hoverBg: '#c5a059', hoverText: '#081c15' }
-                  },
-                  background: { type: 'dark', value: '#081c15' }
-                })}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <h5 className="text-white font-oswald font-bold tracking-widest uppercase">Rhinos Green Gold</h5>
-                  {theme.preset === 'rhinos-green-gold' && <i className="ph-fill ph-check-circle"></i>}
-                </div>
-                <p className="text-gray-400 text-xs mb-4">Poderoso, clássico e marcante</p>
-                <div className="flex gap-2">
-                  <div className="w-8 h-8 bg-[#081c15] border border-white/20"></div>
-                  <div className="w-8 h-8 bg-[#c5a059]"></div>
-                  <div className="w-8 h-8 bg-[#1b4332]"></div>
-                </div>
-              </div>
-              {presets
-                .filter(p => p.id !== UPGRADE_CLUB_OFFICIAL_PRESET.id && p.theme?.preset !== 'orange-black-straight-line')
-                .map(p => (
-                <div 
-                  key={p.id}
-                  className={`border rounded-lg p-4 cursor-pointer transition-all ${theme.preset === p.id ? 'border-[#3b4cff] bg-[#1c1a8f]/15' : 'border-white/10 hover:border-white/30 bg-black/30'}`}
-                  onClick={() => setTheme({...p.theme, preset: p.id || 'custom'})}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <h5 className="text-white font-oswald font-bold tracking-widest uppercase">{p.name}</h5>
-                    {theme.preset === p.id && <i className="ph-fill ph-check-circle"></i>}
-                  </div>
-                  <p className="text-gray-400 text-xs mb-4">Layout Personalizado</p>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 border border-white/20" style={{backgroundColor: p.theme.colors?.backgroundPrimary || '#000'}}></div>
-                    <div className="w-8 h-8 border border-white/20" style={{backgroundColor: p.theme.colors?.primary || '#000'}}></div>
-                    <div className="w-8 h-8 border border-white/20" style={{backgroundColor: p.theme.colors?.secondary || '#000'}}></div>
-                  </div>
-                </div>
-              ))}
-
             </div>
           </div>
         )}

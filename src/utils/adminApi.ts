@@ -12,6 +12,19 @@ export interface AdminApiResponse {
   error?: string;
 }
 
+export function isAdminDemoReadOnly(): boolean {
+  if (typeof window === "undefined") return false;
+  return sessionStorage.getItem("adminDemoReadOnly") === "true";
+}
+
+function blockDemoMutation(action: string): AdminApiResponse {
+  const msg = `Modo Degustação (somente leitura): não é possível ${action}. Contrate este módulo com o Suporte para liberar gravação.`;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("admin-demo-blocked", { detail: { message: msg } }));
+  }
+  return { success: false, error: msg };
+}
+
 export async function adminGet(collectionName: string, docId: string): Promise<any> {
   const adminUsername = sessionStorage.getItem("adminUsername") || localStorage.getItem("adminUsername") || "";
   const adminPassword = sessionStorage.getItem("adminPassword") || localStorage.getItem("adminPassword") || "";
@@ -112,8 +125,9 @@ export async function adminSave(
   docId: string | null | undefined,
   payload: any
 ): Promise<AdminApiResponse> {
-  const adminUsername = sessionStorage.getItem("adminUsername") || "";
-  const adminPassword = sessionStorage.getItem("adminPassword") || "";
+  if (isAdminDemoReadOnly()) return blockDemoMutation("salvar alterações");
+  const adminUsername = sessionStorage.getItem("adminUsername") || localStorage.getItem("adminUsername") || "";
+  const adminPassword = sessionStorage.getItem("adminPassword") || localStorage.getItem("adminPassword") || "";
 
   try {
     const res = await fetch("/api/admin/save", {
@@ -159,8 +173,9 @@ export async function adminDelete(
   collectionName: string,
   docId: string
 ): Promise<AdminApiResponse> {
-  const adminUsername = sessionStorage.getItem("adminUsername") || "";
-  const adminPassword = sessionStorage.getItem("adminPassword") || "";
+  if (isAdminDemoReadOnly()) return blockDemoMutation("excluir registros");
+  const adminUsername = sessionStorage.getItem("adminUsername") || localStorage.getItem("adminUsername") || "";
+  const adminPassword = sessionStorage.getItem("adminPassword") || localStorage.getItem("adminPassword") || "";
 
   try {
     const res = await fetch("/api/admin/delete", {
@@ -205,8 +220,9 @@ export async function adminDuplicate(
   collectionName: string,
   docId: string
 ): Promise<AdminApiResponse> {
-  const adminUsername = sessionStorage.getItem("adminUsername") || "";
-  const adminPassword = sessionStorage.getItem("adminPassword") || "";
+  if (isAdminDemoReadOnly()) return blockDemoMutation("duplicar registros");
+  const adminUsername = sessionStorage.getItem("adminUsername") || localStorage.getItem("adminUsername") || "";
+  const adminPassword = sessionStorage.getItem("adminPassword") || localStorage.getItem("adminPassword") || "";
 
   try {
     const res = await fetch("/api/admin/duplicate", {
