@@ -128,9 +128,14 @@ e solicitar a confirmação antes de prosseguir.
 * Ao clonar ou atualizar código de repositórios/commits antigos, verificar e remover imediatamente qualquer trecho de código no servidor que force o reset do documento do caixa no boot.
 
 ## 14. FLUXO OBRIGATÓRIO DE EXECUÇÃO, COMMIT E RELATÓRIO (REGRA GERAL)
-Em toda solicitação de correção, ajuste ou nova funcionalidade:
-1. **Analisar todo o projeto** — mapear riscos, dependências e interligações antes de alterar qualquer arquivo.
-2. **Apresentar resumo direto ao Cristiano** — explicar objetivamente o que vai acontecer ao aplicar a alteração e quais impactos existem.
-3. **Perguntar se deseja incluir mais alguma coisa** antes de executar.
-4. **Executar, commitar e subir no GitHub direto** — após a aprovação, aplicar as mudanças, validar (`lint`/`build`), criar o commit e fazer `git push` automaticamente sem precisar perguntar novamente se deve subir.
-5. **Gerar relatório final** — após o push, entregar o relatório completo de tudo que foi feito, incluindo hash do commit e arquivos alterados.
+Em toda solicitação de correção, ajuste ou nova funcionalidade (neste e em qualquer outro projeto):
+1. **Análise prévia completa** — analisar o projeto inteiro, o bloco exato a ser alterado e todas as interligações/dependências (telas, APIs, banco de dados, segurança e Vercel) antes de editar qualquer arquivo.
+2. **Resumo curto em tópicos + OK** — apresentar um resumo direto e curto (sem textos longos) em tópicos do que será feito e pedir o **OK** do usuário (ou se deseja acrescentar algo) antes de executar.
+3. **Execução imediata** — após o OK, executar as alterações e validar `lint` e `build`.
+4. **Commit e push automático no GitHub** — subir automaticamente no GitHub sem perguntar novamente e sem arquivos temporários/lixo.
+5. **Relatório final curto em tópicos** — listar de forma clara e objetiva tudo o que foi feito, arquivos alterados, hash do commit e validações.
+
+## 15. ARQUITETURA COMPARTILHADA (GOOGLE IDX ↔ GITHUB ↔ GOOGLE AI STUDIO → VERCEL)
+* **GitHub como fonte única**: O desenvolvimento alterna entre **Google IDX / Antigravity** e **Google AI Studio**, ambos conectados ao mesmo repositório no GitHub. Sempre manter o repositório sincronizado (`git fetch`/`pull` antes quando necessário e `git push` ao final).
+* **Leitura limpa pelo Google AI Studio**: Nunca introduzir conflitos, arquivos sujos ou alterações estruturais que impeçam ou interfiram na leitura do projeto pelo Google AI Studio.
+* **Compatibilidade contínua com a Vercel**: Todo código sobe do GitHub para a Vercel. Sempre verificar impacto em build (`vite`/`esbuild`/serverless functions), variáveis de ambiente, chaves, scripts e segurança antes de concluir.
