@@ -13,6 +13,7 @@ import {
 } from '../../../utils/pdvSeedHelper';
 
 import { PDVPromocoesManager } from './PDVPromocoesManager';
+import { PDVRecadoConfig } from './PDVRecadoConfig';
 
 export function PDVConfiguracoes({ theme = "light" }: any) {
   const isLight = theme === "light";
@@ -341,6 +342,7 @@ export function PDVConfiguracoes({ theme = "light" }: any) {
   const isSupport = user === 'suporte' || user === 'orabolasdigital' || user.includes('orabolas');
 
   const configs = [
+     { id: 'recado', title: 'Recado', desc: 'Comunicado urgente na Home substituindo o Evento do Dia por horas, dias ou semanas.' },
      { id: 'produtos', title: 'Produtos & Estoque', desc: 'Gerenciar itens do bar, doses, cervejas, drinks, combos e controle de estoque.' },
      { id: 'entradas', title: 'Ingressos', desc: 'Configurar ingressos de eventos e valores.' },
      { id: 'armarios', title: 'Armários', desc: 'Configurar categorias e quantidades.' },
@@ -354,6 +356,8 @@ export function PDVConfiguracoes({ theme = "light" }: any) {
 
   const renderConfigContent = () => {
      switch(activeConfig) {
+        case 'recado':
+            return <PDVRecadoConfig theme={theme} />;
         case 'entradas':
             return (
                <div className={`p-6 rounded font-barlow border ${isLight ? "bg-white border-slate-200 text-slate-900 shadow-sm" : "bg-black border-white/10 text-white"}`}>

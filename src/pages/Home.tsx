@@ -51,23 +51,39 @@ export function Home() {
   }, [bannerData, interativosList, eventInterativosList]);
 
   const isMaintenanceDay = useMemo(() => {
-    // REGRA: O banner especial só é exibido quando ATIVADO EXPLICITAMENTE no Painel Admin para ocasiões especiais.
-    // Em dias normais (inclusive segunda e terça-feira), o box do Evento do Dia exibe a programação normal da agenda (evento de quarta-feira).
+    // REGRA: O banner de Recado/Comunicado só é exibido quando ATIVADO EXPLICITAMENTE no Painel (Balcão PDV > Configurações > Recado ou Home).
     const mCfg = config?.maintenanceNotice;
     if (!mCfg?.enabled) {
       return false;
     }
 
-    // Regra: comunicado permanece ativo por 24 horas a partir da ativação
-    if (mCfg.activatedAt) {
+    const nowMs = Date.now();
+
+    // 1. Verificação de janela explícita de início e fim (startAt / endAt)
+    if (mCfg.startAt) {
+      const startMs = new Date(mCfg.startAt).getTime();
+      if (!isNaN(startMs) && nowMs < startMs) {
+        return false;
+      }
+    }
+    if (mCfg.endAt) {
+      const endMs = new Date(mCfg.endAt).getTime();
+      if (!isNaN(endMs)) {
+        if (nowMs > endMs) return false;
+        if (mCfg.mode === 'period' || mCfg.mode === 'always' || !mCfg.mode) return true;
+      }
+    }
+
+    // 2. Fallback por duração em horas a partir da ativação
+    if (mCfg.activatedAt && mCfg.durationHours) {
       const actTime = new Date(mCfg.activatedAt).getTime();
-      const durationMs = (Number(mCfg.durationHours) || 24) * 60 * 60 * 1000;
-      if (!isNaN(actTime) && Date.now() - actTime > durationMs) {
+      const durationMs = Number(mCfg.durationHours) * 60 * 60 * 1000;
+      if (!isNaN(actTime) && durationMs > 0 && nowMs - actTime > durationMs) {
         return false;
       }
     }
 
-    if (mCfg.mode === 'always') return true;
+    if (mCfg.mode === 'always' || mCfg.mode === 'period') return true;
 
     const now = new Date();
     let spDay = '';
@@ -130,7 +146,7 @@ export function Home() {
 
     return {
       theme: mCfg.theme || 'amber',
-      badgeDate: `COMUNICADO • ${spDay}`,
+      badgeDate: mCfg.badgeDate !== undefined && String(mCfg.badgeDate).trim() !== '' ? mCfg.badgeDate : `COMUNICADO • ${spDay}`,
       badgeStatus: mCfg.badgeStatus !== undefined ? mCfg.badgeStatus : 'AVISO ESPECIAL',
       title: mCfg.title || 'COMUNICADO',
       subtitle: mCfg.subtitle || '',
@@ -139,12 +155,15 @@ export function Home() {
       message: mCfg.message || '',
       bgImage: mCfg.bgImage || '',
       returnBadge: mCfg.returnBadge || 'RETORNO EM BREVE',
-      agendaButtonText: mCfg.agendaButtonText || 'VER AGENDA DA SEMANA →',
-      whatsappButtonText: mCfg.whatsappButtonText || 'DÚVIDAS NO WHATSAPP',
+      agendaButtonText: mCfg.agendaButtonText !== undefined ? mCfg.agendaButtonText : 'VER PRÓXIMA AGENDA →',
+      whatsappButtonText: mCfg.whatsappButtonText !== undefined ? mCfg.whatsappButtonText : 'CANAL / WHATSAPP OFICIAL',
       whatsappNumber: mCfg.whatsappNumber || '+5511963517102',
-      agendaUrl: '/agenda',
-      footerLine1: mCfg.footerLine1 || 'PROGRAMAÇÃO NORMAL RETORNA QUARTA-FEIRA',
-      footerLine2: mCfg.footerLine2 || 'AGUARDAMOS VOCÊ A TODO VAPOR!'
+      whatsappUrl: mCfg.whatsappUrl || '',
+      agendaUrl: mCfg.agendaUrl || '/agenda',
+      showAgendaButton: mCfg.showAgendaButton !== false,
+      showWhatsappButton: mCfg.showWhatsappButton !== false,
+      footerLine1: mCfg.footerLine1 !== undefined ? mCfg.footerLine1 : 'PROGRAMAÇÃO NORMAL RETORNA EM BREVE',
+      footerLine2: mCfg.footerLine2 !== undefined ? mCfg.footerLine2 : 'ACOMPANHE A RETOMADA NOS GRUPOS OFICIAIS DE WHATSAPP'
     };
   }, [config]);
 
@@ -829,7 +848,9 @@ export function Home() {
                     isMaintenanceDay 
                         ? (maintenanceProps.theme === 'red'
                             ? 'bg-gradient-to-b from-[#140404] via-[#090202] to-[#02040a] border-2 border-red-600/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center'
-                            : 'bg-gradient-to-b from-[#060916] via-[#03060e] to-[#000000] border-2 border-amber-500/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center')
+                            : maintenanceProps.theme === 'blue'
+                              ? 'bg-gradient-to-b from-[#06091a] via-[#030610] to-[#000000] border-2 border-[#3b4cff]/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center'
+                              : 'bg-gradient-to-b from-[#120d05] via-[#0a0804] to-[#040404] border-2 border-amber-500/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center')
                         : 'flex flex-col md:flex-row bg-[#02040a] border border-transparent group evento-pulse-anim'
                 }`} 
                 id="eventoPrincipal"

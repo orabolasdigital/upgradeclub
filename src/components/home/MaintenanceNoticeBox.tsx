@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export interface MaintenanceNoticeBoxProps {
-  theme?: 'amber' | 'red';
+  theme?: 'amber' | 'red' | 'blue';
   badgeDate?: string;
   badgeStatus?: string;
   title?: string;
@@ -15,31 +15,84 @@ export interface MaintenanceNoticeBoxProps {
   agendaButtonText?: string;
   whatsappButtonText?: string;
   whatsappNumber?: string;
+  whatsappUrl?: string;
   agendaUrl?: string;
+  showAgendaButton?: boolean;
+  showWhatsappButton?: boolean;
   footerLine1?: string;
   footerLine2?: string;
 }
 
 export function MaintenanceNoticeBox({
   theme = 'amber',
-  badgeDate = 'COMUNICADO • 20/09',
+  badgeDate = 'COMUNICADO',
   badgeStatus = 'CLUBE FECHADO HOJE',
   title = 'FECHADO PARA',
   subtitle,
   highlightWord,
   showStarOutline = false,
-  message = 'Hoje o clube estará fechado e retornaremos a todo vapor a partir de quarta-feira com os horários normais.',
+  message = 'Hoje o clube estará fechado e retornaremos em breve com a programação normal.',
   bgImage,
-  returnBadge = 'RETORNO QUARTA-FEIRA',
-  agendaButtonText = 'VER AGENDA DA SEMANA →',
-  whatsappButtonText = 'DÚVIDAS NO WHATSAPP',
+  agendaButtonText = 'VER PRÓXIMA AGENDA →',
+  whatsappButtonText = 'CANAL / WHATSAPP OFICIAL',
   whatsappNumber = '+5511963517102',
+  whatsappUrl = '',
   agendaUrl = '/agenda',
-  footerLine1 = 'PROGRAMAÇÃO NORMAL RETORNA QUARTA-FEIRA',
-  footerLine2 = 'AGUARDAMOS VOCÊ A TODO VAPOR!'
+  showAgendaButton = true,
+  showWhatsappButton = true,
+  footerLine1 = 'PROGRAMAÇÃO NORMAL RETORNA EM BREVE',
+  footerLine2 = 'ACOMPANHE A RETOMADA NOS GRUPOS OFICIAIS DE WHATSAPP'
 }: MaintenanceNoticeBoxProps) {
-  const cleanWhatsappNumber = whatsappNumber.replace(/\D/g, '');
+  const cleanWhatsappNumber = (whatsappNumber || '').replace(/\D/g, '');
+  const resolvedWhatsappHref = whatsappUrl?.trim()
+    ? whatsappUrl.trim()
+    : `https://wa.me/${cleanWhatsappNumber || '5511963517102'}`;
+  const isExternalAgenda = /^https?:\/\//i.test(agendaUrl || '');
+
   const isRed = theme === 'red';
+  const isBlue = theme === 'blue';
+
+  const topLineClass = isRed
+    ? 'bg-gradient-to-r from-red-700 via-red-500 to-red-700 shadow-[0_0_15px_rgba(239,68,68,0.5)]'
+    : isBlue
+      ? 'bg-gradient-to-r from-blue-700 via-[#3b4cff] to-blue-700 shadow-[0_0_15px_rgba(59,76,255,0.5)]'
+      : 'bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 shadow-[0_0_15px_rgba(245,158,11,0.5)]';
+
+  const iconCircleClass = isRed
+    ? 'bg-red-600/15 border-2 border-red-500 text-red-500 shadow-[0_0_20px_rgba(220,38,38,0.35)]'
+    : isBlue
+      ? 'bg-[#3b4cff]/15 border-2 border-[#3b4cff] text-[#60a5fa] shadow-[0_0_20px_rgba(59,76,255,0.35)]'
+      : 'bg-amber-500/15 border-2 border-amber-500 text-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)]';
+
+  const badge1Class = isRed
+    ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]'
+    : isBlue
+      ? 'bg-[#3b4cff] text-white shadow-[0_0_15px_rgba(59,76,255,0.4)]'
+      : 'bg-amber-500 text-black';
+
+  const badge2Class = isRed
+    ? 'text-red-400 border-red-500/40 bg-red-500/10'
+    : isBlue
+      ? 'text-[#60a5fa] border-[#3b4cff]/40 bg-[#3b4cff]/10'
+      : 'text-amber-400 border-amber-500/40 bg-amber-500/10';
+
+  const accentTextClass = isRed
+    ? 'text-red-500 drop-shadow-[0_0_20px_rgba(239,68,68,0.55)]'
+    : isBlue
+      ? 'text-[#60a5fa] drop-shadow-[0_0_20px_rgba(59,76,255,0.5)]'
+      : 'text-amber-400';
+
+  const primaryBtnClass = isRed
+    ? 'bg-red-600 hover:bg-red-500 text-white shadow-[0_0_25px_rgba(220,38,38,0.4)]'
+    : isBlue
+      ? 'bg-[#3b4cff] hover:bg-blue-500 text-white shadow-[0_0_25px_rgba(59,76,255,0.4)]'
+      : 'bg-amber-500 hover:bg-amber-400 text-black shadow-[0_0_25px_rgba(245,158,11,0.35)]';
+
+  const secondaryHoverClass = isRed
+    ? 'hover:border-red-500'
+    : isBlue
+      ? 'hover:border-[#3b4cff]'
+      : 'hover:border-amber-400';
 
   return (
     <div className="w-full max-w-3xl flex flex-col items-center justify-center my-auto relative z-10 py-4 sm:py-6">
@@ -55,80 +108,64 @@ export function MaintenanceNoticeBox({
             className={`absolute inset-0 ${
               isRed 
                 ? 'bg-gradient-to-b from-red-950/85 via-black/85 to-[#080808]/95' 
-                : 'bg-gradient-to-b from-amber-950/85 via-black/85 to-[#080808]/95'
+                : isBlue
+                  ? 'bg-gradient-to-b from-blue-950/85 via-black/85 to-[#080808]/95'
+                  : 'bg-gradient-to-b from-amber-950/85 via-black/85 to-[#080808]/95'
             }`} 
           />
           <div className="absolute inset-0 bg-black/30 backdrop-blur-[0.5px]" />
         </div>
       )}
 
-      {/* Linha decorativa no topo - Estática com Cor Fixa */}
+      {/* Linha decorativa no topo */}
       <div 
-        className={`absolute -top-8 sm:-top-12 md:-top-16 left-0 right-0 h-1.5 z-10 ${
-          isRed 
-            ? 'bg-gradient-to-r from-red-700 via-red-500 to-red-700 shadow-[0_0_15px_rgba(239,68,68,0.5)]' 
-            : 'bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 shadow-[0_0_15px_rgba(245,158,11,0.5)]'
-        }`}
+        className={`absolute -top-8 sm:-top-12 md:-top-16 left-0 right-0 h-1.5 z-10 ${topLineClass}`}
         style={{ animation: 'none' }}
       />
       
-      {/* Ícone de Atenção/Alerta Estático com Cor Fixa (Sem Pulsar) */}
+      {/* Ícone de Atenção/Alerta */}
       <div 
-        className={`w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center text-3xl md:text-4xl mb-6 relative z-10 ${
-          isRed
-            ? 'bg-red-600/20 border-2 border-red-600 text-red-500 shadow-[0_0_20px_rgba(220,38,38,0.4)]'
-            : 'bg-amber-500/20 border-2 border-amber-500 text-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.4)]'
-        }`}
+        className={`w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center text-3xl md:text-4xl mb-6 relative z-10 ${iconCircleClass}`}
         style={{ animation: 'none' }}
       >
         <i className="ph ph-warning" style={{ animation: 'none' }}></i>
       </div>
 
       {/* Badges */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-4 relative z-10">
-        {badgeDate && (
-          <span 
-            className={`font-oswald text-xs md:text-sm uppercase font-bold px-3.5 py-1 tracking-wider ${
-              isRed ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]' : 'bg-amber-500 text-black'
-            }`}
-          >
-            {badgeDate}
-          </span>
-        )}
-        {badgeStatus && (
-          <span 
-            className={`font-oswald text-xs md:text-sm uppercase tracking-widest font-semibold border px-3 py-1 ${
-              isRed 
-                ? 'text-red-400 border-red-500/40 bg-red-500/10' 
-                : 'text-amber-400 border-amber-500/40 bg-amber-500/10'
-            }`}
-          >
-            {badgeStatus}
-          </span>
-        )}
-      </div>
+      {(badgeDate || badgeStatus) && (
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-4 relative z-10">
+          {badgeDate && (
+            <span className={`font-oswald text-xs md:text-sm uppercase font-bold px-3.5 py-1 tracking-wider ${badge1Class}`}>
+              {badgeDate}
+            </span>
+          )}
+          {badgeStatus && (
+            <span className={`font-oswald text-xs md:text-sm uppercase tracking-widest font-semibold border px-3 py-1 ${badge2Class}`}>
+              {badgeStatus}
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Título Principal */}
       <div className="flex flex-col items-center justify-center gap-2 mb-2 text-center relative z-10">
         <h2 className="font-alfa text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white uppercase leading-[0.95] tracking-tight drop-shadow-md">
           {title} {highlightWord && (
-            <span className={isRed ? 'text-red-500 drop-shadow-[0_0_20px_rgba(239,68,68,0.6)]' : 'text-amber-400'}>
+            <span className={accentTextClass}>
               {highlightWord}
             </span>
           )}
         </h2>
 
-        {/* Subtítulo na mesma fonte primária font-alfa */}
+        {/* Subtítulo / Datas em Destaque */}
         {subtitle && (
-          <h3 className={`font-alfa text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase leading-[0.95] tracking-tight drop-shadow-md ${
-            isRed ? 'text-red-500 drop-shadow-[0_0_20px_rgba(239,68,68,0.6)]' : 'text-amber-400'
-          }`}>
+          <h3 className={`font-alfa text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase leading-[0.95] tracking-tight drop-shadow-md ${accentTextClass}`}>
             {subtitle}
           </h3>
         )}
       </div>
 
-      {/* Estrela em outline vermelho pulsante */}
+      {/* Estrela opcional */}
       {showStarOutline && (
         <div className="flex items-center justify-center my-3 sm:my-4 relative z-10">
           <svg 
@@ -147,34 +184,45 @@ export function MaintenanceNoticeBox({
 
       {/* Mensagem Principal */}
       {message && (
-        <p className="font-barlow text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-8 mt-2 text-center relative z-10">
+        <p className="font-barlow text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-8 mt-2 text-center relative z-10 whitespace-pre-line">
           {message}
         </p>
       )}
 
       {/* Botões de Ação */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto relative z-10">
-        <Link 
-          to={agendaUrl} 
-          className={`w-full sm:w-auto font-oswald font-bold text-base md:text-lg uppercase tracking-widest px-8 py-4 transition-all flex items-center justify-center gap-2 cursor-pointer ${
-            isRed
-              ? 'bg-red-600 hover:bg-red-500 text-white shadow-[0_0_25px_rgba(220,38,38,0.45)]'
-              : 'bg-[#d10a0a] hover:bg-red-600 text-white shadow-[0_0_25px_rgba(209,10,10,0.35)]'
-          }`}
-        >
-          {agendaButtonText}
-        </Link>
-        <a 
-          href={`https://wa.me/${cleanWhatsappNumber}`} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className={`w-full sm:w-auto font-oswald text-sm md:text-base uppercase tracking-widest px-6 py-4 border border-white/20 text-gray-300 hover:text-white transition-all bg-white/5 hover:bg-white/10 flex items-center justify-center gap-2 cursor-pointer ${
-            isRed ? 'hover:border-red-500' : 'hover:border-amber-400'
-          }`}
-        >
-          <i className="ph ph-whatsapp-logo text-lg text-green-400"></i> {whatsappButtonText}
-        </a>
-      </div>
+      {(showAgendaButton || showWhatsappButton) && (
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto relative z-10">
+          {showAgendaButton && agendaButtonText && (
+            isExternalAgenda ? (
+              <a
+                href={agendaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-full sm:w-auto font-oswald font-bold text-base md:text-lg uppercase tracking-widest px-8 py-4 transition-all flex items-center justify-center gap-2 cursor-pointer ${primaryBtnClass}`}
+              >
+                {agendaButtonText}
+              </a>
+            ) : (
+              <Link 
+                to={agendaUrl || '/agenda'} 
+                className={`w-full sm:w-auto font-oswald font-bold text-base md:text-lg uppercase tracking-widest px-8 py-4 transition-all flex items-center justify-center gap-2 cursor-pointer ${primaryBtnClass}`}
+              >
+                {agendaButtonText}
+              </Link>
+            )
+          )}
+          {showWhatsappButton && whatsappButtonText && (
+            <a 
+              href={resolvedWhatsappHref}
+              target="_blank" 
+              rel="noopener noreferrer"
+              className={`w-full sm:w-auto font-oswald text-sm md:text-base uppercase tracking-widest px-6 py-4 border border-white/20 text-gray-300 hover:text-white transition-all bg-white/5 hover:bg-white/10 flex items-center justify-center gap-2 cursor-pointer ${secondaryHoverClass}`}
+            >
+              <i className="ph ph-whatsapp-logo text-lg text-green-400"></i> {whatsappButtonText}
+            </a>
+          )}
+        </div>
+      )}
 
       {/* Rodapé institucional */}
       {(footerLine1 || footerLine2) && (
