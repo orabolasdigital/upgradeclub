@@ -139,3 +139,8 @@ Em toda solicitação de correção, ajuste ou nova funcionalidade (neste e em q
 * **GitHub como fonte única**: O desenvolvimento alterna entre **Google IDX / Antigravity** e **Google AI Studio**, ambos conectados ao mesmo repositório no GitHub. Sempre manter o repositório sincronizado (`git fetch`/`pull` antes quando necessário e `git push` ao final).
 * **Leitura limpa pelo Google AI Studio**: Nunca introduzir conflitos, arquivos sujos ou alterações estruturais que impeçam ou interfiram na leitura do projeto pelo Google AI Studio.
 * **Compatibilidade contínua com a Vercel**: Todo código sobe do GitHub para a Vercel. Sempre verificar impacto em build (`vite`/`esbuild`/serverless functions), variáveis de ambiente, chaves, scripts e segurança antes de concluir.
+
+## 16. PROJETO MATRIZ E REPLICAÇÃO MULTI-CLUBE
+* **Projeto Matriz**: O **RG Bar Club** é o projeto matriz para toda a família de clubes (**Upgrade Club**, **Hunters Club**, **Soho Club** e futuras duplicações: **The Mans Club**, **Champion Club**, **The Rhinos Club** e **Olimpo Club**).
+* **Reaproveitamento Estrutural Direto**: Sempre que uma funcionalidade, ajuste ou correção já validada no Projeto Matriz (ou em outro projeto da família) for solicitada, replicar diretamente a mesma solução estrutural e arquitetura sem reinventar do zero.
+* **Isolamento por Marca**: Ao replicar soluções entre clubes, adaptar exclusivamente marca, identidade visual, banco Firebase, credenciais/variáveis de ambiente e domínio do projeto alvo, mantendo **zero** vazamento de dados, links, textos ou referências de outros clubes.
