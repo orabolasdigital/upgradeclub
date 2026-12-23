@@ -142,5 +142,6 @@ Em toda solicitação de correção, ajuste ou nova funcionalidade (neste e em q
 
 ## 16. PROJETO MATRIZ E REPLICAÇÃO MULTI-CLUBE
 * **Projeto Matriz**: O **RG Bar Club** é o projeto matriz para toda a família de clubes (**Upgrade Club**, **Hunters Club**, **Soho Club** e futuras duplicações: **The Mans Club**, **Champion Club**, **The Rhinos Club** e **Olimpo Club**).
-* **Reaproveitamento Estrutural Direto**: Sempre que uma funcionalidade, ajuste ou correção já validada no Projeto Matriz (ou em outro projeto da família) for solicitada, replicar diretamente a mesma solução estrutural e arquitetura sem reinventar do zero.
+* **Base de Soluções Gravada (`rgbarclub-matriz-solucoes`)**: Antes de investigar qualquer falha de banco, painel, PDV ou ajuste estrutural, consultar a base de soluções já validadas do Projeto Matriz (`rgbarclub-matriz-solucoes`) para aplicar a mesma lógica/comando diretamente e economizar tempo e tokens.
+* **Retroalimentação**: Toda nova correção ou solução estrutural validada no Projeto Matriz deve ser gravada na base de soluções para reutilização imediata nos projetos derivados.
 * **Isolamento por Marca**: Ao replicar soluções entre clubes, adaptar exclusivamente marca, identidade visual, banco Firebase, credenciais/variáveis de ambiente e domínio do projeto alvo, mantendo **zero** vazamento de dados, links, textos ou referências de outros clubes.
