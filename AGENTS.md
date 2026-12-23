@@ -1,4 +1,4 @@
-# DIRETRIZ OBRIGATÓRIA PARA TODOS OS PROJETOS RG / ORABOLAS
+# DIRETRIZ OBRIGATÓRIA PARA TODOS OS PROJETOS UPGRADE / ORABOLAS
 
 Antes de implementar qualquer funcionalidade nova, corrigir bugs ou alterar fluxos de pagamento, siga obrigatoriamente estas etapas:
 

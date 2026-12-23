@@ -398,7 +398,7 @@ export function isStaffOrBlockedAdminContact(nome?: string, email?: string, phon
   }
   if (email) {
     const eNorm = email.trim().toLowerCase();
-    if (eNorm.includes('andergomes') || eNorm.includes('andersogmes') || eNorm.includes('rgbarclub') || eNorm.includes('victorlamotta') || eNorm.includes('simplyeidi') || eNorm.includes('multimaxmkt')) return true;
+    if (eNorm === 'vip@upgradeclub.com.br') return true;
   }
   if (phone) {
     const digits = phone.replace(/\D/g, '');
@@ -514,7 +514,7 @@ export const addOrUpdateCRMContact = async (data: Partial<CRMContact>, originCan
           if (ev.includes('HOT MAN') || ev.includes('STANK GEAR') || ev.includes('FEET')) implicit.push('FRQ');
           else if (ev.includes('FULL FISTERS') || ev.includes('FISTING NIGHT')) implicit.push('FIST');
           else if (ev.includes('BLIND CONTROL') || ev.includes('HARD PLAY')) implicit.push('BDSM');
-          else if (ev.includes('ALL LEATHER') || ev.includes('THE HUNTERS')) implicit.push('LEATHER');
+          else if (ev.includes('ALL LEATHER')) implicit.push('LEATHER');
           else if (ev.includes('TRUCK BEERS') || ev.includes('TRUCK & BEER')) implicit.push('BEAR');
           else if (ev.includes('PISS PARTY')) implicit.push('PISS');
           else if (ev.includes('PIG RUSH')) implicit.push('PIG');

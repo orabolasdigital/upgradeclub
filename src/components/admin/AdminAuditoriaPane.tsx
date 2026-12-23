@@ -474,7 +474,7 @@ export function AdminAuditoriaPane({ contacts, refreshContacts }: AdminAuditoria
           if (s.includes('hot men') || s.includes('stank gear') || s.includes('outros') || s.includes('red room') || s.includes('red night') || s.includes('novatos')) addTag('FRQ');
           if (s.includes('full fisters') || s.includes('fisting night')) addTag('FIST');
           if (s.includes('blind control') || s.includes('blind bottom') || s.includes('hard play') || s.includes('play hard')) addTag('BDSM');
-          if (s.includes('the hunters') || s.includes('all leather') || s.includes('leather')) addTag('LEATHER');
+          if (s.includes('all leather') || s.includes('leather')) addTag('LEATHER');
           if (s.includes('truck & beers') || s.includes('truck and beers') || s.includes('bear') || s.includes('beers')) addTag('BEAR');
           if (s.includes('piss party') || s.includes('piss')) addTag('PISS');
           if (s.includes('pig rush') || s.includes('pig play') || s.includes('pig')) addTag('PIG');

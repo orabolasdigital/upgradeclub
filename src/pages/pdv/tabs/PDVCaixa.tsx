@@ -115,7 +115,6 @@ export const SUGGESTED_EVENT_TAGS: Record<string, string[]> = {
   'all leather': ['Bazar Leather', 'Dress Code'],
   'truck beer': ['Ursos & Chubs', 'Bears'],
   'novatos': ['First Time', 'Iniciantes'],
-  'the hunters': ['Dominadores', 'BDSM'],
   'piss party': ['Água Viva', 'Chuveirão'],
   'fisting night': ['Full Fisting', 'Dark'],
   'pig rush': ['Lama & Suor', 'Dirty'],

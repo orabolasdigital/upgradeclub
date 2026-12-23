@@ -62,27 +62,7 @@ const ALL_COLLECTIONS = [
   'vinculacoes'
 ];
 
-async function fetchCristianoFromOldDb(): Promise<{ id: string; data: Record<string, any> } | null> {
-  try {
-    const oldApp = initializeApp({
-      apiKey: process.env.FIREBASE_API_KEY || '',
-      authDomain: 'rgbarclub.firebaseapp.com',
-      projectId: 'rgbarclub',
-      storageBucket: 'rgbarclub.firebasestorage.app',
-      messagingSenderId: '714023951034',
-      appId: '1:714023951034:web:90fd7f32d3fc148f0dc083'
-    }, 'source-rgbarclub');
-
-    const oldDb = getFirestore(oldApp, 'rgbarclub');
-    const q = query(collection(oldDb, 'crm_contatos'), where('email', '==', 'ocristianogarcia@gmail.com'));
-    const snap = await getDocs(q);
-    if (!snap.empty) {
-      const first = snap.docs[0];
-      return { id: first.id, data: first.data() };
-    }
-  } catch (err: any) {
-    console.warn('Não foi possível consultar banco anterior ao vivo, usando fallback do cadastro Cristiano Garcia:', err?.message);
-  }
+async function getInitialCristianoProfile(): Promise<{ id: string; data: Record<string, any> }> {
   return {
     id: '8w3smk50hvm',
     data: {
@@ -135,8 +115,8 @@ async function run() {
     console.log(`[OK] Coleção inicializada: ${colName}`);
   }
 
-  // 2. Migrar EXCLUSIVAMENTE o cliente Cristiano Garcia para crm_contatos
-  const cristiano = await fetchCristianoFromOldDb();
+  // 2. Garantir cadastro inicial do cliente Cristiano Garcia em crm_contatos
+  const cristiano = await getInitialCristianoProfile();
   if (cristiano) {
     await setDoc(doc(newDb, 'crm_contatos', cristiano.id), cristiano.data, { merge: true });
     console.log(`[OK] Cliente Cristiano Garcia migrado para crm_contatos/${cristiano.id}`);

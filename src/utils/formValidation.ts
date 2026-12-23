@@ -154,14 +154,6 @@ export const VALID_BRAZILIAN_DDDS = new Set([
 ]);
 
 export const BLOCKED_EMAILS = [
-  'andergomessp@gmail.com',
-  'andergomes.sp@gmail.com',
-  'andergomes.sp@gmail',
-  'andersogmesx@gmail.com',
-  'andergomesx@gmail.com',
-  'rgbarclub@gmail.com',
-  'rgbarclub33@gmail.com',
-  'rgbarclubleathers@gmail.com',
   'contato@upgradeclub.com.br',
   // Contatos e e-mails bloqueados para cadastro e acesso:
   'aaa@yahoo.com',
@@ -347,9 +339,6 @@ export function isBlockedEmail(email: string): boolean {
   if (!email) return false;
   const clean = email.toLowerCase().trim();
   if (BLOCKED_EMAILS.includes(clean)) return true;
-  if (clean.startsWith('andergomessp@') || clean.startsWith('andergomes.sp@') || clean.startsWith('andersogmesx@') || clean.startsWith('andergomesx@')) return true;
-  if (clean.startsWith('rgbarclub') && clean.includes('@')) return true;
-  if (clean.includes('jornalistarogeraugusto') || clean.includes('jornalisstarogeraugusto') || clean.includes('victorlamotta') || clean.includes('simplyeidi') || clean.includes('multimaxmkt') || clean.includes('marioasmaranhao')) return true;
   return false;
 }
 

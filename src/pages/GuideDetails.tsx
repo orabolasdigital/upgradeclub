@@ -195,8 +195,8 @@ export function GuideDetails() {
     }
 
     // Interatividade 2: Carrossel Oficial da Galeria
-    if (guide.slug === 'pordentrodorgbarclub' || guide.id === 'BnTPYsEIzCk5TUMTXtrb' || content.includes('rgClubGalleryCarousel')) {
-      const carouselRegex = /<\s*div[^>]*id=["']rgClubGalleryCarousel["'][^>]*>[\s\S]*?<\s*\/\s*div\s*>/i;
+    if (content.includes('upgradeGalleryCarousel')) {
+      const carouselRegex = /<\s*div[^>]*id=["']upgradeGalleryCarousel["'][^>]*>[\s\S]*?<\s*\/\s*div\s*>/i;
       const match = content.match(carouselRegex);
       let partBefore = '';
       let partAfter = '';

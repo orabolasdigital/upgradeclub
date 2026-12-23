@@ -453,8 +453,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
             else if (evLower.includes('hot men')) eventName = 'Hot Men';
             else if (evLower.includes('hard play')) eventName = 'Hard Play';
             else if (evLower.includes('all leather')) eventName = 'All Leather';
-            else if (evLower.includes('the hunters')) eventName = 'The Hunters';
-            else if (evLower.includes('pig rush')) eventName = 'Pig Rush';
+                        else if (evLower.includes('pig rush')) eventName = 'Pig Rush';
             else if (evLower.includes('matinê') || evLower.includes('ursos') || evLower.includes('day party')) eventName = 'Matinê Ursos & Amigos (Day Party)';
             if (!eventsStats[eventName]) {
                eventsStats[eventName] = { name: eventName, clientes: 0, entrada: 0, consumo: 0, total: 0, edicoesBase: 0, edicoes: new Set<string>() };
@@ -665,8 +664,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
          else if (compEvLower.includes('hot men')) evName = 'Hot Men';
          else if (compEvLower.includes('hard play')) evName = 'Hard Play';
          else if (compEvLower.includes('all leather')) evName = 'All Leather';
-         else if (compEvLower.includes('the hunters')) evName = 'The Hunters';
-         else if (compEvLower.includes('pig rush')) evName = 'Pig Rush';
+                  else if (compEvLower.includes('pig rush')) evName = 'Pig Rush';
          else if (compEvLower.includes('matinê') || compEvLower.includes('ursos') || compEvLower.includes('day party')) evName = 'Matinê Ursos & Amigos (Day Party)';
 
          if (cKey && cKey.toLowerCase() !== 'cliente avulso' && cKey.toLowerCase() !== 'avulso' && !isAnderson) {

@@ -10,8 +10,6 @@
     "start": "node dist/server.cjs",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "migrate": "node client_migrate.js",
-    "status": "node fetch_consolidation.cjs",
     "seed:client": "tsx scripts/seed_client.ts"
   },
   "dependencies": {

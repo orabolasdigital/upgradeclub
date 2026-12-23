@@ -9,7 +9,7 @@ const PREDEFINED_TAGS: Record<string, string> = {
   'FRQ': 'Aplicada para eventos Hot Men, Stank Gear e Outros eventos (se tiver tag FEET, usar FRQ).',
   'FIST': 'Aplicada para eventos Full Fisters e Fisting Night.',
   'BDSM': 'Aplicada para eventos Blind Control e Hard Play.',
-  'LEATHER': 'Aplicada para eventos All Leather e The Hunters.',
+  'LEATHER': 'Aplicada para eventos All Leather.',
   'BEAR': 'Aplicada para eventos Truck & Beer.',
   'PISS': 'Aplicada para eventos Piss Party.',
   'PIG': 'Aplicada para eventos Pig Rush.',
@@ -185,7 +185,7 @@ export function AdminTagsTab() {
         if (histJson.includes('HOT MAN') || histJson.includes('STANK GEAR') || histJson.includes('FEET')) newTags.add('FRQ');
         else if (histJson.includes('FULL FISTERS') || histJson.includes('FISTING NIGHT')) newTags.add('FIST');
         else if (histJson.includes('BLIND CONTROL') || histJson.includes('HARD PLAY')) newTags.add('BDSM');
-        else if (histJson.includes('ALL LEATHER') || histJson.includes('THE HUNTERS')) newTags.add('LEATHER');
+        else if (histJson.includes('ALL LEATHER')) newTags.add('LEATHER');
         else if (histJson.includes('TRUCK BEERS') || histJson.includes('TRUCK & BEER')) newTags.add('BEAR');
         else if (histJson.includes('PISS PARTY') || histJson.includes('PIG RUSH')) newTags.add('PISS');
         else if (histJson.includes('SCAT RAW')) newTags.add('SCAT');

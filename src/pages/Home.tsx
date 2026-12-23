@@ -266,7 +266,7 @@ export function Home() {
                            if (tagLower.includes('malhado') || tagLower.includes('hardplay') || tagLower.includes('musculo') || tagLower.includes('fit')) {
                                return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
-                           if (tagLower.includes('executivo') || tagLower.includes('hunter')) {
+                           if (tagLower.includes('executivo')) {
                                return 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                            }
                            if (tagLower.includes('gang')) {
@@ -721,8 +721,6 @@ export function Home() {
       const url = config.bannerUrl.trim();
       if (
         !url.includes('e0732cc281a84af88a08c690e311f1ea') &&
-        !url.includes('/images/@rgbarclub') &&
-        !url.includes('rgbarclub-inicio-video.mp4') &&
         !url.includes('c90f85f3ee824087b9ceecf8f898c700') &&
         !url.includes('02c8e0_e033922eeb3a4982a6e0c02b02f3adcb')
       ) {

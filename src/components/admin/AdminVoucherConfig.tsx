@@ -13,7 +13,7 @@ const PREDEFINED_TAGS: Record<string, string> = {
   'FRQ': 'Aplicada para eventos Hot Men, Stank Gear e Outros eventos (se tiver tag FEET, usar FRQ).',
   'FIST': 'Aplicada para eventos Full Fisters e Fisting Night.',
   'BDSM': 'Aplicada para eventos Blind Control e Hard Play.',
-  'LEATHER': 'Aplicada para eventos All Leather e The Hunters.',
+  'LEATHER': 'Aplicada para eventos All Leather.',
   'BEAR': 'Aplicada para eventos Truck & Beer.',
   'PISS': 'Aplicada para eventos Piss Party.',
   'PIG': 'Aplicada para eventos Pig Rush.',

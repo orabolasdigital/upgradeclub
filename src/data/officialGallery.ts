@@ -135,7 +135,6 @@ const SOCIAL_EXCLUDE_TERMS = [
 ];
 
 const LEGACY_GALLERY_MARKERS = [
-  '/images/@rgbarclub-',
   '/drive/Gallery/',
   '02c8e0_569ca6e10a9a426e9514fc8035ce7fae',
   '02c8e0_315abb343fa74b1dae3922ea8364d6af',

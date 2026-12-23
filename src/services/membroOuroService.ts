@@ -65,17 +65,7 @@ export function isBlacklistedOrStaff(contact: { nome?: string; email?: string; w
   }
 
   const blockedEmails = [
-    'andergomessp@gmail.com',
-    'andersogmesx@gmail.com',
-    'rgbarclub@gmail.com',
-    'rgbarclub33@gmail.com',
-    'rgbarclubleathers@gmail.com',
-    'vip@upgradeclub.com.br',
-    'victorlamotta@hotmail.com',
-    'simplyeidi@yahoo.com',
-    'simplyeidi@gmail.com',
-    'marcos@multimaxmkt.com.br',
-    'marioasmaranhao@icloud.com'
+    'vip@upgradeclub.com.br'
   ];
 
   if (emailLower && blockedEmails.some(be => emailLower.includes(be))) {
@@ -127,7 +117,7 @@ export async function calculateTop10MembroOuro90Days(db: any, referenceDate?: Da
     }
     if (email) {
       const cleanEmail = String(email).trim().toLowerCase();
-      if (cleanEmail.includes('@') && !cleanEmail.includes('rgbarclub')) return `email_${cleanEmail}`;
+      if (cleanEmail.includes('@')) return `email_${cleanEmail}`;
     }
     if (nome) {
       const cleanNome = String(nome).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -189,7 +179,7 @@ export async function calculateTop10MembroOuro90Days(db: any, referenceDate?: Da
     stat.totalIngressos += ingressoValor;
     stat.faturamentoTotal += totalGasto;
     stat.visitas += 1;
-    if (!stat.email && email && !email.includes('rgbarclub')) stat.email = email;
+    if (!stat.email && email) stat.email = email;
     if (!stat.whatsapp && wpp) stat.whatsapp = wpp;
     if (!stat.cpf && cpf) stat.cpf = cpf;
   }
@@ -235,7 +225,7 @@ export async function calculateTop10MembroOuro90Days(db: any, referenceDate?: Da
     stat.totalIngressos += valor;
     stat.faturamentoTotal += valor;
     stat.visitas += 1;
-    if (!stat.email && email && !email.includes('rgbarclub')) stat.email = email;
+    if (!stat.email && email) stat.email = email;
     if (!stat.whatsapp && wpp) stat.whatsapp = wpp;
     if (!stat.cpf && cpf) stat.cpf = cpf;
   }

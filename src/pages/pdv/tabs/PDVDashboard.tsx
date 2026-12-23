@@ -555,8 +555,7 @@ export function PDVDashboard({ caixaAberto, horaAbertura, eventoCaixa, setActive
       else if (nLower.includes('hot men')) name = 'Hot Men';
       else if (nLower.includes('hard play')) name = 'Hard Play';
       else if (nLower.includes('all leather')) name = 'All Leather';
-      else if (nLower.includes('the hunters')) name = 'The Hunters';
-      else if (nLower.includes('pig rush')) name = 'Pig Rush';
+            else if (nLower.includes('pig rush')) name = 'Pig Rush';
       else if (nLower.includes('matinê') || nLower.includes('ursos') || nLower.includes('day party')) name = 'Matinê Ursos & Amigos (Day Party)';
 
       if (!agregados[name]) {

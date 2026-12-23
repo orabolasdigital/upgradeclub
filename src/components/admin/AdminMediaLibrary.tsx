@@ -15,15 +15,9 @@ interface DriveLinkItem {
 }
 
 const OTHER_PROJECT_PATTERNS = [
-  "rgbarclub",
-  "rg-bar-club",
-  "rg_bar_club",
-  "sohoclub",
-  "soho-club",
   "wixstatic.com/media/02c8e0_c9",
-  "/images/rg-",
-  "/images/combo-rg",
-  "/products/rg-",
+  "/images/legacy-",
+  "/products/legacy-",
 ];
 
 function isOtherProjectUrl(url: string): boolean {
@@ -203,7 +197,7 @@ export function AdminMediaLibrary({ onBack }: { onBack?: () => void }) {
       return;
     }
     if (isOtherProjectUrl(cleanUrl)) {
-      setFeedback({ type: "err", text: "Link bloqueado: pertence a outro projeto legado (RG Bar Club / Soho Club)." });
+      setFeedback({ type: "err", text: "Link bloqueado: pertence a outro projeto ou domínio legado não permitido." });
       return;
     }
 

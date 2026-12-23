@@ -19,8 +19,6 @@ export const BRAND_LOGOS = {
 const LEGACY_LOGO_MARKERS = [
   '02c8e0_c9a924fb8b264b11acdba8b2e5c5cde2',
   '02c8e0_c9f64999485248aba58a64d3019b14cf',
-  '@rgbarclub-geral-logo',
-  '@rgbarclub-geral-favicon',
   'wix_1781725028931_dv8245',
 ];
 

@@ -150,7 +150,7 @@ const defaultGuides = [
     slug: "quem-somos",
     excerpt: "Conheça mais sobre nossa história e valores.",
     content: "<h1>Quem Somos</h1><p>Esta é uma página institucional do seu novo clube ou estabelecimento. Você pode editar este conteúdo livremente no painel administrativo.</p>",
-    imageUrl: "https://orabolasdigital.wixsite.com/rgbarclub/media/placeholder.jpg",
+    imageUrl: "",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   },
@@ -159,7 +159,7 @@ const defaultGuides = [
     slug: "termos-de-uso",
     excerpt: "Termos e condições gerais de uso da plataforma.",
     content: "<h1>Termos de Uso</h1><p>Esta página descreve os termos e condições aplicáveis ao uso do nosso serviço e estabelecimento. Edite as regras de acordo com as necessidades do seu estabelecimento.</p>",
-    imageUrl: "https://orabolasdigital.wixsite.com/rgbarclub/media/placeholder.jpg",
+    imageUrl: "",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   },
@@ -168,7 +168,7 @@ const defaultGuides = [
     slug: "politica-privacidade",
     excerpt: "Sua privacidade é importante para nós. Leia nossa política.",
     content: "<h1>Política de Privacidade</h1><p>Esta página estabelece os termos de proteção de dados pessoais para os seus clientes, em conformidade com as leis vigentes (LGPD). Por favor, customize este documento antes do lançamento.</p>",
-    imageUrl: "https://orabolasdigital.wixsite.com/rgbarclub/media/placeholder.jpg",
+    imageUrl: "",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   }

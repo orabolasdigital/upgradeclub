@@ -1451,8 +1451,8 @@ export function PDVCrmSearchModal({ armario, onClose, onSuccess, eventoCaixa }: 
         }
         if (subTipoVip === 'all_leather') {
             const evTitle = eventoCaixa?.title?.toLowerCase() || '';
-            if (!evTitle.includes('hunters') && !evTitle.includes('letter') && !evTitle.includes('leather')) {
-               alert('VIP All Leather disponível apenas em eventos The Hunters ou All Leather.');
+            if (!evTitle.includes('letter') && !evTitle.includes('leather')) {
+               alert('VIP All Leather disponível apenas em eventos All Leather.');
                return;
             }
         }
@@ -2830,7 +2830,7 @@ export function PDVCrmSearchModal({ armario, onClose, onSuccess, eventoCaixa }: 
                    <div>
                      <label className="block font-oswald uppercase tracking-widest text-xs text-gray-400 mb-2 mt-4">Categoria VIP</label>
                      <div className="grid grid-cols-3 gap-3">
-                       {['convidado', 'aniversariante', ...(eventoCaixa?.title?.toLowerCase().includes('leather') || eventoCaixa?.title?.toLowerCase().includes('hunters') || eventoCaixa?.title?.toLowerCase().includes('letter') ? ['all_leather'] : [])].map(v => (
+                       {['convidado', 'aniversariante', ...(eventoCaixa?.title?.toLowerCase().includes('leather') || eventoCaixa?.title?.toLowerCase().includes('letter') ? ['all_leather'] : [])].map(v => (
                          <button
                            key={v}
                            type="button"

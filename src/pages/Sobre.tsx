@@ -171,10 +171,10 @@ export function Sobre() {
         if (docSnap.exists()) {
           const data = docSnap.data() as SobreConfig;
           
-          if (data.historyImage && (data.historyImage.includes('/images/@rgbarclub') || data.historyImage.includes('unsplash.com') || data.historyImage.includes('c90f85f3ee824087b9ceecf8f898c700'))) {
+          if (data.historyImage && (data.historyImage.includes('unsplash.com') || data.historyImage.includes('c90f85f3ee824087b9ceecf8f898c700'))) {
              data.historyImage = 'https://static.wixstatic.com/media/02c8e0_8ae87e6a29f241dd8404b42d4bea499f~mv2.png';
           }
-          if (data.discreteImage && !Array.isArray(data.discreteImage) && data.discreteImage.includes('/images/@rgbarclub')) {
+          if (!data.discreteImage) {
              data.discreteImage = [
                 'https://static.wixstatic.com/media/02c8e0_315abb343fa74b1dae3922ea8364d6af~mv2.png',
                 'https://static.wixstatic.com/media/02c8e0_2fb0db76e43c4895a48a66a2f3b5aa6e~mv2.png',

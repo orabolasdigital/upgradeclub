@@ -272,15 +272,10 @@ export const DEFAULT_CLIPPING_ITEMS: ClippingItem[] = [
 export function isLegacyRgClippingList(items: any[]): boolean {
   if (!Array.isArray(items) || items.length === 0) return true;
   return items.some((m) => {
-    const url = String(m?.url || m?.link || "").toLowerCase();
     const title = String(m?.title || "").toLowerCase();
-    const desc = String(m?.desc || "").toLowerCase();
     return (
-      url.includes("rg-bar-club") ||
-      url.includes("rgbarclub") ||
       title.includes("stank room") ||
-      title.includes("upgrade club") ||
-      desc.includes("rg bar")
+      title.includes("upgrade club")
     );
   });
 }

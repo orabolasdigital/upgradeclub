@@ -42,7 +42,7 @@ export function VendasTab({ data }: TabProps) {
 
          map = aprovadas.map(c => {
              const dtStr = getCompraDateStr(c);
-             const eventName = c.event?.name || c.nomeEvento || c.title || c.items?.title || c.ingresso?.eventoNome || c.ingresso?.title || 'Ingresso RG Club';
+             const eventName = c.event?.name || c.nomeEvento || c.title || c.items?.title || c.ingresso?.eventoNome || c.ingresso?.title || 'Ingresso Upgrade Club';
              
              // Identificar tipo de ingresso
              let tipoIng = 'Ingresso Antecipado Site';

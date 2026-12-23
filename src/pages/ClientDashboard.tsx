@@ -1237,7 +1237,7 @@ export function ClientDashboard() {
 
       // 4. Montar mensagem de WhatsApp oficial do ingresso para validação com o clube
       const wppNum = (wppConfig?.centralNumber || "5511963517102").replace(/\D/g, "");
-      const msgTexto = `🎟️ *RESGATE E VALIDAÇÃO DE VOUCHER VIP - RG BAR & CLUB*
+      const msgTexto = `🎟️ *RESGATE E VALIDAÇÃO DE VOUCHER VIP - UPGRADE CLUB*
 
 Olá, acabei de gerar e validar meu Voucher VIP pelo Junte e Ganhe (100 pontos) no site!
 

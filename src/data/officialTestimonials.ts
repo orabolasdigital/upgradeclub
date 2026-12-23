@@ -101,8 +101,7 @@ export function isLegacyTestimonialsList(items: any[]): boolean {
       name === "Rafael M." ||
       name === "Lucas H." ||
       name === "Gabriel S." ||
-      name === "Thiago R." ||
-      text.includes("rg bar")
+      name === "Thiago R."
     );
   });
 }

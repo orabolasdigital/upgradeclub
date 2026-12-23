@@ -36,7 +36,7 @@ const PREDEFINED_TAGS: Record<string, string> = {
   'LEATHER': 'Aplicada quando a pessoa compra ingresso, se cadastra ou é registrada no PDV no evento ALL LEATHER.',
   'PISS': 'Aplicada quando a pessoa compra ingresso, se cadastra ou é registrada no PDV em eventos PISS PARTY ou PIG RUSH.',
   'SCAT': 'Aplicada quando a pessoa compra ingresso, se cadastra ou é registrada no PDV no evento SCAT RAW.',
-  'BDSM': 'Aplicada quando a pessoa compra ingresso, se cadastra ou é registrada no PDV em eventos BLIND CONTROL ou THE HUNTERS.',
+  'BDSM': 'Aplicada quando a pessoa compra ingresso, se cadastra ou é registrada no PDV em eventos BLIND CONTROL ou BDSM.',
   'BEAR': 'Aplicada quando a pessoa compra ingresso, se cadastra ou é registrada no PDV no evento TRUCK BEERS.',
   'CPF': 'Aplicada quando o cadastro possui CPF como documento principal.',
   'PASSAPORTE': 'Aplicada quando o cadastro possui passaporte como documento principal.',
@@ -652,7 +652,7 @@ export function AdminContatosConfig({ onBack }: { onBack: () => void }) {
     if (upper.includes('ALL LEATHER') || upper.includes('LEATHER')) return 'LEATHER';
     if (upper.includes('PISS PARTY') || upper.includes('PIG RUSH') || upper.includes('PISS')) return 'PISS';
     if (upper.includes('SCAT RAW') || upper.includes('SCAT')) return 'SCAT';
-    if (upper.includes('BLIND CONTROL') || upper.includes('THE HUNTERS') || upper.includes('BDSM')) return 'BDSM';
+    if (upper.includes('BLIND CONTROL') || upper.includes('BDSM')) return 'BDSM';
     if (upper.includes('TRUCK BEERS') || upper.includes('BEAR')) return 'BEAR';
     return null;
   };

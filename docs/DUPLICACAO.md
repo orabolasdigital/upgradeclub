@@ -1,6 +1,6 @@
 # Guia de Duplicação e Implantação de Novo Cliente (White-Label)
 
-Este documento descreve o passo a passo completo para duplicar o projeto **RG Bar Club** e implantá-lo como um template limpo e personalizado para um novo cliente, sem herdar dados de produção anteriores.
+Este documento descreve o passo a passo completo para duplicar o projeto **Upgrade Club** e implantá-lo como um template limpo e personalizado para um novo cliente, sem herdar dados de produção anteriores.
 
 ---
 
@@ -84,7 +84,7 @@ ADMIN_PASSWORD=SuaSenhaSeguraAqui123
 ---
 
 ### Passo 4: Executar o Seed de Dados Limpo
-Para garantir que o novo banco de dados do cliente contenha apenas as estruturas e configurações essenciais necessárias para o funcionamento dos módulos (Layout, PDV, Comandas, Administradores, Módulos Comerciais) sem importar dados pessoais ou de consumo do RG Bar Club:
+Para garantir que o novo banco de dados do cliente contenha apenas as estruturas e configurações essenciais necessárias para o funcionamento dos módulos (Layout, PDV, Comandas, Administradores, Módulos Comerciais) sem importar dados pessoais ou de consumo anteriores:
 
 Execute o comando:
 ```bash
@@ -122,4 +122,4 @@ O novo cliente agora pode gerenciar tudo sem encostar no código:
 
 1. **backdoors Removidos**: Todos os acessos bypass e senhas fixas codificadas anteriormente foram removidos. O suporte agora é totalmente dinâmico e validado no Firestore (`admin_users`).
 2. **Mercado Pago Seguro**: As credenciais do Mercado Pago estão totalmente desacopladas do código de produção e são resolvidas prioritariamente através do arquivo `.env` seguro. Nunca versione o arquivo `mp-keys.json`.
-3. **Isolamento de Banco**: A lógica do `APP_MODE` garante que, em desenvolvimento ou modo template, conexões acidentais à base de dados oficial do RG Bar Club sejam 100% bloqueadas.
+3. **Isolamento de Banco**: A lógica do `APP_MODE` garante que, em desenvolvimento ou modo template, conexões acidentais à base de dados de produção sejam 100% bloqueadas.

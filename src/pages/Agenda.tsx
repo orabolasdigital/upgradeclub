@@ -182,7 +182,7 @@ export function Agenda() {
                 const tagLower = editionTag.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 if (tagLower.includes('malhado') || tagLower.includes('hardplay') || tagLower.includes('musculo') || tagLower.includes('fit')) {
                     tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
-                } else if (tagLower.includes('executivo') || tagLower.includes('hunter')) {
+                } else if (tagLower.includes('executivo')) {
                     tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
                 } else if (tagLower.includes('gang')) {
                     tagImg = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
